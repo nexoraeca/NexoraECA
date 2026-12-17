@@ -1,58 +1,4 @@
 {
-  "counsellors": [
-    {
-      "id": "COUNSEL-001",
-      "email": "bharathsathyasaijanga26@gmail.com",
-      "active": true,
-      "mobile": "9876543211",
-      "rating": 4.9,
-      "fullName": "Bharath (Employee)",
-      "availableDays": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-      ],
-      "specialization": "Engineering & Integrated Degrees (IAS/Banking)",
-      "assignedStudentsCount": 1
-    },
-    {
-      "id": "COUNSEL-002",
-      "email": "sandeep.rao@educonnect.in",
-      "active": true,
-      "mobile": "9876543212",
-      "rating": 4.8,
-      "fullName": "Prof. Sandeep Rao",
-      "availableDays": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday"
-      ],
-      "specialization": "Management, Commerce & Computer Applications",
-      "assignedStudentsCount": 1
-    },
-    {
-      "id": "COUNSEL-003",
-      "email": "ananya.sharma@educonnect.in",
-      "active": true,
-      "mobile": "9876543213",
-      "rating": 4.95,
-      "fullName": "Dr. Ananya Sharma",
-      "availableDays": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Saturday"
-      ],
-      "specialization": "Sciences, Pharmacy & Allied Healthcare",
-      "assignedStudentsCount": 0
-    }
-  ],
   "exams": [
     {
       "id": "exam-aptitude-01",
@@ -1546,19 +1492,73 @@
     },
     {
       "id": "ereg-1795433171952",
-      "studentId": "EDU-2026-001",
-      "examId": "exam-aptitude-01",
-      "paymentStatus": "completed",
-      "paymentId": "TXN-40285593",
       "amount": 500,
-      "paymentMethod": "UPI",
+      "examId": "exam-aptitude-01",
       "paidAt": "2026-11-23T12:12:38.439Z",
-      "registrationStatus": "attempted",
-      "selectedSlotId": "slot-morning",
+      "paymentId": "TXN-40285593",
+      "studentId": "EDU-2026-001",
+      "scheduledAt": "2026-11-23T12:12:38.455Z",
+      "paymentMethod": "UPI",
+      "paymentStatus": "completed",
       "scheduledDate": "20 November 2026",
-      "scheduledStartTime": "10:00 AM",
+      "selectedSlotId": "slot-morning",
       "scheduledEndTime": "12:00 PM",
-      "scheduledAt": "2026-11-23T12:12:38.455Z"
+      "registrationStatus": "attempted",
+      "scheduledStartTime": "10:00 AM"
+    }
+  ],
+  "counsellors": [
+    {
+      "id": "COUNSEL-001",
+      "email": "bharathsathyasaijanga26@gmail.com",
+      "active": true,
+      "mobile": "9876543211",
+      "rating": 4.9,
+      "fullName": "Bharath (Employee)",
+      "availableDays": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "specialization": "Engineering & Integrated Degrees (IAS/Banking)",
+      "assignedStudentsCount": 1
+    },
+    {
+      "id": "COUNSEL-002",
+      "email": "sandeep.rao@educonnect.in",
+      "active": true,
+      "mobile": "9876543212",
+      "rating": 4.8,
+      "fullName": "Prof. Sandeep Rao",
+      "availableDays": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "specialization": "Management, Commerce & Computer Applications",
+      "assignedStudentsCount": 1
+    },
+    {
+      "id": "COUNSEL-003",
+      "email": "ananya.sharma@educonnect.in",
+      "active": true,
+      "mobile": "9876543213",
+      "rating": 4.95,
+      "fullName": "Dr. Ananya Sharma",
+      "availableDays": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Saturday"
+      ],
+      "specialization": "Sciences, Pharmacy & Allied Healthcare",
+      "assignedStudentsCount": 0
     }
   ],
   "registrations": [
@@ -1873,8 +1873,10 @@
       "student12thMarks": 88
     },
     {
-      "studentId": "EDU-2026-001",
+      "score": 5,
       "examId": "exam-aptitude-01",
+      "passed": true,
+      "status": "Submitted",
       "answers": {
         "q1": [
           1
@@ -1894,6 +1896,14 @@
           0
         ]
       },
+      "maxScore": 10,
+      "startedAt": "2026-11-23T11:57:38.463Z",
+      "studentId": "EDU-2026-001",
+      "percentage": 50,
+      "attemptedAt": "2026-11-23T12:12:38.472Z",
+      "isPublished": false,
+      "submittedAt": "2026-11-23T12:12:38.472Z",
+      "evaluatorName": "Automated Assessment Engine",
       "questionMarks": {
         "q1": 1,
         "q2": 1,
@@ -1906,22 +1916,12 @@
         "q9": 0,
         "q10": 0
       },
-      "questionFeedback": {},
-      "score": 5,
-      "maxScore": 10,
-      "percentage": 50,
-      "passed": true,
-      "status": "Submitted",
-      "securityViolation": false,
       "violationCount": 0,
       "autoSubmitReason": "",
-      "startedAt": "2026-11-23T11:57:38.463Z",
-      "submittedAt": "2026-11-23T12:12:38.472Z",
-      "attemptedAt": "2026-11-23T12:12:38.472Z",
       "evaluationStatus": "Pending Review",
       "evaluatorRemarks": "Auto-evaluated submission awaiting examiner sign-off.",
-      "evaluatorName": "Automated Assessment Engine",
-      "isPublished": false
+      "questionFeedback": {},
+      "securityViolation": false
     }
   ],
   "notifications": [
@@ -2085,27 +2085,27 @@
     },
     {
       "id": "notif-1795435958439",
+      "type": "success",
       "title": "Exam Fee Payment Received",
       "message": "Your payment of ₹500 for NACAT Scholarship Assessment was successful (Ref: TXN-40285593). Please proceed to choose your examination date and time slot.",
-      "type": "success",
-      "targetStudentId": "EDU-2026-001",
-      "createdAt": "2026-11-23T12:12:38.439Z"
+      "createdAt": "2026-11-23T12:12:38.439Z",
+      "targetStudentId": "EDU-2026-001"
     },
     {
       "id": "notif-1795435958455",
+      "type": "info",
       "title": "Exam Slot Confirmed",
       "message": "Your examination for \"NACAT Scholarship Assessment\" is scheduled for 20 November 2026 at 10:00 AM. The examination portal will open strictly during your assigned slot.",
-      "type": "info",
-      "targetStudentId": "EDU-2026-001",
-      "createdAt": "2026-11-23T12:12:38.455Z"
+      "createdAt": "2026-11-23T12:12:38.455Z",
+      "targetStudentId": "EDU-2026-001"
     },
     {
       "id": "notif-1795435958472",
+      "type": "info",
       "title": "Test Submitted Successfully",
       "message": "Your responses for NACAT Scholarship Assessment have been recorded. Results will be published on 2026-11-25T10:00:00.000Z.",
-      "type": "info",
-      "targetStudentId": "EDU-2026-001",
-      "createdAt": "2026-11-23T12:12:38.472Z"
+      "createdAt": "2026-11-23T12:12:38.472Z",
+      "targetStudentId": "EDU-2026-001"
     }
   ],
   "messages": [
@@ -2143,31 +2143,31 @@
   "users": [
     {
       "id": "SUPERADMIN-001",
-      "username": "bharathsathyasaijanga@gmail.com",
-      "password": "Bharath@767",
       "role": "super_admin",
-      "fullName": "Bharath",
       "email": "bharathsathyasaijanga@gmail.com",
-      "status": "active"
+      "status": "active",
+      "fullName": "Bharath",
+      "password": "Bharath@767",
+      "username": "bharathsathyasaijanga@gmail.com"
     },
     {
       "id": "COUNSEL-001",
-      "username": "bharathsathyasaijanga26@gmail.com",
-      "password": "Bharath@767",
       "role": "counsellor",
-      "fullName": "Bharath (Employee)",
       "email": "bharathsathyasaijanga26@gmail.com",
-      "status": "active"
+      "status": "active",
+      "fullName": "Bharath (Employee)",
+      "password": "Bharath@767",
+      "username": "bharathsathyasaijanga26@gmail.com"
     },
     {
       "id": "STUDENT-001",
-      "username": "jangabharathsathyasaijanga@gmail.com",
-      "password": "Bharath@767",
       "role": "student",
-      "studentId": "EDU-2026-001",
-      "fullName": "Bharath (Student)",
       "email": "jangabharathsathyasaijanga@gmail.com",
       "status": "active",
+      "fullName": "Bharath (Student)",
+      "password": "Bharath@767",
+      "username": "jangabharathsathyasaijanga@gmail.com",
+      "studentId": "EDU-2026-001",
       "mustChangePassword": false
     }
   ],

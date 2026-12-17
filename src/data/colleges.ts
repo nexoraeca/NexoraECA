@@ -1,4 +1,4 @@
-import { College } from '../types';
+import type { College } from '../types.js';
 
 export const DEFAULT_COLLEGES: College[] = [
   // --- GUJARAT ---

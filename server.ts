@@ -4,8 +4,8 @@ import path from "path";
 import fs from "fs";
 import { GoogleGenAI } from "@google/genai";
 import sgMail from "@sendgrid/mail";
-import { DEFAULT_COLLEGES } from "./src/data/colleges";
-import { initNeonDatabase, syncDatabaseToNeon, fetchDatabaseFromNeon, getNeonSql } from "./src/db/neon";
+import { DEFAULT_COLLEGES } from "./src/data/colleges.js";
+import { initNeonDatabase, syncDatabaseToNeon, fetchDatabaseFromNeon, getNeonSql } from "./src/db/neon.js";
 
 const DB_FILE = path.join(process.cwd(), "database.json");
 const DB_BACKUP_1 = path.join(process.cwd(), "database.backup.json");
@@ -680,6 +680,19 @@ function getGeminiClient(): GoogleGenAI | null {
 let cachedApiApp: express.Express | null = null;
 
 export function registerApiRoutes(app: express.Express) {
+  // On Vercel (@vercel/node), req.body may already be parsed before Express runs.
+  // Mark _body = true so express.json() does not attempt to re-read a consumed stream.
+  app.use((req: any, _res, next) => {
+    if (req.body !== undefined && req._body === undefined) {
+      if (typeof req.body === 'string') {
+        try {
+          req.body = JSON.parse(req.body);
+        } catch {}
+      }
+      req._body = true;
+    }
+    next();
+  });
   app.use(express.json({ limit: "15mb" }));
   app.use(express.urlencoded({ extended: true, limit: "15mb" }));
 
@@ -2378,59 +2391,70 @@ export function registerApiRoutes(app: express.Express) {
   });
 
   app.post("/api/exams", (req: Request, res: Response) => {
-    const db = loadDB();
-    const newExam = {
-      id: "exam-" + Date.now(),
-      title: req.body.title || "New Examination",
-      description: req.body.description || "Aptitude and scholarship assessment.",
-      course: req.body.course || "All Streams",
-      date: req.body.date || "2026-10-20",
-      startTime: req.body.startTime || "10:00 AM",
-      durationMinutes: Number(req.body.durationMinutes) || 120,
-      passPercentage: Number(req.body.passPercentage) || 50,
-      fee: req.body.fee !== undefined ? Number(req.body.fee) : 500,
-      bookingStart: req.body.bookingStart || new Date().toISOString(),
-      bookingEnd: req.body.bookingEnd || new Date(Date.now() + 86400000 * 14).toISOString(),
-      resultPublishAt: req.body.resultPublishAt || new Date(Date.now() + 86400000 * 20).toISOString(),
-      status: req.body.status || "Draft",
-      questions: req.body.questions || [],
-      slots: req.body.slots || [
-        {
-          id: "slot-01",
-          examId: "exam-" + Date.now(),
-          date: "20 October 2026",
-          startTime: "10:00 AM",
-          endTime: "12:00 PM",
-          capacity: 50,
-          bookedCount: 0,
-          status: "available"
-        },
-        {
-          id: "slot-02",
-          examId: "exam-" + Date.now(),
-          date: "20 October 2026",
-          startTime: "02:00 PM",
-          endTime: "04:00 PM",
-          capacity: 50,
-          bookedCount: 0,
-          status: "available"
-        },
-        {
-          id: "slot-now",
-          examId: "exam-" + Date.now(),
-          date: "Flexible / Today Window",
-          startTime: "09:00 AM",
-          endTime: "11:59 PM",
-          capacity: 100,
-          bookedCount: 0,
-          status: "available"
-        }
-      ],
-      createdAt: new Date().toISOString()
-    };
-    db.exams.push(newExam);
-    saveDB(db);
-    res.status(201).json(newExam);
+    try {
+      const db = loadDB();
+      if (!Array.isArray(db.exams)) db.exams = [];
+      const title = (req.body?.title || "").trim();
+      if (!title) {
+        return res.status(400).json({ error: "Examination title is required." });
+      }
+      const examId = "exam-" + Date.now();
+      const newExam = {
+        id: examId,
+        title,
+        description: req.body?.description || "Aptitude and scholarship assessment.",
+        course: req.body?.course || "All Streams",
+        date: req.body?.date || "2026-10-20",
+        startTime: req.body?.startTime || "10:00 AM",
+        durationMinutes: Number(req.body?.durationMinutes) || 120,
+        passPercentage: Number(req.body?.passPercentage) || 50,
+        fee: req.body?.fee !== undefined ? Number(req.body.fee) : 500,
+        bookingStart: req.body?.bookingStart || new Date().toISOString(),
+        bookingEnd: req.body?.bookingEnd || new Date(Date.now() + 86400000 * 14).toISOString(),
+        resultPublishAt: req.body?.resultPublishAt || new Date(Date.now() + 86400000 * 20).toISOString(),
+        status: req.body?.status || "Draft",
+        questions: Array.isArray(req.body?.questions) ? req.body.questions : [],
+        slots: Array.isArray(req.body?.slots) ? req.body.slots : [
+          {
+            id: "slot-01",
+            examId,
+            date: "20 October 2026",
+            startTime: "10:00 AM",
+            endTime: "12:00 PM",
+            capacity: 50,
+            bookedCount: 0,
+            status: "available"
+          },
+          {
+            id: "slot-02",
+            examId,
+            date: "20 October 2026",
+            startTime: "02:00 PM",
+            endTime: "04:00 PM",
+            capacity: 50,
+            bookedCount: 0,
+            status: "available"
+          },
+          {
+            id: "slot-now",
+            examId,
+            date: "Flexible / Today Window",
+            startTime: "09:00 AM",
+            endTime: "11:59 PM",
+            capacity: 100,
+            bookedCount: 0,
+            status: "available"
+          }
+        ],
+        createdAt: new Date().toISOString()
+      };
+      db.exams.push(newExam);
+      saveDB(db);
+      res.status(201).json(newExam);
+    } catch (err: any) {
+      console.error("[API /api/exams POST] Error:", err);
+      res.status(500).json({ error: err?.message || "Failed to create examination." });
+    }
   });
 
   app.put("/api/exams/:id", (req: Request, res: Response) => {
@@ -2466,6 +2490,7 @@ export function registerApiRoutes(app: express.Express) {
     const slotCount = (exam.slots || []).length;
     const slotsDesc = slotCount > 0 ? ` with ${slotCount} scheduled time slot(s)` : "";
 
+    if (!Array.isArray(db.notifications)) db.notifications = [];
     // Broadcast notification to all students
     db.notifications.push({
       id: "notif-" + Date.now(),
