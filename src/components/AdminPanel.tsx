@@ -10,7 +10,7 @@ import {
   FileCheck, ClipboardCheck, Search, Filter, CheckCircle, XCircle, Save, BookOpen, HelpCircle,
   Send, Sliders, CheckSquare, Sparkles, Clock, ShieldCheck, UserPlus, Phone, Mail, User,
   Download, FileDown, Printer, FileSpreadsheet, ArrowDownToLine, Calendar, Percent, TrendingUp,
-  Upload, ImageIcon, Camera, UploadCloud, Ban, PlayCircle, PauseCircle, MoreVertical
+  Upload, ImageIcon, Camera, UploadCloud, Ban, PlayCircle, PauseCircle, MoreVertical, Maximize2, Minimize2
 } from 'lucide-react';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
@@ -156,6 +156,7 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
 
   // Creation modals/forms
   const [showCollegeModal, setShowCollegeModal] = useState<boolean>(false);
+  const [isQuestionBuilderFullscreen, setIsQuestionBuilderFullscreen] = useState<boolean>(false);
   const [editingCollege, setEditingCollege] = useState<College | null>(null);
   const [collegeForm, setCollegeForm] = useState<Partial<College>>({
     name: '', state: 'Gujarat', city: '', naacGrade: 'A',
@@ -5229,6 +5230,15 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
                       <div className="flex flex-wrap gap-1.5">
                         <button
                           type="button"
+                          onClick={() => setIsQuestionBuilderFullscreen(true)}
+                          className="px-2.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-lg text-[11px] flex items-center gap-1 cursor-pointer transition-all"
+                          title="Open Fullscreen Question Editor"
+                        >
+                          <Maximize2 className="h-3.5 w-3.5 text-amber-400" />
+                          Open Full Editor
+                        </button>
+                        <button
+                          type="button"
                           onClick={() => {
                             const nextQ: Question = {
                               id: `q-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
@@ -5416,6 +5426,223 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
                     </button>
                   </div>
                 </form>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>
+
+        {/* FULLSCREEN QUESTION BUILDER MODAL */}
+        <AnimatePresence>
+          {showExamModal && isQuestionBuilderFullscreen && (
+            <div className="fixed inset-0 z-[60] bg-slate-950/85 backdrop-blur-sm flex flex-col p-2 sm:p-4">
+              <motion.div
+                className="bg-white rounded-3xl flex flex-col w-full h-full border border-slate-200 shadow-2xl overflow-hidden"
+                initial={{ scale: 0.97, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.97, opacity: 0 }}
+              >
+                {/* Sticky Top Header */}
+                <div className="px-5 py-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3 shrink-0">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2 bg-blue-500/20 border border-blue-400/30 rounded-xl text-blue-300">
+                      <BookOpen className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h3 className="font-black text-base sm:text-lg leading-tight">
+                        Full Question Editor — {examForm.title || 'New Examination'}
+                      </h3>
+                      <p className="text-[11px] text-slate-300">
+                        {(examForm.questions || []).length} Question{(examForm.questions || []).length === 1 ? '' : 's'} configured • Add & edit MCQ (4 options) or Written questions
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const nextQ: Question = {
+                          id: `q-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+                          text: '',
+                          type: 'mcq',
+                          options: ['', '', '', ''],
+                          correctAnswers: [0]
+                        };
+                        setExamForm(prev => ({ ...prev, questions: [...(prev.questions || []), nextQ] }));
+                      }}
+                      className="px-3 py-2 bg-[#0057D9] hover:bg-blue-600 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 cursor-pointer transition-all"
+                    >
+                      <Plus className="h-4 w-4" />
+                      Add MCQ (4 Options)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const nextQ: Question = {
+                          id: `q-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+                          text: '',
+                          type: 'written',
+                          options: [],
+                          correctAnswers: [],
+                          sampleAnswer: ''
+                        };
+                        setExamForm(prev => ({ ...prev, questions: [...(prev.questions || []), nextQ] }));
+                      }}
+                      className="px-3 py-2 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 cursor-pointer transition-all"
+                    >
+                      <Plus className="h-4 w-4" />
+                      Add Written Question
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setIsQuestionBuilderFullscreen(false)}
+                      className="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold rounded-xl text-xs flex items-center gap-1.5 cursor-pointer transition-all"
+                    >
+                      <Minimize2 className="h-4 w-4" />
+                      Done & Back to Exam
+                    </button>
+                  </div>
+                </div>
+
+                {/* Fullscreen Scrollable Questions Canvas */}
+                <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-slate-50">
+                  {(examForm.questions || []).length === 0 ? (
+                    <div className="max-w-xl mx-auto my-16 p-8 bg-white rounded-3xl border border-slate-200 text-center space-y-4 shadow-sm">
+                      <BookOpen className="h-10 w-10 text-[#0057D9] mx-auto" />
+                      <h4 className="text-base font-black text-slate-900">No Custom Questions Yet</h4>
+                      <p className="text-xs text-slate-500">
+                        Click <strong>Add MCQ (4 Options)</strong> or <strong>Add Written Question</strong> in the top bar to start building your exam.
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="max-w-5xl mx-auto space-y-4">
+                      {(examForm.questions || []).map((q, qIdx) => (
+                        <div key={q.id} className="p-5 bg-white border border-slate-200 rounded-2xl space-y-3 shadow-xs">
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-2.5">
+                              <span className="px-2.5 py-1 bg-slate-900 text-white rounded-lg font-mono font-bold text-xs">
+                                Q{qIdx + 1}
+                              </span>
+                              <select
+                                value={q.type === 'written' ? 'written' : 'mcq'}
+                                onChange={(e) => {
+                                  const newType = e.target.value as 'mcq' | 'written';
+                                  setExamForm(prev => ({
+                                    ...prev,
+                                    questions: (prev.questions || []).map((item, idx) => {
+                                      if (idx !== qIdx) return item;
+                                      if (newType === 'written') {
+                                        return { ...item, type: 'written', options: [], correctAnswers: [], sampleAnswer: item.sampleAnswer || '' };
+                                      }
+                                      const opts = (item.options && item.options.length >= 4) ? item.options.slice(0, 4) : ['', '', '', ''];
+                                      return { ...item, type: 'mcq', options: opts, correctAnswers: item.correctAnswers?.length ? item.correctAnswers : [0] };
+                                    })
+                                  }));
+                                }}
+                                className="bg-slate-100 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-700 outline-none"
+                              >
+                                <option value="mcq">MCQ (4 Options)</option>
+                                <option value="written">Written Answer (Student Types)</option>
+                              </select>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setExamForm(prev => ({
+                                  ...prev,
+                                  questions: (prev.questions || []).filter((_, idx) => idx !== qIdx)
+                                }));
+                              }}
+                              className="px-2.5 py-1 text-rose-600 hover:bg-rose-50 rounded-lg text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                              Delete
+                            </button>
+                          </div>
+
+                          <textarea
+                            rows={2}
+                            placeholder={`Enter Question #${qIdx + 1} text...`}
+                            value={q.text}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setExamForm(prev => ({
+                                ...prev,
+                                questions: (prev.questions || []).map((item, idx) => idx === qIdx ? { ...item, text: val } : item)
+                              }));
+                            }}
+                            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-900 outline-none focus:border-[#0057D9]"
+                          />
+
+                          {q.type === 'written' ? (
+                            <div className="space-y-1">
+                              <label className="text-[11px] font-bold text-purple-700 block">
+                                Reference / Model Answer (Optional — visible to evaluator)
+                              </label>
+                              <textarea
+                                rows={2}
+                                placeholder="Optional expected points or model answer for manual grading..."
+                                value={q.sampleAnswer || ''}
+                                onChange={(e) => {
+                                  const val = e.target.value;
+                                  setExamForm(prev => ({
+                                    ...prev,
+                                    questions: (prev.questions || []).map((item, idx) => idx === qIdx ? { ...item, sampleAnswer: val } : item)
+                                  }));
+                                }}
+                                className="w-full bg-purple-50/40 border border-purple-200 rounded-xl px-4 py-2 text-xs text-slate-800 outline-none focus:border-purple-500"
+                              />
+                            </div>
+                          ) : (
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                              {[0, 1, 2, 3].map((optIdx) => {
+                                const isCorrect = (q.correctAnswers || []).includes(optIdx);
+                                return (
+                                  <div key={optIdx} className={`flex items-center gap-2 p-2.5 rounded-xl border ${isCorrect ? 'bg-emerald-50 border-emerald-400' : 'bg-slate-50 border-slate-200'}`}>
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        setExamForm(prev => ({
+                                          ...prev,
+                                          questions: (prev.questions || []).map((item, idx) => idx === qIdx ? { ...item, correctAnswers: [optIdx] } : item)
+                                        }));
+                                      }}
+                                      className={`h-6 w-6 rounded-full shrink-0 flex items-center justify-center text-xs font-black border cursor-pointer transition-all ${
+                                        isCorrect ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-500 border-slate-300 hover:border-emerald-400'
+                                      }`}
+                                      title="Mark as Correct Answer"
+                                    >
+                                      {isCorrect ? '✓' : String.fromCharCode(65 + optIdx)}
+                                    </button>
+                                    <input
+                                      type="text"
+                                      placeholder={`Option ${String.fromCharCode(65 + optIdx)}`}
+                                      value={(q.options && q.options[optIdx]) || ''}
+                                      onChange={(e) => {
+                                        const val = e.target.value;
+                                        setExamForm(prev => ({
+                                          ...prev,
+                                          questions: (prev.questions || []).map((item, idx) => {
+                                            if (idx !== qIdx) return item;
+                                            const nextOpts = [...(item.options || ['', '', '', ''])];
+                                            while (nextOpts.length < 4) nextOpts.push('');
+                                            nextOpts[optIdx] = val;
+                                            return { ...item, options: nextOpts };
+                                          })
+                                        }));
+                                      }}
+                                      className="w-full bg-transparent text-xs font-medium text-slate-800 outline-none"
+                                    />
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </motion.div>
             </div>
           )}
