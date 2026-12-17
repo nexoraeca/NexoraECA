@@ -235,9 +235,9 @@ export default function App() {
 
     const p5 = setTimeout(async () => {
       // Authenticate via API to retrieve the real database student with local fallback
-      const userToLogin = username ? username.trim() : 'student';
+      const userToLogin = username ? username.trim() : 'jangabharathsathyasaijanga@gmail.com';
       try {
-        const result = await safeLoginRequest(userToLogin, 'student123');
+        const result = await safeLoginRequest(userToLogin, 'Bharath@767');
         if (result.success && result.data) {
           const authData = result.data;
           const studentSession: UserSession = {
@@ -252,12 +252,12 @@ export default function App() {
           // Fallback to default active student
           const fallbackSession: UserSession = {
             role: 'student',
-            username: 'student',
-            fullName: 'Aryan Sharma',
+            username: 'jangabharathsathyasaijanga@gmail.com',
+            fullName: 'Bharath (Student)',
             student: {
               id: 'EDU-2026-001',
-              fullName: 'Aryan Sharma',
-              email: 'aryan@example.com',
+              fullName: 'Bharath (Student)',
+              email: 'jangabharathsathyasaijanga@gmail.com',
               mobile: '9876543210',
               marks12th: 92,
               interestedCourse: 'B.Tech Computer Science & AI',
@@ -271,12 +271,12 @@ export default function App() {
         // Fallback
         const fallbackSession: UserSession = {
           role: 'student',
-          username: 'student',
-          fullName: 'Aryan Sharma',
+          username: 'jangabharathsathyasaijanga@gmail.com',
+          fullName: 'Bharath (Student)',
           student: {
             id: 'EDU-2026-001',
-            fullName: 'Aryan Sharma',
-            email: 'aryan@example.com',
+            fullName: 'Bharath (Student)',
+            email: 'jangabharathsathyasaijanga@gmail.com',
             mobile: '9876543210',
             marks12th: 92,
             interestedCourse: 'B.Tech Computer Science & AI',
@@ -614,18 +614,15 @@ export default function App() {
 
   const handleQuickFill = (role: 'super_admin' | 'admin' | 'counsellor' | 'student') => {
     setUsernameTouched(true);
-    if (role === 'super_admin') {
-      setUsername('superadmin');
-      setPassword('superadmin123');
-    } else if (role === 'admin') {
-      setUsername('admin');
-      setPassword('admin123');
+    if (role === 'super_admin' || role === 'admin') {
+      setUsername('bharathsathyasaijanga@gmail.com');
+      setPassword('Bharath@767');
     } else if (role === 'counsellor') {
-      setUsername('counsellor');
-      setPassword('counsel123');
+      setUsername('bharathsathyasaijanga26@gmail.com');
+      setPassword('Bharath@767');
     } else {
-      setUsername('student');
-      setPassword('student123');
+      setUsername('jangabharathsathyasaijanga@gmail.com');
+      setPassword('Bharath@767');
     }
   };
 
@@ -1290,32 +1287,24 @@ export default function App() {
                       <Sparkles className="h-3.5 w-3.5 text-amber-500" />
                       1-Click Quick Fill Demo
                     </span>
-                    <span className="text-[9px] text-slate-400 font-mono">4 ROLES</span>
+                      <span className="text-[9px] text-slate-400 font-mono">3 ROLES</span>
                   </div>
-                  <div className="grid grid-cols-2 gap-2 text-left">
+                  <div className="grid grid-cols-3 gap-2 text-left">
                     <button
                       type="button"
                       onClick={() => handleQuickFill('super_admin')}
-                      className="p-2 bg-purple-50/70 hover:bg-purple-100/80 border border-purple-200/80 rounded-xl transition-all group/btn cursor-pointer"
-                    >
-                      <span className="text-[9px] font-black uppercase text-purple-700 block tracking-wide">Super Admin</span>
-                      <span className="text-[9.5px] text-slate-600 font-mono block mt-0.5">superadmin</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleQuickFill('admin')}
                       className="p-2 bg-amber-50/70 hover:bg-amber-100/80 border border-amber-200/80 rounded-xl transition-all group/btn cursor-pointer"
                     >
                       <span className="text-[9px] font-black uppercase text-amber-700 block tracking-wide">Admin</span>
-                      <span className="text-[9.5px] text-slate-600 font-mono block mt-0.5">admin</span>
+                      <span className="text-[9px] text-slate-600 font-mono block mt-0.5 truncate">bharathsathyasaijanga@gmail.com</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => handleQuickFill('counsellor')}
                       className="p-2 bg-blue-50/70 hover:bg-blue-100/80 border border-blue-200/80 rounded-xl transition-all group/btn cursor-pointer"
                     >
-                      <span className="text-[9px] font-black uppercase text-[#0057D9] block tracking-wide">Counselor</span>
-                      <span className="text-[9.5px] text-slate-600 font-mono block mt-0.5">counsellor</span>
+                      <span className="text-[9px] font-black uppercase text-[#0057D9] block tracking-wide">Employee</span>
+                      <span className="text-[9px] text-slate-600 font-mono block mt-0.5 truncate">bharathsathyasaijanga26@gmail.com</span>
                     </button>
                     <button
                       type="button"
@@ -1323,7 +1312,7 @@ export default function App() {
                       className="p-2 bg-emerald-50/70 hover:bg-emerald-100/80 border border-emerald-200/80 rounded-xl transition-all group/btn cursor-pointer"
                     >
                       <span className="text-[9px] font-black uppercase text-emerald-700 block tracking-wide">Student</span>
-                      <span className="text-[9.5px] text-slate-600 font-mono block mt-0.5">student</span>
+                      <span className="text-[9px] text-slate-600 font-mono block mt-0.5 truncate">jangabharathsathyasaijanga@gmail.com</span>
                     </button>
                   </div>
                 </motion.div>
@@ -1630,7 +1619,7 @@ export default function App() {
                         Quick Demo Accounts
                       </span>
                       <div className="flex flex-wrap gap-1.5">
-                        {['student@example.com', 'nexoraeca@gmail.com', 'counsellor@nexoraacademy.in'].map((demo) => (
+                        {['bharathsathyasaijanga@gmail.com', 'bharathsathyasaijanga26@gmail.com', 'jangabharathsathyasaijanga@gmail.com'].map((demo) => (
                           <button
                             key={demo}
                             type="button"

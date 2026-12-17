@@ -70,11 +70,7 @@ export default async function handler(req: VercelReq, res: VercelRes) {
 
     if (rows && rows.length > 0) {
       const u: any = rows[0];
-      const isPassMatch =
-        u.password === rawPassword ||
-        (u.role === 'super_admin' && (rawPassword === 'Bharath@123' || rawPassword === 'superadmin123')) ||
-        (u.role === 'admin' && (rawPassword === 'Bharath@123' || rawPassword === 'admin123')) ||
-        (u.role === 'student' && (rawPassword === 'student123' || rawPassword === 'password123'));
+      const isPassMatch = u.password === rawPassword;
 
       if (isPassMatch) {
         const userData = u.data || {};
@@ -102,48 +98,34 @@ export default async function handler(req: VercelReq, res: VercelRes) {
   }
 
   // Master credentials fallback
-  // 1. Super Admin
+  // 1. Admin (Bharath)
   if (
-    (inputUser === 'nexoraeca@gmail.com' || inputUser === 'superadmin' || inputUser === 'director@educonnectindia.in' || inputUser === 'super_admin') &&
-    (rawPassword === 'Bharath@123' || rawPassword === 'superadmin123' || rawPassword === 'super123' || rawPassword === 'SaiBharath@2026')
+    inputUser === 'bharathsathyasaijanga@gmail.com' &&
+    rawPassword === 'Bharath@767'
   ) {
     res.status(200).json({
       role: 'super_admin',
-      fullName: 'Dr. R. K. Varma (Chief Executive & Super Admin)',
-      username: 'nexoraeca@gmail.com',
-      email: 'nexoraeca@gmail.com'
+      fullName: 'Bharath',
+      username: 'bharathsathyasaijanga@gmail.com',
+      email: 'bharathsathyasaijanga@gmail.com'
     });
     return;
   }
 
-  // 2. Admin
+  // 2. Employee / Counsellor
   if (
-    (inputUser === 'admin' || inputUser === 'admin@educonnectindia.in') &&
-    (rawPassword === 'Bharath@123' || rawPassword === 'admin123' || rawPassword === 'admin')
-  ) {
-    res.status(200).json({
-      role: 'admin',
-      fullName: 'Prof. Rajesh Sengupta (Admissions Admin)',
-      username: 'admin',
-      email: 'admin@educonnectindia.in'
-    });
-    return;
-  }
-
-  // 3. Counsellor
-  if (
-    (inputUser === 'counsellor' || inputUser === 'counselor' || inputUser === 'lakshmi.prasad@educonnect.in' || inputUser === 'lakshmi@educonnect.in') &&
-    (rawPassword === 'counsel123' || rawPassword === 'counsellor123' || rawPassword === 'Bharath@123')
+    inputUser === 'bharathsathyasaijanga26@gmail.com' &&
+    rawPassword === 'Bharath@767'
   ) {
     res.status(200).json({
       role: 'counsellor',
-      fullName: 'Dr. Lakshmi Prasad',
-      username: 'counsellor',
-      email: 'lakshmi.prasad@educonnect.in',
+      fullName: 'Bharath (Employee)',
+      username: 'bharathsathyasaijanga26@gmail.com',
+      email: 'bharathsathyasaijanga26@gmail.com',
       counsellor: {
         id: 'COUNSEL-001',
-        fullName: 'Dr. Lakshmi Prasad',
-        email: 'lakshmi.prasad@educonnect.in',
+        fullName: 'Bharath (Employee)',
+        email: 'bharathsathyasaijanga26@gmail.com',
         phone: '+91 98450 12345',
         specialization: 'Admissions & Engineering Counseling',
         status: 'available',
@@ -153,20 +135,20 @@ export default async function handler(req: VercelReq, res: VercelRes) {
     return;
   }
 
-  // 4. Student (Aryan Sharma / demo student)
+  // 3. Student
   if (
-    (inputUser === 'aryan@example.com' || inputUser === 'student' || inputUser === 'edu-2026-001' || inputUser === 'student123') &&
-    (rawPassword === 'student123' || rawPassword === 'password123' || rawPassword === 'student' || rawPassword === 'Bharath@123')
+    inputUser === 'jangabharathsathyasaijanga@gmail.com' &&
+    rawPassword === 'Bharath@767'
   ) {
     res.status(200).json({
       role: 'student',
-      fullName: 'Aryan Sharma',
-      username: 'student',
-      email: 'aryan@example.com',
+      fullName: 'Bharath (Student)',
+      username: 'jangabharathsathyasaijanga@gmail.com',
+      email: 'jangabharathsathyasaijanga@gmail.com',
       student: {
         id: 'EDU-2026-001',
-        fullName: 'Aryan Sharma',
-        email: 'aryan@example.com',
+        fullName: 'Bharath (Student)',
+        email: 'jangabharathsathyasaijanga@gmail.com',
         mobile: '+91 98765 43210',
         city: 'Hyderabad',
         state: 'Telangana',
@@ -175,35 +157,7 @@ export default async function handler(req: VercelReq, res: VercelRes) {
         preferredState: 'Telangana',
         admissionStatus: 'Counseling',
         examScore: 82,
-        assignedCounsellorName: 'Dr. Lakshmi Prasad'
-      }
-    });
-    return;
-  }
-
-  // 5. Additional demo students
-  if (
-    inputUser === 'priyapatel36' &&
-    (rawPassword === 'pass1428' || rawPassword === 'student123' || rawPassword === 'Bharath@123')
-  ) {
-    res.status(200).json({
-      role: 'student',
-      fullName: 'Priya Patel',
-      username: 'priyapatel36',
-      email: 'priyapatel@example.com',
-      student: {
-        id: 'user-1786892124687',
-        fullName: 'Priya Patel',
-        email: 'priyapatel@example.com',
-        mobile: '+91 98765 11223',
-        city: 'Ahmedabad',
-        state: 'Gujarat',
-        marks12th: 92,
-        interestedCourse: 'B.Tech IT',
-        preferredState: 'Gujarat',
-        admissionStatus: 'Eligible',
-        examScore: 89,
-        assignedCounsellorName: 'Dr. Lakshmi Prasad'
+        assignedCounsellorName: 'Bharath (Employee)'
       }
     });
     return;

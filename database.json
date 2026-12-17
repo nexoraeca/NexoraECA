@@ -2,11 +2,11 @@
   "counsellors": [
     {
       "id": "COUNSEL-001",
-      "email": "lakshmi.prasad@educonnect.in",
+      "email": "bharathsathyasaijanga26@gmail.com",
       "active": true,
       "mobile": "9876543211",
       "rating": 4.9,
-      "fullName": "Dr. Lakshmi Prasad",
+      "fullName": "Bharath (Employee)",
       "availableDays": [
         "Monday",
         "Tuesday",
@@ -1686,10 +1686,10 @@
     {
       "id": "EDU-2026-001",
       "dob": "2008-04-12",
-      "email": "aryan@example.com",
+      "email": "jangabharathsathyasaijanga@gmail.com",
       "gender": "Male",
       "mobile": "9876543210",
-      "fullName": "Aryan Sharma",
+      "fullName": "Bharath (Student)",
       "marks12th": 92,
       "college12th": "Delhi Public School",
       "assignedExamId": "exam-aptitude-01",
@@ -1697,7 +1697,7 @@
       "admissionStatus": "Exam Completed",
       "counsellorNotes": "Excellent student, highly interested in computer engineering. Assigned state aptitude test.",
       "interestedCourse": "B.Tech",
-      "assignedCounsellor": "Prof. Sandeep Rao"
+      "assignedCounsellor": "Bharath (Employee)"
     },
     {
       "id": "EDU-2026-0367",
@@ -2142,113 +2142,33 @@
   ],
   "users": [
     {
-      "id": "EDU-2026-001",
-      "role": "student",
-      "status": "active",
-      "password": "password123",
-      "username": "STUDENT123",
-      "studentId": "EDU-2026-001"
-    },
-    {
-      "id": "ADMIN-001",
-      "role": "admin",
-      "email": "admin@educonnectindia.in",
-      "status": "active",
-      "fullName": "Prof. Rajesh Sengupta (Admissions Admin)",
-      "password": "Bharath@123",
-      "username": "admin"
-    },
-    {
-      "id": "user-1786892124687",
-      "role": "student",
-      "status": "active",
-      "password": "pass1428",
-      "username": "priyapatel36",
-      "studentId": "EDU-2026-0367"
-    },
-    {
-      "id": "SUPERADMIN-NEXORA",
+      "id": "SUPERADMIN-001",
+      "username": "bharathsathyasaijanga@gmail.com",
+      "password": "Bharath@767",
       "role": "super_admin",
-      "email": "nexoraeca@gmail.com",
-      "status": "active",
-      "fullName": "Dr. R. K. Varma (Chief Executive & Super Admin)",
-      "password": "Bharath@123",
-      "username": "nexoraeca@gmail.com",
-      "studentId": "EDU-2026-404"
+      "fullName": "Bharath",
+      "email": "bharathsathyasaijanga@gmail.com",
+      "status": "active"
     },
     {
       "id": "COUNSEL-001",
+      "username": "bharathsathyasaijanga26@gmail.com",
+      "password": "Bharath@767",
       "role": "counsellor",
-      "email": "lakshmi.prasad@educonnect.in",
-      "status": "active",
-      "fullName": "Dr. Lakshmi Prasad (Senior Academic Counselor)",
-      "password": "counsel123",
-      "username": "counsellor"
-    },
-    {
-      "id": "COUNSEL-002",
-      "role": "counsellor",
-      "email": "sandeep.rao@educonnect.in",
-      "status": "active",
-      "fullName": "Prof. Sandeep Rao (Engineering Counselor)",
-      "password": "counsel123",
-      "username": "counsellor2"
+      "fullName": "Bharath (Employee)",
+      "email": "bharathsathyasaijanga26@gmail.com",
+      "status": "active"
     },
     {
       "id": "STUDENT-001",
+      "username": "jangabharathsathyasaijanga@gmail.com",
+      "password": "Bharath@767",
       "role": "student",
-      "email": "aryan@example.com",
-      "status": "active",
-      "fullName": "Aryan Sharma",
-      "password": "student123",
-      "username": "student",
       "studentId": "EDU-2026-001",
-      "mustChangePassword": false
-    },
-    {
-      "id": "user-1790579945306",
-      "role": "student",
-      "email": "raviteja.test@example.com",
+      "fullName": "Bharath (Student)",
+      "email": "jangabharathsathyasaijanga@gmail.com",
       "status": "active",
-      "fullName": "Ravi Teja Verma",
-      "password": "MySecurePass#2026",
-      "username": "raviteja.test@example.com",
-      "createdAt": "2026-09-28T07:19:05.306Z",
-      "studentId": "EDU-2026-496",
       "mustChangePassword": false
-    },
-    {
-      "id": "user-1790586216374",
-      "role": "student",
-      "email": "test.candidate@gmail.com",
-      "status": "active",
-      "fullName": "Test Candidate",
-      "password": "MyNewSecurePassword!2026",
-      "username": "test.candidate@gmail.com",
-      "createdAt": "2026-09-28T09:03:36.374Z",
-      "studentId": "EDU-2026-527",
-      "mustChangePassword": false
-    },
-    {
-      "id": "user-1790927420702",
-      "role": "student",
-      "email": "testuser99@example.com",
-      "status": "active",
-      "fullName": "Test User",
-      "password": "Stud@6755",
-      "username": "testuser99@example.com",
-      "createdAt": "2026-10-02T07:50:20.702Z",
-      "studentId": "EDU-2026-436",
-      "temporaryPassword": "Stud@6755",
-      "mustChangePassword": true
-    },
-    {
-      "id": "SUPERADMIN-002",
-      "role": "super_admin",
-      "email": "director@educonnectindia.in",
-      "fullName": "Dr. R. K. Varma (Chief Executive & Super Admin)",
-      "password": "superadmin123",
-      "username": "superadmin"
     }
   ],
   "passwordResetLogs": [

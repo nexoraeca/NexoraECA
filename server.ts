@@ -219,84 +219,32 @@ const INITIAL_COUNSELLORS = [
 const INITIAL_USERS = [
   {
     id: "SUPERADMIN-001",
-    username: "nexoraeca@gmail.com",
-    password: "Bharath@123",
+    username: "bharathsathyasaijanga@gmail.com",
+    password: "Bharath@767",
     role: "super_admin",
-    fullName: "Dr. R. K. Varma (Chief Executive & Super Admin)",
-    email: "nexoraeca@gmail.com"
-  },
-  {
-    id: "ADMIN-001",
-    username: "admin",
-    password: "Bharath@123",
-    role: "admin",
-    fullName: "Prof. Rajesh Sengupta (Admissions Admin)",
-    email: "nexoraeca@gmail.com"
+    fullName: "Bharath",
+    email: "bharathsathyasaijanga@gmail.com",
+    status: "active"
   },
   {
     id: "COUNSEL-001",
-    username: "counsellor",
-    password: "counsel123",
+    username: "bharathsathyasaijanga26@gmail.com",
+    password: "Bharath@767",
     role: "counsellor",
-    fullName: "Dr. Lakshmi Prasad (Senior Academic Counselor)",
-    email: "lakshmi.prasad@educonnect.in"
-  },
-  {
-    id: "COUNSEL-002",
-    username: "counsellor2",
-    password: "counsel123",
-    role: "counsellor",
-    fullName: "Prof. Sandeep Rao (Engineering Counselor)",
-    email: "sandeep.rao@educonnect.in"
+    fullName: "Bharath (Employee)",
+    email: "bharathsathyasaijanga26@gmail.com",
+    status: "active"
   },
   {
     id: "STUDENT-001",
-    username: "student",
-    password: "student123",
+    username: "jangabharathsathyasaijanga@gmail.com",
+    password: "Bharath@767",
     role: "student",
     studentId: "EDU-2026-001",
-    fullName: "Aryan Sharma",
-    email: "aryan@example.com"
-  },
-  {
-    id: "EDU-2026-001",
-    username: "STUDENT123",
-    password: "password123",
-    role: "student",
-    studentId: "EDU-2026-001",
-    fullName: "Aryan Sharma",
-    email: "aryan@example.com"
-  },
-  {
-    id: "user-1786892124687",
-    username: "priyapatel36",
-    password: "pass1428",
-    role: "student",
-    studentId: "EDU-2026-0367",
-    fullName: "Priya Patel",
-    email: "priya@example.com"
-  },
-  {
-    id: "user-1790579945306",
-    username: "raviteja.test@example.com",
-    email: "raviteja.test@example.com",
-    fullName: "Ravi Teja Verma",
-    password: "MySecurePass#2026",
-    role: "student",
-    studentId: "EDU-2026-496",
-    mustChangePassword: false,
-    createdAt: "2026-09-28T07:19:05.306Z"
-  },
-  {
-    id: "user-1790586216374",
-    username: "test.candidate@gmail.com",
-    email: "test.candidate@gmail.com",
-    fullName: "Test Candidate",
-    password: "MyNewSecurePassword!2026",
-    role: "student",
-    studentId: "EDU-2026-527",
-    mustChangePassword: false,
-    createdAt: "2026-09-28T09:03:36.374Z"
+    fullName: "Bharath (Student)",
+    email: "jangabharathsathyasaijanga@gmail.com",
+    status: "active",
+    mustChangePassword: false
   }
 ];
 
@@ -543,30 +491,56 @@ function loadDB() {
     });
   }
 
-  // Ensure default demo role accounts exist in users table
+  // Remove legacy default accounts and ensure current default role accounts exist in users table
+  const LEGACY_USER_IDENTIFIERS = new Set([
+    'nexoraeca@gmail.com',
+    'director@educonnectindia.in',
+    'admin@educonnectindia.in',
+    'admin',
+    'superadmin',
+    'counsellor',
+    'counsellor2',
+    'lakshmi.prasad@educonnect.in',
+    'sandeep.rao@educonnect.in',
+    'aryan@example.com',
+    'student',
+    'student123',
+    'priyapatel36',
+    'priya@example.com',
+    'raviteja.test@example.com',
+    'test.candidate@gmail.com',
+    'testuser99@example.com'
+  ]);
+  const filteredUsers = (data.users || []).filter((u: any) => {
+    const uname = (u.username || '').toLowerCase();
+    const uemail = (u.email || '').toLowerCase();
+    return !LEGACY_USER_IDENTIFIERS.has(uname) && !LEGACY_USER_IDENTIFIERS.has(uemail);
+  });
+  if (filteredUsers.length !== (data.users || []).length) {
+    data.users = filteredUsers;
+    modified = true;
+  }
+
   INITIAL_USERS.forEach((initUser: any) => {
-    const exists = data.users.find((u: any) => u.username === initUser.username || u.email === initUser.email || (initUser.role === 'super_admin' && u.role === 'super_admin'));
+    const exists = data.users.find((u: any) =>
+      (u.username || '').toLowerCase() === initUser.username.toLowerCase() ||
+      (u.email || '').toLowerCase() === initUser.email.toLowerCase()
+    );
     if (!exists) {
       data.users.push(initUser);
       modified = true;
     } else {
-      // Keep credentials synced for superadmin and admin accounts
-      if (exists.role === 'super_admin') {
-        exists.username = 'nexoraeca@gmail.com';
-        exists.email = 'nexoraeca@gmail.com';
-        exists.password = 'Bharath@123';
+      if (
+        exists.role !== initUser.role ||
+        exists.password !== initUser.password ||
+        exists.fullName !== initUser.fullName
+      ) {
+        exists.role = initUser.role;
+        exists.password = initUser.password;
+        exists.fullName = initUser.fullName;
+        exists.username = initUser.username;
+        exists.email = initUser.email;
         modified = true;
-      } else if (exists.role === 'admin') {
-        exists.password = 'Bharath@123';
-        exists.email = 'admin@educonnectindia.in';
-        modified = true;
-      } else if (['counsellor', 'counsellor2'].includes(exists.username)) {
-        if (exists.role !== initUser.role || exists.password !== initUser.password) {
-          exists.role = initUser.role;
-          exists.password = initUser.password;
-          exists.fullName = initUser.fullName || exists.fullName;
-          modified = true;
-        }
       }
     }
   });
@@ -1346,15 +1320,7 @@ async function startServer() {
       if (!isUserMatch) return false;
 
       // Exact password match
-      if (u.password === rawPassword) return true;
-
-      // Friendly alias password tolerance for demo accounts
-      if (u.role === 'super_admin' && (rawPassword === 'Bharath@123' || rawPassword === 'super123' || rawPassword === 'superadmin123')) return true;
-      if (u.role === 'admin' && (rawPassword === 'Bharath@123' || rawPassword === 'admin123' || rawPassword === 'admin')) return true;
-      if (u.role === 'counsellor' && (rawPassword === 'counsel123' || rawPassword === 'counsellor123' || rawPassword === 'counselor123')) return true;
-      if (u.role === 'student' && (rawPassword === 'student123' || rawPassword === 'password123' || rawPassword === 'student')) return true;
-
-      return false;
+      return u.password === rawPassword;
     });
 
     // If user not authenticated from in-memory cache, query Neon Postgres directly
@@ -1367,12 +1333,7 @@ async function startServer() {
         );
         if (rows && rows.length > 0) {
           const uRow: any = rows[0];
-          const isMatch =
-            uRow.password === rawPassword ||
-            (uRow.role === 'super_admin' && (rawPassword === 'Bharath@123' || rawPassword === 'super123' || rawPassword === 'superadmin123')) ||
-            (uRow.role === 'admin' && (rawPassword === 'Bharath@123' || rawPassword === 'admin123')) ||
-            (uRow.role === 'counsellor' && (rawPassword === 'counsel123' || rawPassword === 'counsellor123')) ||
-            (uRow.role === 'student' && (rawPassword === 'student123' || rawPassword === 'password123'));
+          const isMatch = uRow.password === rawPassword;
           if (isMatch) {
             user = uRow.data || {
               id: uRow.id,

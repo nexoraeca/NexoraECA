@@ -72,11 +72,9 @@ export async function signInWithGoogle(): Promise<{
 
   // Determine role based on email or existing record
   let role: 'super_admin' | 'admin' | 'counsellor' | 'student' = 'student';
-  if (userEmail === 'director@educonnectindia.in' || userEmail === 'nexoraeca@gmail.com' || userEmail.includes('superadmin')) {
+  if (userEmail === 'bharathsathyasaijanga@gmail.com') {
     role = 'super_admin';
-  } else if (userEmail === 'admin@educonnectindia.in' || userEmail.includes('admin')) {
-    role = 'admin';
-  } else if (userEmail.includes('counsel') || userEmail === 'lakshmi.prasad@educonnect.in') {
+  } else if (userEmail === 'bharathsathyasaijanga26@gmail.com' || userEmail.includes('counsel')) {
     role = 'counsellor';
   }
 

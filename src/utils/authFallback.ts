@@ -23,41 +23,30 @@ export const PRESET_USERS: Array<{
   passwords: string[];
   user: AuthUserResponse;
 }> = [
-  // Super Administrator
+  // Default Admin (Bharath)
   {
-    usernames: ['nexoraeca@gmail.com', 'superadmin', 'director@educonnectindia.in', 'super_admin'],
-    passwords: ['Bharath@123', 'super123', 'superadmin123', 'SaiBharath@2026'],
+    usernames: ['bharathsathyasaijanga@gmail.com'],
+    passwords: ['Bharath@767'],
     user: {
       role: 'super_admin',
-      username: 'nexoraeca@gmail.com',
-      email: 'nexoraeca@gmail.com',
-      fullName: 'Dr. R. K. Varma (Chief Executive & Super Admin)'
+      username: 'bharathsathyasaijanga@gmail.com',
+      email: 'bharathsathyasaijanga@gmail.com',
+      fullName: 'Bharath'
     }
   },
-  // Admissions Administrator
+  // Default Employee / Counsellor
   {
-    usernames: ['admin', 'admin@educonnectindia.in'],
-    passwords: ['Bharath@123', 'admin123', 'admin'],
-    user: {
-      role: 'admin',
-      username: 'admin',
-      email: 'admin@educonnectindia.in',
-      fullName: 'Prof. Rajesh Sengupta (Admissions Admin)'
-    }
-  },
-  // Academic Counsellor (Dr. Lakshmi Prasad)
-  {
-    usernames: ['counsellor', 'counselor', 'lakshmi.prasad@educonnect.in', 'counsel123'],
-    passwords: ['counsel123', 'counsellor123', 'counselor123', 'Bharath@123'],
+    usernames: ['bharathsathyasaijanga26@gmail.com'],
+    passwords: ['Bharath@767'],
     user: {
       role: 'counsellor',
-      username: 'counsellor',
-      email: 'lakshmi.prasad@educonnect.in',
-      fullName: 'Dr. Lakshmi Prasad',
+      username: 'bharathsathyasaijanga26@gmail.com',
+      email: 'bharathsathyasaijanga26@gmail.com',
+      fullName: 'Bharath (Employee)',
       counsellor: {
         id: 'COUNSEL-001',
-        fullName: 'Dr. Lakshmi Prasad',
-        email: 'lakshmi.prasad@educonnect.in',
+        fullName: 'Bharath (Employee)',
+        email: 'bharathsathyasaijanga26@gmail.com',
         phone: '+91 98450 12345',
         specialization: 'Admissions & Engineering Counseling',
         status: 'available',
@@ -65,39 +54,19 @@ export const PRESET_USERS: Array<{
       }
     }
   },
-  // Academic Counsellor 2 (Prof. Sandeep Rao)
+  // Default Student
   {
-    usernames: ['counsellor2', 'sandeep.rao@educonnect.in'],
-    passwords: ['counsel123', 'counsellor123'],
-    user: {
-      role: 'counsellor',
-      username: 'counsellor2',
-      email: 'sandeep.rao@educonnect.in',
-      fullName: 'Prof. Sandeep Rao',
-      counsellor: {
-        id: 'COUNSEL-002',
-        fullName: 'Prof. Sandeep Rao',
-        email: 'sandeep.rao@educonnect.in',
-        phone: '+91 98450 54321',
-        specialization: 'Medical & Healthcare Admissions',
-        status: 'available',
-        activeCases: 8
-      }
-    }
-  },
-  // Default Demo Student (Aryan Sharma)
-  {
-    usernames: ['aryan@example.com', 'student', 'edu-2026-001', 'student123'],
-    passwords: ['student123', 'password123', 'student', 'pass123'],
+    usernames: ['jangabharathsathyasaijanga@gmail.com'],
+    passwords: ['Bharath@767'],
     user: {
       role: 'student',
-      username: 'student',
-      email: 'aryan@example.com',
-      fullName: 'Aryan Sharma',
+      username: 'jangabharathsathyasaijanga@gmail.com',
+      email: 'jangabharathsathyasaijanga@gmail.com',
+      fullName: 'Bharath (Student)',
       student: {
         id: 'EDU-2026-001',
-        fullName: 'Aryan Sharma',
-        email: 'aryan@example.com',
+        fullName: 'Bharath (Student)',
+        email: 'jangabharathsathyasaijanga@gmail.com',
         mobile: '+91 98765 43210',
         city: 'Hyderabad',
         state: 'Telangana',
@@ -106,32 +75,7 @@ export const PRESET_USERS: Array<{
         preferredState: 'Telangana',
         admissionStatus: 'Counseling',
         examScore: 82,
-        assignedCounsellorName: 'Dr. Lakshmi Prasad'
-      }
-    }
-  },
-  // Additional Candidate (Priya Patel)
-  {
-    usernames: ['priyapatel36', 'priya@example.com'],
-    passwords: ['pass1428', 'password123', 'student123'],
-    user: {
-      role: 'student',
-      username: 'priyapatel36',
-      email: 'priyapatel@example.com',
-      fullName: 'Priya Patel',
-      student: {
-        id: 'user-1786892124687',
-        fullName: 'Priya Patel',
-        email: 'priyapatel@example.com',
-        mobile: '+91 98765 11223',
-        city: 'Ahmedabad',
-        state: 'Gujarat',
-        marks12th: 92,
-        interestedCourse: 'B.Tech IT',
-        preferredState: 'Gujarat',
-        admissionStatus: 'Eligible',
-        examScore: 89,
-        assignedCounsellorName: 'Dr. Lakshmi Prasad'
+        assignedCounsellorName: 'Bharath (Employee)'
       }
     }
   }
@@ -150,7 +94,7 @@ export function authenticateLocally(rawInput: string, rawPassword: string): Auth
   for (const item of PRESET_USERS) {
     const isMatch = item.usernames.some(u => u.toLowerCase() === input);
     if (isMatch) {
-      const isPassMatch = item.passwords.includes(pass) || pass === 'Bharath@123';
+      const isPassMatch = item.passwords.includes(pass);
       if (isPassMatch) {
         return item.user;
       }
@@ -173,7 +117,7 @@ export function authenticateLocally(rawInput: string, rawPassword: string): Auth
     });
 
     if (matchedUser) {
-      if (matchedUser.password === pass || pass === 'Bharath@123') {
+      if (matchedUser.password === pass) {
         const studentObj = allStudents.find(s => s.id === matchedUser.id || s.email?.toLowerCase() === input || s.id === matchedUser.studentId);
         return {
           role: matchedUser.role || 'student',
@@ -201,7 +145,7 @@ export function authenticateLocally(rawInput: string, rawPassword: string): Auth
     });
 
     if (matchedStudent) {
-      if (matchedStudent.temporaryPassword === pass || matchedStudent.password === pass || pass === 'student123' || pass === 'password123' || pass === 'Bharath@123') {
+      if (matchedStudent.temporaryPassword === pass || matchedStudent.password === pass) {
         return {
           role: 'student',
           username: matchedStudent.email || matchedStudent.id,

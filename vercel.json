@@ -8,7 +8,7 @@
       "destination": "/api/login"
     },
     {
-      "source": "/((?!api/.*).*)",
+      "source": "/((?!api/|sitemap\\.xml|sitemap_index\\.xml|robots\\.txt).*)",
       "destination": "/index.html"
     }
   ]
