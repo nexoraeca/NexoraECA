@@ -45,6 +45,12 @@ export default function StudentDashboard({ student, username, onLogout }: Studen
   const [examTimer, setExamTimer] = useState<number>(7200); // Default 120 mins (2 hrs)
   const [examCompleted, setExamCompleted] = useState<boolean>(false);
   const [lastSubmittedAttempt, setLastSubmittedAttempt] = useState<any>(null);
+  const [nowTs, setNowTs] = useState<number>(() => Date.now());
+
+  useEffect(() => {
+    const id = setInterval(() => setNowTs(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
   const [resultsPublished, setResultsPublished] = useState<{ [examId: string]: boolean }>({});
   const [results, setResults] = useState<ExamAttempt[]>([]);
 
@@ -1430,7 +1436,7 @@ export default function StudentDashboard({ student, username, onLogout }: Studen
                 // PRE-EXAM SCHEDULING & REGISTRATION FLOW (Spec #1, #3, #4, #5, #6)
                 <div className="max-w-3xl mx-auto space-y-6">
                   {/* Available Tests / Stream Selector (MPC, BiPC, etc.) */}
-                  {availableExams.length > 1 && (
+                  {availableExams.length >= 1 && (
                     <div className="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
                       <div className="flex items-center justify-between gap-2">
                         <div>
@@ -1645,25 +1651,64 @@ export default function StudentDashboard({ student, username, onLogout }: Studen
                             </div>
                           </div>
 
-                          {/* Action Buttons */}
-                          <div className="space-y-2">
-                            <button
-                              onClick={() => handleCheckAndStartExam(false)}
-                              className="w-full py-4 bg-[#0B192C] hover:bg-[#1E293B] text-white font-extrabold rounded-2xl shadow-xl shadow-[#0B192C]/20 flex items-center justify-center gap-2 text-sm transition-all cursor-pointer"
-                            >
-                              <Play className="h-4.5 w-4.5 text-amber-400" />
-                              Enter Monitored Examination Mode
-                            </button>
+                          {/* Action Buttons with Live Countdown & Time-Window Enforcement */}
+                          {(() => {
+                            const isFlexible =
+                              !examRegistration.scheduledDate ||
+                              examRegistration.scheduledDate.toLowerCase().includes('flexible') ||
+                              examRegistration.scheduledDate.toLowerCase().includes('today');
+                            const parsedStart = !isFlexible && examRegistration.scheduledStartTime
+                              ? new Date(`${examRegistration.scheduledDate} ${examRegistration.scheduledStartTime}`)
+                              : null;
+                            const isValidFuture = parsedStart && !isNaN(parsedStart.getTime()) && nowTs < parsedStart.getTime();
+                            const remainingMs = isValidFuture ? Math.max(0, parsedStart!.getTime() - nowTs) : 0;
+                            const days = Math.floor(remainingMs / 86400000);
+                            const hours = Math.floor((remainingMs % 86400000) / 3600000);
+                            const mins = Math.floor((remainingMs % 3600000) / 60000);
+                            const secs = Math.floor((remainingMs % 60000) / 1000);
 
-                            {/* Demo / Flexible Window Testing helper */}
-                            <button
-                              onClick={() => handleCheckAndStartExam(true)}
-                              className="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-                            >
-                              <Eye className="h-3.5 w-3.5 text-[#0057D9]" />
-                              Instant Access Mode (Test Monitored Exam Engine)
-                            </button>
-                          </div>
+                            if (isValidFuture) {
+                              return (
+                                <div className="space-y-3">
+                                  <div className="p-4 bg-amber-50 border border-amber-200 rounded-2xl text-center space-y-1.5">
+                                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-700 block">
+                                      Waiting for Scheduled Exam Time
+                                    </span>
+                                    <div className="text-xl font-black font-mono text-slate-900">
+                                      {days > 0 ? `${days}d ` : ''}{String(hours).padStart(2, '0')}h : {String(mins).padStart(2, '0')}m : {String(secs).padStart(2, '0')}s
+                                    </div>
+                                    <p className="text-[11px] text-slate-600">
+                                      Your exam will unlock automatically at <strong>{examRegistration.scheduledDate} {examRegistration.scheduledStartTime}</strong>. Once unlocked, you can attend at any time.
+                                    </p>
+                                  </div>
+                                  <button
+                                    type="button"
+                                    disabled
+                                    className="w-full py-4 bg-slate-200 text-slate-500 font-extrabold rounded-2xl flex items-center justify-center gap-2 text-sm cursor-not-allowed"
+                                  >
+                                    <Lock className="h-4 w-4" />
+                                    Exam Locked Until Scheduled Time
+                                  </button>
+                                </div>
+                              );
+                            }
+
+                            return (
+                              <div className="space-y-2">
+                                <div className="p-3 bg-emerald-100/70 border border-emerald-300 rounded-xl text-xs font-bold text-emerald-900 flex items-center justify-center gap-2">
+                                  <CheckCircle2 className="h-4 w-4 text-emerald-700" />
+                                  <span>Exam Window Active — You can attend your test at any time now!</span>
+                                </div>
+                                <button
+                                  onClick={() => handleCheckAndStartExam(false)}
+                                  className="w-full py-4 bg-[#0B192C] hover:bg-[#1E293B] text-white font-extrabold rounded-2xl shadow-xl shadow-[#0B192C]/20 flex items-center justify-center gap-2 text-sm transition-all cursor-pointer"
+                                >
+                                  <Play className="h-4.5 w-4.5 text-amber-400" />
+                                  Start Examination Now
+                                </button>
+                              </div>
+                            );
+                          })()}
                         </div>
                       )}
                     </div>
@@ -2324,6 +2369,28 @@ export default function StudentDashboard({ student, username, onLogout }: Studen
 
               {/* Order Summary */}
               <div className="p-6 space-y-5">
+                {availableExams.length > 0 && (
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-bold text-slate-700 block">
+                      Select Examination / Test to Write *
+                    </label>
+                    <select
+                      value={exam.id}
+                      onChange={(e) => {
+                        const chosen = availableExams.find(ex => ex.id === e.target.value);
+                        if (chosen) handleSelectExam(chosen);
+                      }}
+                      className="w-full bg-blue-50/50 border border-blue-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 outline-none focus:border-[#0057D9]"
+                    >
+                      {availableExams.map(ex => (
+                        <option key={ex.id} value={ex.id}>
+                          {ex.title} ({ex.course || 'All Streams'}) — ₹{ex.fee ?? 500}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+
                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2 text-xs">
                   <div className="flex justify-between">
                     <span className="text-slate-500">Candidate:</span>
