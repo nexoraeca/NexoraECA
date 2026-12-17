@@ -5,7 +5,7 @@ import fs from "fs";
 import { GoogleGenAI } from "@google/genai";
 import sgMail from "@sendgrid/mail";
 import { DEFAULT_COLLEGES } from "./src/data/colleges.js";
-import { initNeonDatabase, syncDatabaseToNeon, fetchDatabaseFromNeon, getNeonSql } from "./src/db/neon.js";
+import { initNeonDatabase, syncDatabaseToNeon, syncCollectionToNeon, fetchDatabaseFromNeon, getNeonSql } from "./src/db/neon.js";
 
 const DB_FILE = path.join(process.cwd(), "database.json");
 const DB_BACKUP_1 = path.join(process.cwd(), "database.backup.json");
@@ -648,26 +648,41 @@ export async function flushNeonSync() {
   }
 }
 
+async function saveAndSync(data: any, collections: string[]) {
+  dbCache = data;
+  try {
+    const jsonStr = JSON.stringify(data, null, 2);
+    fs.writeFileSync(DB_FILE, jsonStr);
+    fs.writeFileSync(DB_BACKUP_1, jsonStr);
+    fs.writeFileSync(DB_BACKUP_2, jsonStr);
+  } catch {}
+  await Promise.all(
+    collections.map((col) => syncCollectionToNeon(col, data[col] ?? []))
+  );
+}
+
 let dbInitPromise: Promise<void> | null = null;
-export async function ensureDbInitialized() {
-  if (dbCache) return;
-  if (!dbInitPromise) {
+export async function ensureDbInitialized(forceRefresh = false) {
+  if (dbCache && !forceRefresh) return;
+  if (!dbInitPromise || forceRefresh) {
     dbInitPromise = (async () => {
       try {
-        await initNeonDatabase();
+        if (!dbCache) {
+          await initNeonDatabase();
+        }
         const neonData = await fetchDatabaseFromNeon();
         if (neonData && Object.keys(neonData).length > 0) {
           dbCache = neonData;
           try {
             fs.writeFileSync(DB_FILE, JSON.stringify(dbCache, null, 2));
           } catch {}
-        } else {
+        } else if (!dbCache) {
           dbCache = loadDB();
           await syncDatabaseToNeon(dbCache);
         }
       } catch (neonInitErr: any) {
         console.warn("[Server] Neon Postgres initial sync error (using local mirror fallback):", neonInitErr?.message || neonInitErr);
-        dbCache = loadDB();
+        if (!dbCache) dbCache = loadDB();
       }
     })();
   }
@@ -714,9 +729,10 @@ export function registerApiRoutes(app: express.Express) {
   app.use(express.json({ limit: "15mb" }));
   app.use(express.urlencoded({ extended: true, limit: "15mb" }));
 
-  // Ensure Neon DB is loaded on serverless cold starts
+  // Ensure Neon DB is loaded (and refreshed on serverless so multi-instance reads never go stale)
   app.use(async (_req, _res, next) => {
-    await ensureDbInitialized();
+    const isServerless = Boolean(process.env.VERCEL || process.env.VERCEL_ENV);
+    await ensureDbInitialized(isServerless);
     next();
   });
 
@@ -2410,7 +2426,7 @@ export function registerApiRoutes(app: express.Express) {
     res.json(exam);
   });
 
-  app.post("/api/exams", (req: Request, res: Response) => {
+  app.post("/api/exams", async (req: Request, res: Response) => {
     try {
       const db = loadDB();
       if (!Array.isArray(db.exams)) db.exams = [];
@@ -2478,7 +2494,7 @@ export function registerApiRoutes(app: express.Express) {
         createdAt: new Date().toISOString()
       };
       db.exams.push(newExam);
-      saveDB(db);
+      await saveAndSync(db, ["exams"]);
       res.status(201).json(newExam);
     } catch (err: any) {
       console.error("[API /api/exams POST] Error:", err);
@@ -2486,7 +2502,7 @@ export function registerApiRoutes(app: express.Express) {
     }
   });
 
-  app.put("/api/exams/:id", (req: Request, res: Response) => {
+  app.put("/api/exams/:id", async (req: Request, res: Response) => {
     const db = loadDB();
     const idx = (db.exams || []).findIndex((e: any) => e.id === req.params.id);
     if (idx === -1) return res.status(404).json({ error: "Exam not found" });
@@ -2504,7 +2520,7 @@ export function registerApiRoutes(app: express.Express) {
       ...nextBody,
       updatedAt: new Date().toISOString()
     };
-    saveDB(db);
+    await saveAndSync(db, ["exams"]);
     res.json(db.exams[idx]);
   });
 
@@ -2514,7 +2530,7 @@ export function registerApiRoutes(app: express.Express) {
     res.json(db.questionPapers || []);
   });
 
-  app.post("/api/question-papers", (req: Request, res: Response) => {
+  app.post("/api/question-papers", async (req: Request, res: Response) => {
     try {
       const db = loadDB();
       if (!Array.isArray(db.questionPapers)) db.questionPapers = [];
@@ -2532,14 +2548,14 @@ export function registerApiRoutes(app: express.Express) {
         updatedAt: new Date().toISOString()
       };
       db.questionPapers.push(newPaper);
-      saveDB(db);
+      await saveAndSync(db, ["questionPapers"]);
       res.status(201).json(newPaper);
     } catch (err: any) {
       res.status(500).json({ error: err?.message || "Failed to create question paper." });
     }
   });
 
-  app.put("/api/question-papers/:id", (req: Request, res: Response) => {
+  app.put("/api/question-papers/:id", async (req: Request, res: Response) => {
     try {
       const db = loadDB();
       if (!Array.isArray(db.questionPapers)) db.questionPapers = [];
@@ -2551,22 +2567,22 @@ export function registerApiRoutes(app: express.Express) {
         ...req.body,
         updatedAt: new Date().toISOString()
       };
-      saveDB(db);
+      await saveAndSync(db, ["questionPapers"]);
       res.json(db.questionPapers[idx]);
     } catch (err: any) {
       res.status(500).json({ error: err?.message || "Failed to update question paper." });
     }
   });
 
-  app.delete("/api/question-papers/:id", (req: Request, res: Response) => {
+  app.delete("/api/question-papers/:id", async (req: Request, res: Response) => {
     const db = loadDB();
     db.questionPapers = (db.questionPapers || []).filter((p: any) => p.id !== req.params.id);
-    saveDB(db);
+    await saveAndSync(db, ["questionPapers"]);
     res.json({ success: true });
   });
 
   // Release / Publish an Exam with Admin-Configured Date & Slots
-  app.post("/api/exams/:id/release", (req: Request, res: Response) => {
+  app.post("/api/exams/:id/release", async (req: Request, res: Response) => {
     const db = loadDB();
     const exam = (db.exams || []).find((e: any) => e.id === req.params.id);
     if (!exam) return res.status(404).json({ error: "Exam not found" });
@@ -2594,7 +2610,7 @@ export function registerApiRoutes(app: express.Express) {
       createdAt: new Date().toISOString()
     });
 
-    saveDB(db);
+    await saveAndSync(db, ["exams", "notifications"]);
     res.json({ success: true, exam });
   });
 
@@ -2660,7 +2676,7 @@ export function registerApiRoutes(app: express.Express) {
   });
 
   // Verify / Complete Student Exam Payment
-  app.post("/api/exams/payment/verify", (req: Request, res: Response) => {
+  app.post("/api/exams/payment/verify", async (req: Request, res: Response) => {
     const { studentId, examId, amount, paymentId, paymentMethod } = req.body;
     if (!studentId || !examId) {
       return res.status(400).json({ error: "studentId and examId are required." });
@@ -2704,12 +2720,12 @@ export function registerApiRoutes(app: express.Express) {
       createdAt: new Date().toISOString()
     });
 
-    saveDB(db);
+    await saveAndSync(db, ["examRegistrations", "notifications"]);
     res.json({ success: true, registration: registrationRecord });
   });
 
   // Student Selects & Locks Available Slot
-  app.post("/api/exams/slots/book", (req: Request, res: Response) => {
+  app.post("/api/exams/slots/book", async (req: Request, res: Response) => {
     const { studentId, examId, slotId } = req.body;
     if (!studentId || !examId || !slotId) {
       return res.status(400).json({ error: "studentId, examId, and slotId are required." });
@@ -2790,7 +2806,7 @@ export function registerApiRoutes(app: express.Express) {
       createdAt: new Date().toISOString()
     });
 
-    saveDB(db);
+    await saveAndSync(db, ["exams", "examRegistrations", "notifications"]);
     res.json({ success: true, registration: reg });
   });
 
@@ -3104,7 +3120,7 @@ export function registerApiRoutes(app: express.Express) {
   });
 
   // Strict Exam Submit with Anti-Cheating & Auto-Submit Handling
-  app.post("/api/exams/submit", (req: Request, res: Response) => {
+  app.post("/api/exams/submit", async (req: Request, res: Response) => {
     const { 
       studentId, 
       examId, 
@@ -3250,7 +3266,7 @@ export function registerApiRoutes(app: express.Express) {
       createdAt: new Date().toISOString()
     });
 
-    saveDB(db);
+    await saveAndSync(db, ["attempts", "examRegistrations", "students", "notifications"]);
     res.json({ success: true, attempt });
   });
 

@@ -549,6 +549,25 @@ export async function syncDatabaseToNeon(db: any) {
 }
 
 /**
+ * Fast single-collection sync to Neon Postgres app_state (used before returning HTTP responses on serverless)
+ */
+export async function syncCollectionToNeon(collectionName: string, records: any): Promise<void> {
+  try {
+    const sql = getNeonSql();
+    const jsonVal = JSON.stringify(records);
+    await sql.query(
+      `INSERT INTO app_state (collection_name, records, updated_at)
+       VALUES ($1, $2::jsonb, NOW())
+       ON CONFLICT (collection_name)
+       DO UPDATE SET records = EXCLUDED.records, updated_at = NOW();`,
+      [collectionName, jsonVal]
+    );
+  } catch (err) {
+    console.error(`[Neon] Error syncing collection ${collectionName}:`, err);
+  }
+}
+
+/**
  * Fetch complete database state from Neon Postgres
  */
 export async function fetchDatabaseFromNeon(): Promise<any | null> {
