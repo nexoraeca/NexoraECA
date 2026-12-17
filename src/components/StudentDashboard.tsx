@@ -40,7 +40,7 @@ export default function StudentDashboard({ student, username, onLogout }: Studen
   const [exam, setExam] = useState<Exam | null>(null);
   const [examStarted, setExamStarted] = useState<boolean>(false);
   const [currentQuestionIdx, setCurrentQuestionIdx] = useState<number>(0);
-  const [answers, setAnswers] = useState<{ [qId: string]: number[] }>({});
+  const [answers, setAnswers] = useState<{ [qId: string]: number[] | string }>({});
   const [examTimer, setExamTimer] = useState<number>(7200); // Default 120 mins (2 hrs)
   const [examCompleted, setExamCompleted] = useState<boolean>(false);
   const [resultsPublished, setResultsPublished] = useState<{ [examId: string]: boolean }>({});
@@ -498,7 +498,8 @@ export default function StudentDashboard({ student, username, onLogout }: Studen
   const handleAnswerSelect = (optionIdx: number, type: string) => {
     if (!exam) return;
     const qId = exam.questions[currentQuestionIdx].id;
-    const currentAns = answers[qId] || [];
+    const rawAns = answers[qId];
+    const currentAns = Array.isArray(rawAns) ? rawAns : [];
 
     if (type === 'multiple-choice') {
       if (currentAns.includes(optionIdx)) {
@@ -1240,7 +1241,8 @@ export default function StudentDashboard({ student, username, onLogout }: Studen
                         </div>
                         <div className="grid grid-cols-5 gap-2 max-h-48 overflow-y-auto pr-1">
                           {exam.questions.map((q, idx) => {
-                            const isAnswered = answers[q.id]?.length > 0;
+                            const ansVal = answers[q.id];
+                            const isAnswered = typeof ansVal === 'string' ? ansVal.trim().length > 0 : (Array.isArray(ansVal) && ansVal.length > 0);
                             const isActive = idx === currentQuestionIdx;
                             return (
                               <button
@@ -1297,11 +1299,29 @@ export default function StudentDashboard({ student, username, onLogout }: Studen
                         {exam.questions[currentQuestionIdx].text}
                       </h3>
 
-                      {/* Options List */}
+                      {/* Written Response OR Options List */}
+                      {exam.questions[currentQuestionIdx].type === 'written' ? (
+                        <div className="space-y-2">
+                          <label className="text-xs font-bold text-slate-600 block">
+                            Write your answer below:
+                          </label>
+                          <textarea
+                            rows={6}
+                            placeholder="Type your detailed written answer here..."
+                            value={typeof answers[exam.questions[currentQuestionIdx].id] === 'string' ? (answers[exam.questions[currentQuestionIdx].id] as string) : ''}
+                            onChange={(e) => {
+                              const qId = exam.questions[currentQuestionIdx].id;
+                              setAnswers({ ...answers, [qId]: e.target.value });
+                            }}
+                            className="w-full p-4 rounded-2xl border border-slate-200 focus:border-[#0057D9] bg-slate-50 focus:bg-white text-sm text-slate-900 outline-none transition-all leading-relaxed"
+                          />
+                        </div>
+                      ) : (
                       <div className="space-y-3">
                         {exam.questions[currentQuestionIdx].options.map((option, oIdx) => {
                           const qId = exam.questions[currentQuestionIdx].id;
-                          const isSelected = answers[qId]?.includes(oIdx);
+                          const rawAns = answers[qId];
+                          const isSelected = Array.isArray(rawAns) && rawAns.includes(oIdx);
                           return (
                             <button
                               key={oIdx}
@@ -1322,6 +1342,7 @@ export default function StudentDashboard({ student, username, onLogout }: Studen
                           );
                         })}
                       </div>
+                      )}
                     </div>
 
                     {/* Bottom Controls */}

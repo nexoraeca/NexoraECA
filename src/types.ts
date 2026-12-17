@@ -135,9 +135,10 @@ export interface Student {
 export interface Question {
   id: string;
   text: string;
-  type: 'mcq' | 'true-false' | 'single-choice' | 'multiple-choice';
+  type: 'mcq' | 'true-false' | 'single-choice' | 'multiple-choice' | 'written';
   options: string[];
   correctAnswers: number[]; // Index of correct option(s)
+  sampleAnswer?: string; // Optional reference answer for written questions
 }
 
 export type ExamStatus = 

@@ -982,10 +982,31 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
     const url = editingExamId ? `/api/exams/${editingExamId}` : '/api/exams';
     const method = editingExamId ? 'PUT' : 'POST';
 
-    // If new exam and no questions selected, inject default aptitude questions
+    // Validate custom questions if any were added
+    const customQuestions = examForm.questions || [];
+    for (let i = 0; i < customQuestions.length; i++) {
+      const q = customQuestions[i];
+      if (!q.text || !q.text.trim()) {
+        alert(`Please enter the question text for Question #${i + 1}.`);
+        return;
+      }
+      if (q.type !== 'written') {
+        const opts = q.options || [];
+        if (opts.length < 2 || opts.some(o => !o || !o.trim())) {
+          alert(`Please fill in all options for Question #${i + 1} (MCQ).`);
+          return;
+        }
+        if (!q.correctAnswers || q.correctAnswers.length === 0) {
+          alert(`Please select the correct answer for Question #${i + 1}.`);
+          return;
+        }
+      }
+    }
+
+    // If new exam and no questions added, inject default aptitude questions
     const finalForm = {
       ...examForm,
-      questions: (examForm.questions && examForm.questions.length > 0) ? examForm.questions : [
+      questions: customQuestions.length > 0 ? customQuestions : [
         {
           id: "q-apt-01",
           text: "A vehicle covers 180 km in 3 hours. What is its speed in meters per second (m/s)?",
@@ -5193,15 +5214,189 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
                     </div>
                   </div>
 
-                  {/* Question Bank Notice */}
-                  <div className="p-3.5 bg-blue-50/70 border border-blue-200 rounded-2xl text-xs text-slate-700 flex items-start gap-3">
-                    <BookOpen className="h-4 w-4 text-[#0057D9] shrink-0 mt-0.5" />
-                    <div className="space-y-1">
-                      <span className="font-bold text-slate-900 block">Standard Aptitude Question Bank Included</span>
-                      <p className="text-[11px] text-slate-600 leading-normal">
-                        Includes standard multi-choice questions assessing speed, series logic, data structures, compound interest, and verbal reasoning with verified answer keys.
-                      </p>
+                  {/* Dynamic Question Builder (MCQ 4-Option & Written Questions) */}
+                  <div className="p-4 bg-slate-50/90 border border-slate-200 rounded-2xl space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <span className="font-extrabold text-slate-900 text-xs flex items-center gap-1.5">
+                          <BookOpen className="h-4 w-4 text-[#0057D9]" />
+                          Exam Question Builder ({(examForm.questions || []).length} Question{(examForm.questions || []).length === 1 ? '' : 's'})
+                        </span>
+                        <p className="text-[10px] text-slate-500 mt-0.5">
+                          Add as many MCQ (4 options) or Written Answer questions as you want.
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const nextQ: Question = {
+                              id: `q-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+                              text: '',
+                              type: 'mcq',
+                              options: ['', '', '', ''],
+                              correctAnswers: [0]
+                            };
+                            setExamForm(prev => ({ ...prev, questions: [...(prev.questions || []), nextQ] }));
+                          }}
+                          className="px-2.5 py-1.5 bg-[#0057D9] hover:bg-blue-700 text-white font-bold rounded-lg text-[11px] flex items-center gap-1 cursor-pointer transition-all"
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                          Add MCQ (4 Options)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const nextQ: Question = {
+                              id: `q-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+                              text: '',
+                              type: 'written',
+                              options: [],
+                              correctAnswers: [],
+                              sampleAnswer: ''
+                            };
+                            setExamForm(prev => ({ ...prev, questions: [...(prev.questions || []), nextQ] }));
+                          }}
+                          className="px-2.5 py-1.5 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-lg text-[11px] flex items-center gap-1 cursor-pointer transition-all"
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                          Add Written Question
+                        </button>
+                      </div>
                     </div>
+
+                    {(examForm.questions || []).length === 0 ? (
+                      <div className="p-3 bg-blue-50/70 border border-blue-200 rounded-xl text-[11px] text-slate-600 flex items-center justify-between gap-3">
+                        <span>No custom questions added yet. Click <strong>Add MCQ (4 Options)</strong> or <strong>Add Written Question</strong> above, or leave empty to use the 5 default aptitude questions.</span>
+                      </div>
+                    ) : (
+                      <div className="space-y-3 max-h-80 overflow-y-auto pr-1">
+                        {(examForm.questions || []).map((q, qIdx) => (
+                          <div key={q.id} className="p-3.5 bg-white border border-slate-200 rounded-xl space-y-2.5 shadow-2xs">
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="flex items-center gap-2">
+                                <span className="px-2 py-0.5 bg-slate-900 text-white rounded-md font-mono font-bold text-[10px]">
+                                  Q{qIdx + 1}
+                                </span>
+                                <select
+                                  value={q.type === 'written' ? 'written' : 'mcq'}
+                                  onChange={(e) => {
+                                    const newType = e.target.value as 'mcq' | 'written';
+                                    setExamForm(prev => ({
+                                      ...prev,
+                                      questions: (prev.questions || []).map((item, idx) => {
+                                        if (idx !== qIdx) return item;
+                                        if (newType === 'written') {
+                                          return { ...item, type: 'written', options: [], correctAnswers: [], sampleAnswer: item.sampleAnswer || '' };
+                                        }
+                                        const opts = (item.options && item.options.length >= 4) ? item.options.slice(0, 4) : ['', '', '', ''];
+                                        return { ...item, type: 'mcq', options: opts, correctAnswers: item.correctAnswers?.length ? item.correctAnswers : [0] };
+                                      })
+                                    }));
+                                  }}
+                                  className="bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 text-[10px] font-bold text-slate-700 outline-none"
+                                >
+                                  <option value="mcq">MCQ (4 Options)</option>
+                                  <option value="written">Written Answer (Student Types)</option>
+                                </select>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setExamForm(prev => ({
+                                    ...prev,
+                                    questions: (prev.questions || []).filter((_, idx) => idx !== qIdx)
+                                  }));
+                                }}
+                                className="p-1 text-rose-500 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                                title="Remove Question"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
+                            </div>
+
+                            <textarea
+                              rows={2}
+                              placeholder={`Enter Question #${qIdx + 1} text...`}
+                              value={q.text}
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                setExamForm(prev => ({
+                                  ...prev,
+                                  questions: (prev.questions || []).map((item, idx) => idx === qIdx ? { ...item, text: val } : item)
+                                }));
+                              }}
+                              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-900 outline-none focus:border-[#0057D9]"
+                            />
+
+                            {q.type === 'written' ? (
+                              <div className="space-y-1">
+                                <label className="text-[10px] font-bold text-purple-700 block">
+                                  Reference / Model Answer (Optional — visible to evaluator)
+                                </label>
+                                <textarea
+                                  rows={2}
+                                  placeholder="Optional expected points or model answer for manual grading..."
+                                  value={q.sampleAnswer || ''}
+                                  onChange={(e) => {
+                                    const val = e.target.value;
+                                    setExamForm(prev => ({
+                                      ...prev,
+                                      questions: (prev.questions || []).map((item, idx) => idx === qIdx ? { ...item, sampleAnswer: val } : item)
+                                    }));
+                                  }}
+                                  className="w-full bg-purple-50/40 border border-purple-200 rounded-xl px-3 py-1.5 text-[11px] text-slate-800 outline-none focus:border-purple-500"
+                                />
+                              </div>
+                            ) : (
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                {[0, 1, 2, 3].map((optIdx) => {
+                                  const isCorrect = (q.correctAnswers || []).includes(optIdx);
+                                  return (
+                                    <div key={optIdx} className={`flex items-center gap-1.5 p-1.5 rounded-xl border ${isCorrect ? 'bg-emerald-50 border-emerald-300' : 'bg-slate-50 border-slate-200'}`}>
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          setExamForm(prev => ({
+                                            ...prev,
+                                            questions: (prev.questions || []).map((item, idx) => idx === qIdx ? { ...item, correctAnswers: [optIdx] } : item)
+                                          }));
+                                        }}
+                                        className={`h-5 w-5 rounded-full shrink-0 flex items-center justify-center text-[10px] font-black border cursor-pointer transition-all ${
+                                          isCorrect ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-400 border-slate-300 hover:border-emerald-400'
+                                        }`}
+                                        title="Mark as Correct Answer"
+                                      >
+                                        {isCorrect ? '✓' : String.fromCharCode(65 + optIdx)}
+                                      </button>
+                                      <input
+                                        type="text"
+                                        placeholder={`Option ${String.fromCharCode(65 + optIdx)}`}
+                                        value={(q.options && q.options[optIdx]) || ''}
+                                        onChange={(e) => {
+                                          const val = e.target.value;
+                                          setExamForm(prev => ({
+                                            ...prev,
+                                            questions: (prev.questions || []).map((item, idx) => {
+                                              if (idx !== qIdx) return item;
+                                              const nextOpts = [...(item.options || ['', '', '', ''])];
+                                              while (nextOpts.length < 4) nextOpts.push('');
+                                              nextOpts[optIdx] = val;
+                                              return { ...item, options: nextOpts };
+                                            })
+                                          }));
+                                        }}
+                                        className="w-full bg-transparent text-[11px] font-medium text-slate-800 outline-none"
+                                      />
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
                   <div className="flex gap-3 pt-2">
@@ -5962,10 +6157,28 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
                               </div>
                             </div>
 
-                            {/* Options List with Student Selection & Key Highlight */}
+                            {/* Written Response OR Options List with Student Selection & Key Highlight */}
+                            {q.type === 'written' ? (
+                              <div className="space-y-2 text-xs">
+                                <div className="p-3.5 rounded-xl bg-white border border-slate-200 space-y-1">
+                                  <span className="text-[10px] font-extrabold uppercase text-purple-700 block">Student Written Answer</span>
+                                  <p className="text-slate-800 whitespace-pre-wrap leading-relaxed">
+                                    {typeof studentAnswers === 'string' && studentAnswers.trim()
+                                      ? studentAnswers
+                                      : (Array.isArray(studentAnswers) && studentAnswers.length > 0 ? studentAnswers.join('\n') : 'No response submitted.')}
+                                  </p>
+                                </div>
+                                {(q as any).sampleAnswer && (
+                                  <div className="p-3 rounded-xl bg-emerald-50/60 border border-dashed border-emerald-300 space-y-1">
+                                    <span className="text-[10px] font-extrabold uppercase text-emerald-800 block">Reference / Model Answer</span>
+                                    <p className="text-emerald-950 whitespace-pre-wrap">{(q as any).sampleAnswer}</p>
+                                  </div>
+                                )}
+                              </div>
+                            ) : (
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                               {q.options.map(opt => {
-                                const isStudentChoice = studentAnswers.includes(opt.id);
+                                const isStudentChoice = Array.isArray(studentAnswers) && studentAnswers.includes(opt.id);
                                 const isOfficialKey = correctAnswers.includes(opt.id);
 
                                 return (
@@ -6000,6 +6213,7 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
                                 );
                               })}
                             </div>
+                            )}
 
                             {/* Question Specific Note */}
                             <div className="pt-2">

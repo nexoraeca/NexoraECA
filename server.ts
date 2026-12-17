@@ -3034,8 +3034,14 @@ export function registerApiRoutes(app: express.Express) {
 
     if (exam.questions) {
       exam.questions.forEach((q: any) => {
-        const studentAns = answers[q.id] || [];
-        const correctAns = q.correctAnswers || [];
+        if (q.type === "written") {
+          // Written answers are graded manually by evaluators
+          questionMarks[q.id] = 0;
+          return;
+        }
+        const rawStudentAns = answers[q.id];
+        const studentAns = Array.isArray(rawStudentAns) ? rawStudentAns : [];
+        const correctAns = Array.isArray(q.correctAnswers) ? q.correctAnswers : [];
 
         let isCorrect = false;
         if (q.type === "multiple-choice") {
