@@ -4164,6 +4164,1816 @@
       ],
       "createdAt": "2026-12-17T07:25:50.681Z",
       "updatedAt": "2026-12-17T07:25:50.682Z"
+    },
+    {
+      "id": "paper-bipc-120",
+      "title": "BIPC",
+      "stream": "BiPC",
+      "description": "BiPC Question Paper – 120 Marks (Botany, Zoology, Physics, Chemistry, English & Reasoning)",
+      "questions": [
+        {
+          "id": "bipc-q1",
+          "subject": "Botany",
+          "text": "Which part of the plant conducts photosynthesis?",
+          "type": "mcq",
+          "options": [
+            "Root",
+            "Stem",
+            "Leaf",
+            "Flower"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q2",
+          "subject": "Botany",
+          "text": "Which pigment gives plants their green colour?",
+          "type": "mcq",
+          "options": [
+            "Haemoglobin",
+            "Chlorophyll",
+            "Melanin",
+            "Carotene"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q3",
+          "subject": "Botany",
+          "text": "Which organelle is known as the powerhouse of the cell?",
+          "type": "mcq",
+          "options": [
+            "Nucleus",
+            "Ribosome",
+            "Mitochondria",
+            "Vacuole"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q4",
+          "subject": "Botany",
+          "text": "Which gas is absorbed by plants during photosynthesis?",
+          "type": "mcq",
+          "options": [
+            "Oxygen",
+            "Nitrogen",
+            "Carbon dioxide",
+            "Hydrogen"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q5",
+          "subject": "Botany",
+          "text": "Which part of a plant absorbs water from the soil?",
+          "type": "mcq",
+          "options": [
+            "Leaf",
+            "Root",
+            "Flower",
+            "Fruit"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q6",
+          "subject": "Botany",
+          "text": "Which tissue transports water in plants?",
+          "type": "mcq",
+          "options": [
+            "Phloem",
+            "Xylem",
+            "Epidermis",
+            "Cortex"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q7",
+          "subject": "Botany",
+          "text": "Which tissue transports food in plants?",
+          "type": "mcq",
+          "options": [
+            "Xylem",
+            "Phloem",
+            "Cambium",
+            "Epidermis"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q8",
+          "subject": "Botany",
+          "text": "What is the basic unit of life?",
+          "type": "mcq",
+          "options": [
+            "Tissue",
+            "Organ",
+            "Cell",
+            "Organ system"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q9",
+          "subject": "Botany",
+          "text": "Which structure controls the activities of a cell?",
+          "type": "mcq",
+          "options": [
+            "Nucleus",
+            "Cell wall",
+            "Vacuole",
+            "Cytoplasm"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "bipc-q10",
+          "subject": "Botany",
+          "text": "Which plant hormone is mainly responsible for cell elongation?",
+          "type": "mcq",
+          "options": [
+            "Auxin",
+            "Ethylene",
+            "Abscisic acid",
+            "Cytokinin"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "bipc-q11",
+          "subject": "Botany",
+          "text": "Which of the following is a flowering plant?",
+          "type": "mcq",
+          "options": [
+            "Fern",
+            "Moss",
+            "Mango",
+            "Algae"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q12",
+          "subject": "Botany",
+          "text": "Which part of the flower produces pollen grains?",
+          "type": "mcq",
+          "options": [
+            "Stigma",
+            "Anther",
+            "Ovary",
+            "Sepal"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q13",
+          "subject": "Botany",
+          "text": "Which process involves the loss of water vapour from plant leaves?",
+          "type": "mcq",
+          "options": [
+            "Respiration",
+            "Transpiration",
+            "Photosynthesis",
+            "Germination"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q14",
+          "subject": "Botany",
+          "text": "Which of the following is a leguminous plant?",
+          "type": "mcq",
+          "options": [
+            "Rice",
+            "Wheat",
+            "Pea",
+            "Maize"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q15",
+          "subject": "Botany",
+          "text": "Which mineral is essential for chlorophyll formation?",
+          "type": "mcq",
+          "options": [
+            "Magnesium",
+            "Sodium",
+            "Iodine",
+            "Chlorine"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "bipc-q16",
+          "subject": "Botany",
+          "text": "What is the male reproductive part of a flower called?",
+          "type": "mcq",
+          "options": [
+            "Pistil",
+            "Stamen",
+            "Ovary",
+            "Stigma"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q17",
+          "subject": "Botany",
+          "text": "What is the female reproductive part of a flower called?",
+          "type": "mcq",
+          "options": [
+            "Stamen",
+            "Anther",
+            "Pistil",
+            "Filament"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q18",
+          "subject": "Botany",
+          "text": "Which of the following reproduces through spores?",
+          "type": "mcq",
+          "options": [
+            "Mango",
+            "Fern",
+            "Sunflower",
+            "Pea"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q19",
+          "subject": "Botany",
+          "text": "Which organism is commonly used in the study of genetics?",
+          "type": "mcq",
+          "options": [
+            "Drosophila",
+            "Earthworm",
+            "Frog",
+            "Hydra"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "bipc-q20",
+          "subject": "Botany",
+          "text": "Which part of the seed develops into the root?",
+          "type": "mcq",
+          "options": [
+            "Plumule",
+            "Radicle",
+            "Cotyledon",
+            "Seed coat"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q21",
+          "subject": "Zoology",
+          "text": "Which organ pumps blood throughout the human body?",
+          "type": "mcq",
+          "options": [
+            "Brain",
+            "Heart",
+            "Liver",
+            "Kidney"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q22",
+          "subject": "Zoology",
+          "text": "How many chambers are present in the human heart?",
+          "type": "mcq",
+          "options": [
+            "Two",
+            "Three",
+            "Four",
+            "Five"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q23",
+          "subject": "Zoology",
+          "text": "Which blood cells help in fighting infections?",
+          "type": "mcq",
+          "options": [
+            "Red blood cells",
+            "White blood cells",
+            "Platelets",
+            "Plasma"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q24",
+          "subject": "Zoology",
+          "text": "Which blood cells carry oxygen?",
+          "type": "mcq",
+          "options": [
+            "White blood cells",
+            "Platelets",
+            "Red blood cells",
+            "Lymphocytes"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q25",
+          "subject": "Zoology",
+          "text": "Which is the largest organ in the human body?",
+          "type": "mcq",
+          "options": [
+            "Heart",
+            "Skin",
+            "Liver",
+            "Brain"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q26",
+          "subject": "Zoology",
+          "text": "Which organ is responsible for filtering blood and producing urine?",
+          "type": "mcq",
+          "options": [
+            "Lungs",
+            "Kidney",
+            "Stomach",
+            "Pancreas"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q27",
+          "subject": "Zoology",
+          "text": "Which organ controls and coordinates body activities?",
+          "type": "mcq",
+          "options": [
+            "Heart",
+            "Brain",
+            "Liver",
+            "Kidney"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q28",
+          "subject": "Zoology",
+          "text": "Which vitamin is produced in the skin in the presence of sunlight?",
+          "type": "mcq",
+          "options": [
+            "Vitamin A",
+            "Vitamin B12",
+            "Vitamin C",
+            "Vitamin D"
+          ],
+          "correctAnswers": [
+            3
+          ]
+        },
+        {
+          "id": "bipc-q29",
+          "subject": "Zoology",
+          "text": "Which part of the human body helps in breathing?",
+          "type": "mcq",
+          "options": [
+            "Lungs",
+            "Stomach",
+            "Kidney",
+            "Intestine"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "bipc-q30",
+          "subject": "Zoology",
+          "text": "What is the functional unit of the kidney?",
+          "type": "mcq",
+          "options": [
+            "Neuron",
+            "Nephron",
+            "Alveolus",
+            "Villus"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q31",
+          "subject": "Zoology",
+          "text": "Which enzyme is present in saliva?",
+          "type": "mcq",
+          "options": [
+            "Pepsin",
+            "Amylase",
+            "Trypsin",
+            "Lipase"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q32",
+          "subject": "Zoology",
+          "text": "Which bone protects the brain?",
+          "type": "mcq",
+          "options": [
+            "Femur",
+            "Skull",
+            "Rib",
+            "Pelvis"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q33",
+          "subject": "Zoology",
+          "text": "How many pairs of chromosomes are present in normal human body cells?",
+          "type": "mcq",
+          "options": [
+            "22",
+            "23",
+            "24",
+            "46"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q34",
+          "subject": "Zoology",
+          "text": "Which is the largest gland in the human body?",
+          "type": "mcq",
+          "options": [
+            "Thyroid",
+            "Pancreas",
+            "Liver",
+            "Pituitary"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q35",
+          "subject": "Zoology",
+          "text": "Which hormone regulates blood sugar levels?",
+          "type": "mcq",
+          "options": [
+            "Insulin",
+            "Adrenaline",
+            "Thyroxine",
+            "Estrogen"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "bipc-q36",
+          "subject": "Zoology",
+          "text": "Which animal is known as an amphibian?",
+          "type": "mcq",
+          "options": [
+            "Snake",
+            "Frog",
+            "Pigeon",
+            "Fish"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q37",
+          "subject": "Zoology",
+          "text": "Which animal has an open circulatory system?",
+          "type": "mcq",
+          "options": [
+            "Earthworm",
+            "Cockroach",
+            "Human",
+            "Fish"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q38",
+          "subject": "Zoology",
+          "text": "Which part of the eye controls the amount of light entering it?",
+          "type": "mcq",
+          "options": [
+            "Retina",
+            "Iris",
+            "Cornea",
+            "Optic nerve"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q39",
+          "subject": "Zoology",
+          "text": "Which blood group is commonly called the universal red-cell donor type?",
+          "type": "mcq",
+          "options": [
+            "AB positive",
+            "O negative",
+            "A positive",
+            "B negative"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q40",
+          "subject": "Zoology",
+          "text": "Which organ produces bile?",
+          "type": "mcq",
+          "options": [
+            "Stomach",
+            "Liver",
+            "Kidney",
+            "Pancreas"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q41",
+          "subject": "Physics",
+          "text": "What is the SI unit of force?",
+          "type": "mcq",
+          "options": [
+            "Joule",
+            "Newton",
+            "Watt",
+            "Pascal"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q42",
+          "subject": "Physics",
+          "text": "What is the SI unit of energy?",
+          "type": "mcq",
+          "options": [
+            "Newton",
+            "Joule",
+            "Ampere",
+            "Volt"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q43",
+          "subject": "Physics",
+          "text": "Which instrument measures temperature?",
+          "type": "mcq",
+          "options": [
+            "Barometer",
+            "Thermometer",
+            "Ammeter",
+            "Voltmeter"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q44",
+          "subject": "Physics",
+          "text": "What is the speed of light in vacuum approximately?",
+          "type": "mcq",
+          "options": [
+            "3 × 10⁶ m/s",
+            "3 × 10⁸ m/s",
+            "3 × 10⁴ m/s",
+            "3 × 10¹⁰ m/s"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q45",
+          "subject": "Physics",
+          "text": "Which law states that every action has an equal and opposite reaction?",
+          "type": "mcq",
+          "options": [
+            "Newton's First Law",
+            "Newton's Second Law",
+            "Newton's Third Law",
+            "Law of Gravitation"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q46",
+          "subject": "Physics",
+          "text": "What is the SI unit of electric current?",
+          "type": "mcq",
+          "options": [
+            "Volt",
+            "Ohm",
+            "Ampere",
+            "Watt"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q47",
+          "subject": "Physics",
+          "text": "Which instrument measures electric current?",
+          "type": "mcq",
+          "options": [
+            "Voltmeter",
+            "Ammeter",
+            "Thermometer",
+            "Barometer"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q48",
+          "subject": "Physics",
+          "text": "What is the SI unit of power?",
+          "type": "mcq",
+          "options": [
+            "Joule",
+            "Watt",
+            "Newton",
+            "Coulomb"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q49",
+          "subject": "Physics",
+          "text": "Which type of mirror is used as a rear-view mirror in vehicles?",
+          "type": "mcq",
+          "options": [
+            "Plane mirror",
+            "Concave mirror",
+            "Convex mirror",
+            "Cylindrical mirror"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q50",
+          "subject": "Physics",
+          "text": "What is the acceleration due to gravity near Earth's surface approximately?",
+          "type": "mcq",
+          "options": [
+            "4.8 m/s²",
+            "9.8 m/s²",
+            "15 m/s²",
+            "20 m/s²"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q51",
+          "subject": "Physics",
+          "text": "Which form of energy is possessed by a moving object?",
+          "type": "mcq",
+          "options": [
+            "Potential energy",
+            "Kinetic energy",
+            "Chemical energy",
+            "Nuclear energy"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q52",
+          "subject": "Physics",
+          "text": "Sound cannot travel through which medium?",
+          "type": "mcq",
+          "options": [
+            "Air",
+            "Water",
+            "Steel",
+            "Vacuum"
+          ],
+          "correctAnswers": [
+            3
+          ]
+        },
+        {
+          "id": "bipc-q53",
+          "subject": "Physics",
+          "text": "What is the SI unit of frequency?",
+          "type": "mcq",
+          "options": [
+            "Hertz",
+            "Decibel",
+            "Metre",
+            "Second"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "bipc-q54",
+          "subject": "Physics",
+          "text": "Which colour has the longest wavelength in visible light?",
+          "type": "mcq",
+          "options": [
+            "Violet",
+            "Blue",
+            "Green",
+            "Red"
+          ],
+          "correctAnswers": [
+            3
+          ]
+        },
+        {
+          "id": "bipc-q55",
+          "subject": "Physics",
+          "text": "Which device converts electrical energy into mechanical energy?",
+          "type": "mcq",
+          "options": [
+            "Generator",
+            "Electric motor",
+            "Transformer",
+            "Battery"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q56",
+          "subject": "Physics",
+          "text": "What is the SI unit of resistance?",
+          "type": "mcq",
+          "options": [
+            "Ohm",
+            "Volt",
+            "Ampere",
+            "Watt"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "bipc-q57",
+          "subject": "Physics",
+          "text": "Which phenomenon explains the bending of light when it passes from one medium to another?",
+          "type": "mcq",
+          "options": [
+            "Reflection",
+            "Refraction",
+            "Diffraction",
+            "Dispersion"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q58",
+          "subject": "Physics",
+          "text": "Which quantity is measured in kilograms?",
+          "type": "mcq",
+          "options": [
+            "Force",
+            "Weight",
+            "Mass",
+            "Energy"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q59",
+          "subject": "Physics",
+          "text": "What is the approximate value of atmospheric pressure at sea level?",
+          "type": "mcq",
+          "options": [
+            "1.013 × 10⁵ Pa",
+            "1.013 × 10² Pa",
+            "100 Pa",
+            "10 Pa"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "bipc-q60",
+          "subject": "Physics",
+          "text": "Which type of energy is stored in a stretched spring?",
+          "type": "mcq",
+          "options": [
+            "Kinetic energy",
+            "Elastic potential energy",
+            "Heat energy",
+            "Sound energy"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q61",
+          "subject": "Chemistry",
+          "text": "What is the chemical formula of water?",
+          "type": "mcq",
+          "options": [
+            "CO₂",
+            "H₂O",
+            "O₂",
+            "NaCl"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q62",
+          "subject": "Chemistry",
+          "text": "What is the atomic number of hydrogen?",
+          "type": "mcq",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "bipc-q63",
+          "subject": "Chemistry",
+          "text": "Which gas is essential for combustion?",
+          "type": "mcq",
+          "options": [
+            "Nitrogen",
+            "Oxygen",
+            "Carbon dioxide",
+            "Hydrogen"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q64",
+          "subject": "Chemistry",
+          "text": "What is the pH value of pure water at 25°C?",
+          "type": "mcq",
+          "options": [
+            "5",
+            "6",
+            "7",
+            "9"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q65",
+          "subject": "Chemistry",
+          "text": "What is the chemical formula of common salt?",
+          "type": "mcq",
+          "options": [
+            "NaCl",
+            "HCl",
+            "KCl",
+            "CaCO₃"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "bipc-q66",
+          "subject": "Chemistry",
+          "text": "Which element has the chemical symbol Fe?",
+          "type": "mcq",
+          "options": [
+            "Fluorine",
+            "Iron",
+            "Francium",
+            "Fermium"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q67",
+          "subject": "Chemistry",
+          "text": "Which gas is released during photosynthesis?",
+          "type": "mcq",
+          "options": [
+            "Carbon dioxide",
+            "Nitrogen",
+            "Oxygen",
+            "Hydrogen"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q68",
+          "subject": "Chemistry",
+          "text": "Which of the following is a noble gas?",
+          "type": "mcq",
+          "options": [
+            "Oxygen",
+            "Nitrogen",
+            "Helium",
+            "Hydrogen"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q69",
+          "subject": "Chemistry",
+          "text": "What is the chemical symbol for gold?",
+          "type": "mcq",
+          "options": [
+            "Ag",
+            "Au",
+            "Fe",
+            "Go"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q70",
+          "subject": "Chemistry",
+          "text": "Which acid is present in lemons?",
+          "type": "mcq",
+          "options": [
+            "Acetic acid",
+            "Citric acid",
+            "Sulphuric acid",
+            "Hydrochloric acid"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q71",
+          "subject": "Chemistry",
+          "text": "Which substance turns blue litmus paper red?",
+          "type": "mcq",
+          "options": [
+            "Acid",
+            "Base",
+            "Salt",
+            "Water"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "bipc-q72",
+          "subject": "Chemistry",
+          "text": "Which of the following is an alkali?",
+          "type": "mcq",
+          "options": [
+            "Hydrochloric acid",
+            "Sodium hydroxide",
+            "Sulphuric acid",
+            "Carbonic acid"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q73",
+          "subject": "Chemistry",
+          "text": "What is the smallest unit of an element that retains its chemical properties?",
+          "type": "mcq",
+          "options": [
+            "Molecule",
+            "Atom",
+            "Compound",
+            "Mixture"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q74",
+          "subject": "Chemistry",
+          "text": "Which gas is commonly used in fire extinguishers?",
+          "type": "mcq",
+          "options": [
+            "Oxygen",
+            "Carbon dioxide",
+            "Hydrogen",
+            "Nitrogen"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q75",
+          "subject": "Chemistry",
+          "text": "What is the chemical formula of methane?",
+          "type": "mcq",
+          "options": [
+            "CH₄",
+            "C₂H₆",
+            "CO₂",
+            "NH₃"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "bipc-q76",
+          "subject": "Chemistry",
+          "text": "Which metal is liquid at room temperature?",
+          "type": "mcq",
+          "options": [
+            "Iron",
+            "Copper",
+            "Mercury",
+            "Aluminium"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q77",
+          "subject": "Chemistry",
+          "text": "Which process converts a liquid into a gas?",
+          "type": "mcq",
+          "options": [
+            "Condensation",
+            "Freezing",
+            "Evaporation",
+            "Melting"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q78",
+          "subject": "Chemistry",
+          "text": "Which of the following is a greenhouse gas?",
+          "type": "mcq",
+          "options": [
+            "Oxygen",
+            "Carbon dioxide",
+            "Helium",
+            "Neon"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q79",
+          "subject": "Chemistry",
+          "text": "What is the chemical symbol of sodium?",
+          "type": "mcq",
+          "options": [
+            "S",
+            "So",
+            "Na",
+            "N"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q80",
+          "subject": "Chemistry",
+          "text": "Which type of bond involves the sharing of electrons?",
+          "type": "mcq",
+          "options": [
+            "Ionic bond",
+            "Covalent bond",
+            "Metallic bond",
+            "Hydrogen bond"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q81",
+          "subject": "English",
+          "text": "Choose the synonym of \"Happy\".",
+          "type": "mcq",
+          "options": [
+            "Sad",
+            "Joyful",
+            "Angry",
+            "Tired"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q82",
+          "subject": "English",
+          "text": "Choose the antonym of \"Beautiful\".",
+          "type": "mcq",
+          "options": [
+            "Pretty",
+            "Attractive",
+            "Ugly",
+            "Lovely"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q83",
+          "subject": "English",
+          "text": "Choose the correct spelling.",
+          "type": "mcq",
+          "options": [
+            "Recieve",
+            "Receive",
+            "Receeve",
+            "Receve"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q84",
+          "subject": "English",
+          "text": "Fill in the blank: She _____ to school every day.",
+          "type": "mcq",
+          "options": [
+            "go",
+            "going",
+            "goes",
+            "gone"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q85",
+          "subject": "English",
+          "text": "Choose the plural form of \"Child\".",
+          "type": "mcq",
+          "options": [
+            "Childs",
+            "Children",
+            "Childes",
+            "Childrens"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q86",
+          "subject": "English",
+          "text": "Identify the noun in the sentence: \"Ravi plays cricket.\"",
+          "type": "mcq",
+          "options": [
+            "Plays",
+            "Ravi",
+            "The",
+            "Quickly"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q87",
+          "subject": "English",
+          "text": "Choose the correct article: He is _____ honest man.",
+          "type": "mcq",
+          "options": [
+            "A",
+            "An",
+            "The",
+            "No article"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q88",
+          "subject": "English",
+          "text": "Choose the past tense of \"Go\".",
+          "type": "mcq",
+          "options": [
+            "Goed",
+            "Gone",
+            "Went",
+            "Going"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q89",
+          "subject": "English",
+          "text": "Choose the antonym of \"Early\".",
+          "type": "mcq",
+          "options": [
+            "Soon",
+            "Late",
+            "Quick",
+            "Fast"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q90",
+          "subject": "English",
+          "text": "Fill in the blank: They _____ playing football.",
+          "type": "mcq",
+          "options": [
+            "Is",
+            "Am",
+            "Are",
+            "Was"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q91",
+          "subject": "English",
+          "text": "Choose the synonym of \"Brave\".",
+          "type": "mcq",
+          "options": [
+            "Cowardly",
+            "Courageous",
+            "Weak",
+            "Lazy"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q92",
+          "subject": "English",
+          "text": "Identify the adjective: \"She has a beautiful dress.\"",
+          "type": "mcq",
+          "options": [
+            "She",
+            "Has",
+            "Beautiful",
+            "Dress"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q93",
+          "subject": "English",
+          "text": "Choose the correct preposition: The book is _____ the table.",
+          "type": "mcq",
+          "options": [
+            "On",
+            "At",
+            "By",
+            "From"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "bipc-q94",
+          "subject": "English",
+          "text": "Choose the correct question tag: You are a student, _____?",
+          "type": "mcq",
+          "options": [
+            "Are you",
+            "Aren't you",
+            "Do you",
+            "Don't you"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q95",
+          "subject": "English",
+          "text": "Choose the correct form: I _____ my homework yesterday.",
+          "type": "mcq",
+          "options": [
+            "Complete",
+            "Completed",
+            "Completing",
+            "Completes"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q96",
+          "subject": "English",
+          "text": "Choose the antonym of \"Increase\".",
+          "type": "mcq",
+          "options": [
+            "Grow",
+            "Expand",
+            "Decrease",
+            "Improve"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q97",
+          "subject": "English",
+          "text": "Identify the pronoun: \"He is my friend.\"",
+          "type": "mcq",
+          "options": [
+            "He",
+            "Is",
+            "My",
+            "Friend"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "bipc-q98",
+          "subject": "English",
+          "text": "Choose the correct spelling.",
+          "type": "mcq",
+          "options": [
+            "Knowledge",
+            "Knowlege",
+            "Knowladge",
+            "Knolwedge"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "bipc-q99",
+          "subject": "English",
+          "text": "Fill in the blank: If I _____ rich, I would help others.",
+          "type": "mcq",
+          "options": [
+            "Am",
+            "Was",
+            "Were",
+            "Be"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q100",
+          "subject": "English",
+          "text": "Choose the synonym of \"Begin\".",
+          "type": "mcq",
+          "options": [
+            "Finish",
+            "Start",
+            "Stop",
+            "Close"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q101",
+          "subject": "Reasoning",
+          "text": "Find the next number: 2, 4, 6, 8, ___.",
+          "type": "mcq",
+          "options": [
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q102",
+          "subject": "Reasoning",
+          "text": "Find the odd one out.",
+          "type": "mcq",
+          "options": [
+            "Apple",
+            "Mango",
+            "Banana",
+            "Carrot"
+          ],
+          "correctAnswers": [
+            3
+          ]
+        },
+        {
+          "id": "bipc-q103",
+          "subject": "Reasoning",
+          "text": "Complete the series: 5, 10, 15, 20, ___.",
+          "type": "mcq",
+          "options": [
+            "22",
+            "24",
+            "25",
+            "30"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q104",
+          "subject": "Reasoning",
+          "text": "If CAT is coded as DBU, how is DOG coded using the same pattern?",
+          "type": "mcq",
+          "options": [
+            "EPH",
+            "CNE",
+            "EOG",
+            "FPH"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "bipc-q105",
+          "subject": "Reasoning",
+          "text": "Which number is different from the others?",
+          "type": "mcq",
+          "options": [
+            "2",
+            "4",
+            "6",
+            "9"
+          ],
+          "correctAnswers": [
+            3
+          ]
+        },
+        {
+          "id": "bipc-q106",
+          "subject": "Reasoning",
+          "text": "Find the next letter: A, C, E, G, ___.",
+          "type": "mcq",
+          "options": [
+            "H",
+            "I",
+            "J",
+            "K"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q107",
+          "subject": "Reasoning",
+          "text": "A is the brother of B. B is the sister of C. How is A related to C?",
+          "type": "mcq",
+          "options": [
+            "Sister",
+            "Brother",
+            "Father",
+            "Mother"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q108",
+          "subject": "Reasoning",
+          "text": "If today is Monday, what day will it be after 3 days?",
+          "type": "mcq",
+          "options": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q109",
+          "subject": "Reasoning",
+          "text": "Find the missing number: 3, 6, 9, 12, ___.",
+          "type": "mcq",
+          "options": [
+            "13",
+            "14",
+            "15",
+            "16"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q110",
+          "subject": "Reasoning",
+          "text": "Which one does not belong to the group?",
+          "type": "mcq",
+          "options": [
+            "Circle",
+            "Square",
+            "Triangle",
+            "Table"
+          ],
+          "correctAnswers": [
+            3
+          ]
+        },
+        {
+          "id": "bipc-q111",
+          "subject": "Reasoning",
+          "text": "If 1 = 5, 2 = 10, 3 = 15, then 4 = ?",
+          "type": "mcq",
+          "options": [
+            "15",
+            "20",
+            "25",
+            "30"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q112",
+          "subject": "Reasoning",
+          "text": "Complete the series: Z, Y, X, W, ___.",
+          "type": "mcq",
+          "options": [
+            "U",
+            "V",
+            "T",
+            "S"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q113",
+          "subject": "Reasoning",
+          "text": "A man faces North and turns right. Which direction is he facing now?",
+          "type": "mcq",
+          "options": [
+            "South",
+            "East",
+            "West",
+            "North"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q114",
+          "subject": "Reasoning",
+          "text": "Find the next number: 1, 4, 9, 16, ___.",
+          "type": "mcq",
+          "options": [
+            "20",
+            "24",
+            "25",
+            "36"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q115",
+          "subject": "Reasoning",
+          "text": "Which word comes first in alphabetical order?",
+          "type": "mcq",
+          "options": [
+            "Ball",
+            "Apple",
+            "Cat",
+            "Dog"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q116",
+          "subject": "Reasoning",
+          "text": "If 10 workers complete a task in 5 days, how many worker-days are required?",
+          "type": "mcq",
+          "options": [
+            "15",
+            "25",
+            "50",
+            "100"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "bipc-q117",
+          "subject": "Reasoning",
+          "text": "Find the odd number.",
+          "type": "mcq",
+          "options": [
+            "11",
+            "13",
+            "17",
+            "20"
+          ],
+          "correctAnswers": [
+            3
+          ]
+        },
+        {
+          "id": "bipc-q118",
+          "subject": "Reasoning",
+          "text": "Complete the analogy: Bird : Fly :: Fish : _____.",
+          "type": "mcq",
+          "options": [
+            "Walk",
+            "Swim",
+            "Run",
+            "Jump"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q119",
+          "subject": "Reasoning",
+          "text": "If yesterday was Friday, what day is tomorrow?",
+          "type": "mcq",
+          "options": [
+            "Saturday",
+            "Sunday",
+            "Monday",
+            "Tuesday"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "bipc-q120",
+          "subject": "Reasoning",
+          "text": "Find the next number: 100, 90, 80, 70, ___.",
+          "type": "mcq",
+          "options": [
+            "65",
+            "60",
+            "55",
+            "50"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        }
+      ],
+      "createdAt": "2026-12-17T07:29:47.532Z",
+      "updatedAt": "2026-12-17T07:29:47.533Z"
     }
   ]
 }
