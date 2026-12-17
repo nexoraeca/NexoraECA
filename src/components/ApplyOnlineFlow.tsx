@@ -57,14 +57,38 @@ export default function ApplyOnlineFlow({ onExploreColleges, onGoToDashboard, on
     preferredState: 'Telangana',
     preferredCollege: '',
     specialization: 'Artificial Intelligence & Machine Learning',
+    assignedExamId: '',
     wantCounselling: true
   });
+
+  const [availableExams, setAvailableExams] = useState<any[]>([]);
+
+  useEffect(() => {
+    fetch('/api/exams')
+      .then(res => res.json())
+      .then(data => {
+        if (Array.isArray(data)) {
+          const openExams = data.filter((e: any) => e.status !== 'Draft');
+          const list = openExams.length > 0 ? openExams : data;
+          setAvailableExams(list);
+          if (!selectedExam && list.length > 0) {
+            setFormData(prev => ({
+              ...prev,
+              assignedExamId: prev.assignedExamId || list[0].id
+            }));
+          }
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   // When selectedExam is passed, adapt application to that examination
   useEffect(() => {
     if (selectedExam) {
       if (selectedExam.course && selectedExam.course !== 'All Streams') {
-        setFormData(prev => ({ ...prev, interestedProgram: selectedExam.course }));
+        setFormData(prev => ({ ...prev, interestedProgram: selectedExam.course, assignedExamId: selectedExam.id }));
+      } else {
+        setFormData(prev => ({ ...prev, assignedExamId: selectedExam.id }));
       }
       setIsSubmitted(false);
       setCurrentStep(1);
@@ -153,7 +177,7 @@ export default function ApplyOnlineFlow({ onExploreColleges, onGoToDashboard, on
           preferredState: formData.preferredState,
           preferredCollege: formData.preferredCollege || 'Top Recommended',
           specialization: formData.specialization,
-          assignedExamId: selectedExam?.id || 'exam-aptitude-01'
+          assignedExamId: formData.assignedExamId || selectedExam?.id || availableExams[0]?.id || 'exam-aptitude-01'
         })
       });
 
@@ -501,7 +525,20 @@ export default function ApplyOnlineFlow({ onExploreColleges, onGoToDashboard, on
                           <select 
                             name="stream"
                             value={formData.stream}
-                            onChange={handleChange}
+                            onChange={(e) => {
+                              const newStream = e.target.value;
+                              const streamKeyword = newStream.split(' ')[0].toLowerCase();
+                              const matchedExam = availableExams.find((ex: any) =>
+                                (ex.course || '').toLowerCase().includes(streamKeyword) ||
+                                (ex.title || '').toLowerCase().includes(streamKeyword)
+                              );
+                              setFormData(prev => ({
+                                ...prev,
+                                stream: newStream,
+                                assignedExamId: matchedExam ? matchedExam.id : prev.assignedExamId
+                              }));
+                              if (stepError) setStepError('');
+                            }}
                             className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-[#0057D9] bg-blue-50/50 outline-none focus:border-[#0057D9] focus:bg-white focus:ring-1 focus:ring-[#0057D9] transition-all cursor-pointer"
                           >
                             <option value="MPC (Maths, Physics, Chem)">MPC (Maths, Physics, Chemistry)</option>
@@ -513,6 +550,25 @@ export default function ApplyOnlineFlow({ onExploreColleges, onGoToDashboard, on
                             <option value="Others">Others / Vocational</option>
                           </select>
                         </div>
+
+                        {/* Entrance Examination / Test Selection */}
+                        {availableExams.length > 0 && (
+                          <div className="space-y-1.5 sm:col-span-2">
+                            <label className="text-xs font-bold text-slate-700 block">Select Entrance Test / Examination *</label>
+                            <select
+                              name="assignedExamId"
+                              value={formData.assignedExamId || availableExams[0]?.id || ''}
+                              onChange={handleChange}
+                              className="w-full bg-emerald-50/50 border border-emerald-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-emerald-950 outline-none focus:border-emerald-600 focus:bg-white transition-all cursor-pointer"
+                            >
+                              {availableExams.map((ex: any) => (
+                                <option key={ex.id} value={ex.id}>
+                                  {ex.title} ({ex.course || 'All Streams'}) — {ex.durationMinutes || 120} Mins • ₹{ex.fee ?? 500}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+                        )}
 
                         {/* School / College Name */}
                         <div className="space-y-1.5">

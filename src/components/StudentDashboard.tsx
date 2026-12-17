@@ -38,6 +38,7 @@ export default function StudentDashboard({ student, username, onLogout }: Studen
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
   const [exam, setExam] = useState<Exam | null>(null);
+  const [availableExams, setAvailableExams] = useState<Exam[]>([]);
   const [examStarted, setExamStarted] = useState<boolean>(false);
   const [currentQuestionIdx, setCurrentQuestionIdx] = useState<number>(0);
   const [answers, setAnswers] = useState<{ [qId: string]: number[] | string }>({});
@@ -155,11 +156,19 @@ export default function StudentDashboard({ student, username, onLogout }: Studen
         setNotifications(studentNotifs);
       });
 
-    // Get assigned Exam
+    // Get available Exams & assigned Exam
     fetch('/api/exams')
       .then(res => res.json())
       .then(data => {
-        const assigned = data.find((e: any) => e.id === student.assignedExamId || e.id === 'exam-aptitude-01') || data[0];
+        if (!Array.isArray(data)) return;
+        const publishedExams = data.filter((e: any) => e.status !== 'Draft');
+        const list = publishedExams.length > 0 ? publishedExams : data;
+        setAvailableExams(list);
+
+        const assigned =
+          list.find((e: any) => e.id === student.assignedExamId) ||
+          list.find((e: any) => e.id === 'exam-aptitude-01') ||
+          list[0];
         if (assigned) {
           setExam(assigned);
           loadRegistration(assigned.id);
@@ -192,6 +201,15 @@ export default function StudentDashboard({ student, username, onLogout }: Studen
       })
       .catch(err => console.error("Error fetching counsellor details:", err));
   }, [student.id, student.assignedExamId, student.assignedCounsellor, examCompleted]);
+
+  const handleSelectExam = (nextExam: Exam) => {
+    setExam(nextExam);
+    setExamRegistration(null);
+    setSelectedSlotId('');
+    setAvailableSlots([]);
+    loadRegistration(nextExam.id);
+    loadSlots(nextExam.id);
+  };
 
   const loadRegistration = (examId: string) => {
     fetch(`/api/exams/${examId}/registration/${student.id}`)
@@ -1373,6 +1391,54 @@ export default function StudentDashboard({ student, username, onLogout }: Studen
               ) : (
                 // PRE-EXAM SCHEDULING & REGISTRATION FLOW (Spec #1, #3, #4, #5, #6)
                 <div className="max-w-3xl mx-auto space-y-6">
+                  {/* Available Tests / Stream Selector (MPC, BiPC, etc.) */}
+                  {availableExams.length > 1 && (
+                    <div className="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <div>
+                          <h3 className="text-sm font-black text-slate-900">Select Your Entrance Test</h3>
+                          <p className="text-[11px] text-slate-500">Choose the examination matching your stream (e.g. MPC, BiPC, All Streams).</p>
+                        </div>
+                        <span className="px-2.5 py-1 bg-blue-50 text-[#0057D9] rounded-full text-[10px] font-bold">
+                          {availableExams.length} Tests Available
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {availableExams.map((ex) => {
+                          const isSelected = exam?.id === ex.id;
+                          return (
+                            <button
+                              key={ex.id}
+                              type="button"
+                              onClick={() => handleSelectExam(ex)}
+                              className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex items-start justify-between gap-3 ${
+                                isSelected
+                                  ? 'bg-blue-50/70 border-[#0057D9] ring-1 ring-[#0057D9]'
+                                  : 'bg-slate-50/70 border-slate-200 hover:bg-white hover:border-slate-300'
+                              }`}
+                            >
+                              <div className="space-y-1">
+                                <div className="flex items-center gap-1.5 flex-wrap">
+                                  <span className="px-2 py-0.5 bg-white border border-slate-200 rounded text-[10px] font-bold text-slate-700">
+                                    {ex.course || 'All Streams'}
+                                  </span>
+                                  <span className="text-[10px] font-bold text-emerald-700">₹{ex.fee ?? 500}</span>
+                                </div>
+                                <p className="text-xs font-extrabold text-slate-900 leading-snug">{ex.title}</p>
+                                <p className="text-[10px] text-slate-500">{ex.durationMinutes || 120} Mins • {ex.date || 'Scheduled'}</p>
+                              </div>
+                              <span className={`px-2 py-1 rounded-lg text-[10px] font-bold shrink-0 ${
+                                isSelected ? 'bg-[#0057D9] text-white' : 'bg-white border border-slate-200 text-slate-600'
+                              }`}>
+                                {isSelected ? 'Selected' : 'Select'}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
                   {/* Exam Summary Banner Card */}
                   <div className="bg-white rounded-3xl border border-slate-200 p-7 shadow-sm space-y-6">
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-slate-100">

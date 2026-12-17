@@ -1165,9 +1165,10 @@ export function registerApiRoutes(app: express.Express) {
       college12th: reg.college12th || "",
       marks12th: reg.marks12th,
       interestedCourse: reg.interestedCourse || reg.interestedProgram || "B.Tech Computer Science & AI",
+      stream: reg.stream || "",
       preferredState: reg.preferredState || "Telangana",
       preferredCollege: reg.preferredCollege || "",
-      assignedExamId: "exam-aptitude-01",
+      assignedExamId: req.body.assignedExamId || reg.assignedExamId || "exam-aptitude-01",
       assignedCounsellor: "Trained Admission Counsellor",
       counsellorNotes: "Account automatically created upon online application submission.",
       admissionStatus: "Counseling",
@@ -1257,8 +1258,9 @@ export function registerApiRoutes(app: express.Express) {
       college12th: reg.college12th,
       marks12th: reg.marks12th,
       interestedCourse: reg.interestedCourse,
+      stream: reg.stream || "",
       preferredState: reg.preferredState,
-      assignedExamId: "exam-aptitude-01", // Default active aptitude exam
+      assignedExamId: reg.assignedExamId || "exam-aptitude-01", // Default active aptitude exam
       assignedCounsellor: "Trained Admission Counsellor",
       counsellorNotes: "Approved from registration portal. Automatically assigned general aptitude exam.",
       admissionStatus: "Counseling"
