@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
-import { College, Registration, Student, Exam, Notification, ExamAttempt, UserAccount, Counsellor, PasswordResetLog, CollegeRecommendation, Question, ExamSlot, ExamStatus, DEFAULT_COURSE_STREAMS, deriveCourseStreamsFromCollege } from '../types';
+import { College, Registration, Student, Exam, Notification, ExamAttempt, UserAccount, Counsellor, PasswordResetLog, CollegeRecommendation, Question, QuestionPaper, ExamSlot, ExamStatus, DEFAULT_COURSE_STREAMS, deriveCourseStreamsFromCollege } from '../types';
 import { NexoraEmblem } from './NexoraLogo';
 import { mirrorServerDbToLocal, syncFullDbWithServer, exportBackupToFile, importBackupFromFile } from '../utils/persistentStorage';
 
@@ -45,7 +45,7 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
   const [activeTab, setActiveTab] = useState<string>(() => {
     try {
       const saved = localStorage.getItem('admin_active_tab');
-      if (saved && ['dashboard', 'users', 'counsellors', 'registrations', 'evaluations', 'students', 'exams', 'colleges', 'reports', 'password-resets', 'roles'].includes(saved)) {
+      if (saved && ['dashboard', 'users', 'counsellors', 'registrations', 'evaluations', 'students', 'exams', 'question-papers', 'colleges', 'reports', 'password-resets', 'roles'].includes(saved)) {
         return saved;
       }
     } catch (e) {}
@@ -156,7 +156,20 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
 
   // Creation modals/forms
   const [showCollegeModal, setShowCollegeModal] = useState<boolean>(false);
-  const [isQuestionBuilderFullscreen, setIsQuestionBuilderFullscreen] = useState<boolean>(false);
+  const [questionPapers, setQuestionPapers] = useState<QuestionPaper[]>([]);
+  const [showPaperDesigner, setShowPaperDesigner] = useState<boolean>(false);
+  const [editingPaperId, setEditingPaperId] = useState<string | null>(null);
+  const [paperForm, setPaperForm] = useState<{
+    title: string;
+    stream: string;
+    description: string;
+    questions: Question[];
+  }>({
+    title: '',
+    stream: 'MPC',
+    description: '',
+    questions: []
+  });
   const [editingCollege, setEditingCollege] = useState<College | null>(null);
   const [collegeForm, setCollegeForm] = useState<Partial<College>>({
     name: '', state: 'Gujarat', city: '', naacGrade: 'A',
@@ -355,8 +368,9 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
       fetch('/api/attempts').then(r => r.json()).catch(() => []),
       fetch('/api/users').then(r => r.json()).catch(() => []),
       fetch('/api/counsellors').then(r => r.json()).catch(() => []),
-      fetch('/api/admin/password-reset-logs').then(r => r.json()).catch(() => [])
-    ]).then(([regs, studList, colList, examList, pubStatus, reportData, attemptsList, userList, counsellorList, resetLogsList]) => {
+      fetch('/api/admin/password-reset-logs').then(r => r.json()).catch(() => []),
+      fetch('/api/question-papers').then(r => r.json()).catch(() => [])
+    ]).then(([regs, studList, colList, examList, pubStatus, reportData, attemptsList, userList, counsellorList, resetLogsList, papersList]) => {
       setRegistrations(regs);
       setStudents(studList);
       setColleges(colList);
@@ -367,6 +381,7 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
       setUsers(userList || []);
       setCounsellors(counsellorList || []);
       setPasswordResetLogs(Array.isArray(resetLogsList) ? resetLogsList : []);
+      setQuestionPapers(Array.isArray(papersList) ? papersList : []);
       setLoading(false);
 
       // Mirror full snapshot to browser localStorage for zero data loss
@@ -983,67 +998,16 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
     const url = editingExamId ? `/api/exams/${editingExamId}` : '/api/exams';
     const method = editingExamId ? 'PUT' : 'POST';
 
-    // Validate custom questions if any were added
-    const customQuestions = examForm.questions || [];
-    for (let i = 0; i < customQuestions.length; i++) {
-      const q = customQuestions[i];
-      if (!q.text || !q.text.trim()) {
-        alert(`Please enter the question text for Question #${i + 1}.`);
-        return;
-      }
-      if (q.type !== 'written') {
-        const opts = q.options || [];
-        if (opts.length < 2 || opts.some(o => !o || !o.trim())) {
-          alert(`Please fill in all options for Question #${i + 1} (MCQ).`);
-          return;
-        }
-        if (!q.correctAnswers || q.correctAnswers.length === 0) {
-          alert(`Please select the correct answer for Question #${i + 1}.`);
-          return;
-        }
-      }
-    }
+    // Resolve questions from selected Question Paper if paperId is set
+    const selectedPaper = questionPapers.find(p => p.id === examForm.paperId);
+    const resolvedQuestions = selectedPaper
+      ? selectedPaper.questions
+      : (examForm.questions && examForm.questions.length > 0 ? examForm.questions : []);
 
-    // If new exam and no questions added, inject default aptitude questions
     const finalForm = {
       ...examForm,
-      questions: customQuestions.length > 0 ? customQuestions : [
-        {
-          id: "q-apt-01",
-          text: "A vehicle covers 180 km in 3 hours. What is its speed in meters per second (m/s)?",
-          type: "mcq",
-          options: ["16.67 m/s", "20.0 m/s", "25.0 m/s", "15.5 m/s"],
-          correctAnswers: [0]
-        },
-        {
-          id: "q-apt-02",
-          text: "Identify the next number in the sequence: 4, 16, 64, 256, ...",
-          type: "mcq",
-          options: ["512", "768", "1024", "2048"],
-          correctAnswers: [2]
-        },
-        {
-          id: "q-apt-03",
-          text: "Which programming paradigm focuses on declaring 'what' to compute rather than 'how' to compute?",
-          type: "mcq",
-          options: ["Imperative", "Declarative", "Procedural", "Object-Oriented"],
-          correctAnswers: [1]
-        },
-        {
-          id: "q-apt-04",
-          text: "If ₹25,000 is invested at an annual interest rate of 8% for 2 years compounded annually, what is the total amount?",
-          type: "mcq",
-          options: ["₹28,800", "₹29,160", "₹27,500", "₹30,000"],
-          correctAnswers: [1]
-        },
-        {
-          id: "q-apt-05",
-          text: "Select the word closest in meaning to 'INNOVATIVE':",
-          type: "mcq",
-          options: ["Traditional", "Original", "Repetitive", "Outdated"],
-          correctAnswers: [1]
-        }
-      ]
+      paperId: examForm.paperId || selectedPaper?.id,
+      questions: resolvedQuestions
     };
 
     fetch(url, {
@@ -1072,10 +1036,11 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
 
   const handleOpenCreateExam = () => {
     setEditingExamId(null);
+    const defaultPaper = questionPapers[0];
     setExamForm({
       title: '',
       description: 'Comprehensive aptitude and career stream assessment for university degree admissions and merit scholarship qualification.',
-      course: 'All Streams',
+      course: defaultPaper?.stream || 'All Streams',
       date: '20 November 2026',
       startTime: '10:00 AM',
       durationMinutes: 120,
@@ -1085,7 +1050,8 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
       bookingEnd: '2026-11-19',
       resultPublishAt: '2026-11-25',
       status: 'Registration Open',
-      questions: [],
+      paperId: defaultPaper?.id || '',
+      questions: defaultPaper?.questions || [],
       slots: []
     });
     setShowExamModal(true);
@@ -1962,6 +1928,20 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
             >
               <FileText className="h-4.5 w-4.5 shrink-0" />
               <span className="truncate">Exam Management</span>
+            </button>
+
+            <button 
+              id="admin-nav-question-papers"
+              onClick={() => setActiveTab('question-papers')} 
+              className={`w-full py-2.5 px-3.5 rounded-xl flex items-center gap-3 text-sm font-semibold transition-colors cursor-pointer ${
+                activeTab === 'question-papers' ? 'bg-[#1E3A8A]/70 text-white font-bold border-l-4 border-amber-400 shadow-md' : 'text-slate-400 hover:bg-white/5 hover:text-white'
+              }`}
+            >
+              <BookOpen className="h-4.5 w-4.5 shrink-0" />
+              <span className="truncate">Question Papers</span>
+              <span className="ml-auto bg-blue-500/20 text-blue-300 text-[10px] font-mono px-1.5 py-0.5 rounded-full">
+                {questionPapers.length}
+              </span>
             </button>
 
             <button 
@@ -3217,6 +3197,425 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
                     </tbody>
                   </table>
                 </div>
+              </div>
+            )}
+
+            {/* TAB: QUESTION PAPER DESIGN STUDIO */}
+            {activeTab === 'question-papers' && (
+              <div className="space-y-6" id="admin-tab-question-papers">
+                <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="space-y-1">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#0057D9] text-[10px] font-bold uppercase tracking-wider">
+                      <BookOpen className="h-3.5 w-3.5" />
+                      <span>Question Paper Bank & Subject Sections</span>
+                    </div>
+                    <h2 className="text-2xl font-black text-slate-900">Question Papers</h2>
+                    <p className="text-xs text-slate-500">
+                      Design reusable question papers divided by subjects/sections (Mathematics, Physics, Chemistry, Biology, etc.), then select them when creating an exam.
+                    </p>
+                  </div>
+                  {!showPaperDesigner && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingPaperId(null);
+                        setPaperForm({ title: '', stream: 'MPC', description: '', questions: [] });
+                        setShowPaperDesigner(true);
+                      }}
+                      className="px-5 py-3 bg-[#0B192C] hover:bg-[#1E293B] text-white font-extrabold rounded-2xl text-xs flex items-center gap-2 shadow-lg cursor-pointer transition-all shrink-0"
+                    >
+                      <Plus className="h-4 w-4 text-amber-400" />
+                      Create New Question Paper
+                    </button>
+                  )}
+                </div>
+
+                {showPaperDesigner ? (
+                  <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div className="px-6 py-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
+                      <div>
+                        <h3 className="font-black text-base">
+                          {editingPaperId ? 'Edit Question Paper' : 'Create New Question Paper'}
+                        </h3>
+                        <p className="text-[11px] text-slate-300">
+                          {paperForm.questions.length} Question{paperForm.questions.length === 1 ? '' : 's'} • Organize by Subject / Section
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const nextQ: Question = {
+                              id: `q-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+                              text: '',
+                              subject: 'Mathematics',
+                              type: 'mcq',
+                              options: ['', '', '', ''],
+                              correctAnswers: [0]
+                            };
+                            setPaperForm(prev => ({ ...prev, questions: [...prev.questions, nextQ] }));
+                          }}
+                          className="px-3 py-2 bg-[#0057D9] hover:bg-blue-600 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 cursor-pointer transition-all"
+                        >
+                          <Plus className="h-4 w-4" />
+                          Add MCQ (4 Options)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const nextQ: Question = {
+                              id: `q-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+                              text: '',
+                              subject: 'General',
+                              type: 'written',
+                              options: [],
+                              correctAnswers: [],
+                              sampleAnswer: ''
+                            };
+                            setPaperForm(prev => ({ ...prev, questions: [...prev.questions, nextQ] }));
+                          }}
+                          className="px-3 py-2 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 cursor-pointer transition-all"
+                        >
+                          <Plus className="h-4 w-4" />
+                          Add Written Question
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setShowPaperDesigner(false)}
+                          className="px-3 py-2 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl text-xs cursor-pointer transition-all"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="p-6 space-y-6">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+                        <div className="space-y-1 sm:col-span-2">
+                          <label className="font-extrabold text-slate-700 block">Paper Title *</label>
+                          <input
+                            type="text"
+                            placeholder="e.g. MPC Entrance Paper 2027 (Maths, Physics, Chemistry)"
+                            value={paperForm.title}
+                            onChange={(e) => setPaperForm(prev => ({ ...prev, title: e.target.value }))}
+                            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 font-bold text-slate-900 outline-none focus:border-[#0057D9]"
+                          />
+                        </div>
+                        <div className="space-y-1">
+                          <label className="font-extrabold text-slate-700 block">Target Stream / Course</label>
+                          <input
+                            type="text"
+                            placeholder="e.g. MPC, BiPC, All Streams"
+                            value={paperForm.stream}
+                            onChange={(e) => setPaperForm(prev => ({ ...prev, stream: e.target.value }))}
+                            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 font-bold text-slate-900 outline-none focus:border-[#0057D9]"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="space-y-1 text-xs">
+                        <label className="font-extrabold text-slate-700 block">Paper Description / Notes</label>
+                        <input
+                          type="text"
+                          placeholder="Optional notes about sections or syllabus..."
+                          value={paperForm.description}
+                          onChange={(e) => setPaperForm(prev => ({ ...prev, description: e.target.value }))}
+                          className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-slate-700 outline-none focus:border-[#0057D9]"
+                        />
+                      </div>
+
+                      {paperForm.questions.length === 0 ? (
+                        <div className="p-10 bg-slate-50 border border-dashed border-slate-300 rounded-2xl text-center space-y-2">
+                          <BookOpen className="h-8 w-8 text-[#0057D9] mx-auto" />
+                          <p className="text-sm font-bold text-slate-800">No questions in this paper yet</p>
+                          <p className="text-xs text-slate-500">Click <strong>Add MCQ (4 Options)</strong> or <strong>Add Written Question</strong> above to start adding questions by subject.</p>
+                        </div>
+                      ) : (
+                        <div className="space-y-4">
+                          {paperForm.questions.map((q, qIdx) => (
+                            <div key={q.id} className="p-5 bg-slate-50/70 border border-slate-200 rounded-2xl space-y-3">
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <span className="px-2.5 py-1 bg-slate-900 text-white rounded-lg font-mono font-bold text-xs">
+                                    Q{qIdx + 1}
+                                  </span>
+                                  <select
+                                    value={q.type === 'written' ? 'written' : 'mcq'}
+                                    onChange={(e) => {
+                                      const newType = e.target.value as 'mcq' | 'written';
+                                      setPaperForm(prev => ({
+                                        ...prev,
+                                        questions: prev.questions.map((item, idx) => {
+                                          if (idx !== qIdx) return item;
+                                          if (newType === 'written') {
+                                            return { ...item, type: 'written', options: [], correctAnswers: [], sampleAnswer: item.sampleAnswer || '' };
+                                          }
+                                          const opts = (item.options && item.options.length >= 4) ? item.options.slice(0, 4) : ['', '', '', ''];
+                                          return { ...item, type: 'mcq', options: opts, correctAnswers: item.correctAnswers?.length ? item.correctAnswers : [0] };
+                                        })
+                                      }));
+                                    }}
+                                    className="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-700 outline-none"
+                                  >
+                                    <option value="mcq">MCQ (4 Options)</option>
+                                    <option value="written">Written Answer (Student Types)</option>
+                                  </select>
+
+                                  {/* Subject / Section Selector */}
+                                  <div className="flex items-center gap-1.5 bg-white border border-blue-200 rounded-xl px-2.5 py-1">
+                                    <span className="text-[10px] font-extrabold uppercase text-[#0057D9]">Subject:</span>
+                                    <input
+                                      type="text"
+                                      placeholder="e.g. Mathematics"
+                                      value={q.subject || ''}
+                                      onChange={(e) => {
+                                        const val = e.target.value;
+                                        setPaperForm(prev => ({
+                                          ...prev,
+                                          questions: prev.questions.map((item, idx) => idx === qIdx ? { ...item, subject: val } : item)
+                                        }));
+                                      }}
+                                      className="w-28 sm:w-36 text-xs font-bold text-slate-900 outline-none bg-transparent"
+                                    />
+                                  </div>
+                                  <div className="hidden md:flex items-center gap-1">
+                                    {['Mathematics', 'Physics', 'Chemistry', 'Biology', 'Aptitude'].map(subj => (
+                                      <button
+                                        key={subj}
+                                        type="button"
+                                        onClick={() => {
+                                          setPaperForm(prev => ({
+                                            ...prev,
+                                            questions: prev.questions.map((item, idx) => idx === qIdx ? { ...item, subject: subj } : item)
+                                          }));
+                                        }}
+                                        className={`px-2 py-0.5 rounded-md text-[10px] font-bold border cursor-pointer ${
+                                          q.subject === subj ? 'bg-[#0057D9] text-white border-[#0057D9]' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+                                        }`}
+                                      >
+                                        {subj}
+                                      </button>
+                                    ))}
+                                  </div>
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setPaperForm(prev => ({
+                                      ...prev,
+                                      questions: prev.questions.filter((_, idx) => idx !== qIdx)
+                                    }));
+                                  }}
+                                  className="px-2.5 py-1 text-rose-600 hover:bg-rose-50 rounded-lg text-xs font-bold flex items-center gap-1 cursor-pointer"
+                                >
+                                  <Trash2 className="h-4 w-4" />
+                                  Delete
+                                </button>
+                              </div>
+
+                              <textarea
+                                rows={2}
+                                placeholder={`Enter Question #${qIdx + 1} text...`}
+                                value={q.text}
+                                onChange={(e) => {
+                                  const val = e.target.value;
+                                  setPaperForm(prev => ({
+                                    ...prev,
+                                    questions: prev.questions.map((item, idx) => idx === qIdx ? { ...item, text: val } : item)
+                                  }));
+                                }}
+                                className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-900 outline-none focus:border-[#0057D9]"
+                              />
+
+                              {q.type === 'written' ? (
+                                <div className="space-y-1">
+                                  <label className="text-[11px] font-bold text-purple-700 block">
+                                    Reference / Model Answer (Optional)
+                                  </label>
+                                  <textarea
+                                    rows={2}
+                                    placeholder="Optional expected points or model answer for manual grading..."
+                                    value={q.sampleAnswer || ''}
+                                    onChange={(e) => {
+                                      const val = e.target.value;
+                                      setPaperForm(prev => ({
+                                        ...prev,
+                                        questions: prev.questions.map((item, idx) => idx === qIdx ? { ...item, sampleAnswer: val } : item)
+                                      }));
+                                    }}
+                                    className="w-full bg-purple-50/40 border border-purple-200 rounded-xl px-4 py-2 text-xs text-slate-800 outline-none focus:border-purple-500"
+                                  />
+                                </div>
+                              ) : (
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                  {[0, 1, 2, 3].map((optIdx) => {
+                                    const isCorrect = (q.correctAnswers || []).includes(optIdx);
+                                    return (
+                                      <div key={optIdx} className={`flex items-center gap-2 p-2.5 rounded-xl border ${isCorrect ? 'bg-emerald-50 border-emerald-400' : 'bg-white border-slate-200'}`}>
+                                        <button
+                                          type="button"
+                                          onClick={() => {
+                                            setPaperForm(prev => ({
+                                              ...prev,
+                                              questions: prev.questions.map((item, idx) => idx === qIdx ? { ...item, correctAnswers: [optIdx] } : item)
+                                            }));
+                                          }}
+                                          className={`h-6 w-6 rounded-full shrink-0 flex items-center justify-center text-xs font-black border cursor-pointer transition-all ${
+                                            isCorrect ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-500 border-slate-300 hover:border-emerald-400'
+                                          }`}
+                                          title="Mark as Correct Answer"
+                                        >
+                                          {isCorrect ? '✓' : String.fromCharCode(65 + optIdx)}
+                                        </button>
+                                        <input
+                                          type="text"
+                                          placeholder={`Option ${String.fromCharCode(65 + optIdx)}`}
+                                          value={(q.options && q.options[optIdx]) || ''}
+                                          onChange={(e) => {
+                                            const val = e.target.value;
+                                            setPaperForm(prev => ({
+                                              ...prev,
+                                              questions: prev.questions.map((item, idx) => {
+                                                if (idx !== qIdx) return item;
+                                                const nextOpts = [...(item.options || ['', '', '', ''])];
+                                                while (nextOpts.length < 4) nextOpts.push('');
+                                                nextOpts[optIdx] = val;
+                                                return { ...item, options: nextOpts };
+                                              })
+                                            }));
+                                          }}
+                                          className="w-full bg-transparent text-xs font-medium text-slate-800 outline-none"
+                                        />
+                                      </div>
+                                    );
+                                  })}
+                                </div>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
+                      <div className="flex justify-end gap-3 pt-4 border-t border-slate-200">
+                        <button
+                          type="button"
+                          onClick={() => setShowPaperDesigner(false)}
+                          className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs cursor-pointer"
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (!paperForm.title.trim()) {
+                              alert('Please enter a Question Paper title.');
+                              return;
+                            }
+                            for (let i = 0; i < paperForm.questions.length; i++) {
+                              const q = paperForm.questions[i];
+                              if (!q.text.trim()) {
+                                alert(`Please enter question text for Q${i + 1}.`);
+                                return;
+                              }
+                              if (q.type !== 'written' && (q.options.length < 2 || q.options.some(o => !o.trim()))) {
+                                alert(`Please fill in all 4 options for Q${i + 1}.`);
+                                return;
+                              }
+                            }
+                            const url = editingPaperId ? `/api/question-papers/${editingPaperId}` : '/api/question-papers';
+                            const method = editingPaperId ? 'PUT' : 'POST';
+                            fetch(url, {
+                              method,
+                              headers: { 'Content-Type': 'application/json' },
+                              body: JSON.stringify(paperForm)
+                            })
+                              .then(parseApiResponse)
+                              .then(() => {
+                                setShowPaperDesigner(false);
+                                setEditingPaperId(null);
+                                alert(editingPaperId ? 'Question paper updated!' : 'Question paper saved!');
+                                loadData();
+                              })
+                              .catch(err => {
+                                alert(err.message || 'Failed to save question paper.');
+                              });
+                          }}
+                          className="px-6 py-2.5 bg-[#0B192C] hover:bg-[#1E293B] text-white font-extrabold rounded-xl text-xs flex items-center gap-2 cursor-pointer shadow-lg"
+                        >
+                          <Save className="h-4 w-4 text-amber-400" />
+                          {editingPaperId ? 'Update Question Paper' : 'Save Question Paper'}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {questionPapers.map((paper) => {
+                      const subjects = Array.from(new Set((paper.questions || []).map(q => q.subject).filter(Boolean)));
+                      return (
+                        <div key={paper.id} className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between gap-4">
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="px-2.5 py-1 bg-blue-50 text-[#0057D9] border border-blue-200 rounded-full text-[10px] font-extrabold uppercase">
+                                {paper.stream || 'All Streams'}
+                              </span>
+                              <span className="text-xs font-mono font-bold text-slate-500">
+                                {(paper.questions || []).length} Questions
+                              </span>
+                            </div>
+                            <h3 className="text-base font-black text-slate-900">{paper.title}</h3>
+                            {paper.description && (
+                              <p className="text-xs text-slate-500 line-clamp-2">{paper.description}</p>
+                            )}
+                            {subjects.length > 0 && (
+                              <div className="flex flex-wrap gap-1.5 pt-1">
+                                {subjects.map((s) => (
+                                  <span key={s} className="px-2 py-0.5 bg-slate-100 text-slate-700 rounded-md text-[10px] font-bold">
+                                    {s}
+                                  </span>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-2 pt-3 border-t border-slate-100">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingPaperId(paper.id);
+                                setPaperForm({
+                                  title: paper.title,
+                                  stream: paper.stream || 'All Streams',
+                                  description: paper.description || '',
+                                  questions: paper.questions || []
+                                });
+                                setShowPaperDesigner(true);
+                              }}
+                              className="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                            >
+                              <Edit className="h-3.5 w-3.5" />
+                              Edit Paper
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (confirm(`Delete question paper "${paper.title}"?`)) {
+                                  fetch(`/api/question-papers/${paper.id}`, { method: 'DELETE' })
+                                    .then(parseApiResponse)
+                                    .then(() => loadData())
+                                    .catch(err => alert(err.message || 'Failed to delete question paper.'));
+                                }
+                              }}
+                              className="p-2 text-rose-500 hover:bg-rose-50 rounded-xl cursor-pointer"
+                              title="Delete Paper"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             )}
 
@@ -5215,198 +5614,51 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
                     </div>
                   </div>
 
-                  {/* Dynamic Question Builder (MCQ 4-Option & Written Questions) */}
-                  <div className="p-4 bg-slate-50/90 border border-slate-200 rounded-2xl space-y-3">
+                  {/* Select Question Paper from Question Paper Bank */}
+                  <div className="p-4 bg-slate-50/90 border border-slate-200 rounded-2xl space-y-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <span className="font-extrabold text-slate-900 text-xs flex items-center gap-1.5">
+                        <label className="font-extrabold text-slate-900 text-xs flex items-center gap-1.5">
                           <BookOpen className="h-4 w-4 text-[#0057D9]" />
-                          Exam Question Builder ({(examForm.questions || []).length} Question{(examForm.questions || []).length === 1 ? '' : 's'})
-                        </span>
+                          Select Question Paper *
+                        </label>
                         <p className="text-[10px] text-slate-500 mt-0.5">
-                          Add as many MCQ (4 options) or Written Answer questions as you want.
+                          Choose a pre-designed question paper from Question Papers. Its questions &amp; subject sections will be shown to students.
                         </p>
                       </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => setIsQuestionBuilderFullscreen(true)}
-                          className="px-2.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-lg text-[11px] flex items-center gap-1 cursor-pointer transition-all"
-                          title="Open Fullscreen Question Editor"
-                        >
-                          <Maximize2 className="h-3.5 w-3.5 text-amber-400" />
-                          Open Full Editor
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            const nextQ: Question = {
-                              id: `q-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
-                              text: '',
-                              type: 'mcq',
-                              options: ['', '', '', ''],
-                              correctAnswers: [0]
-                            };
-                            setExamForm(prev => ({ ...prev, questions: [...(prev.questions || []), nextQ] }));
-                          }}
-                          className="px-2.5 py-1.5 bg-[#0057D9] hover:bg-blue-700 text-white font-bold rounded-lg text-[11px] flex items-center gap-1 cursor-pointer transition-all"
-                        >
-                          <Plus className="h-3.5 w-3.5" />
-                          Add MCQ (4 Options)
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            const nextQ: Question = {
-                              id: `q-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
-                              text: '',
-                              type: 'written',
-                              options: [],
-                              correctAnswers: [],
-                              sampleAnswer: ''
-                            };
-                            setExamForm(prev => ({ ...prev, questions: [...(prev.questions || []), nextQ] }));
-                          }}
-                          className="px-2.5 py-1.5 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-lg text-[11px] flex items-center gap-1 cursor-pointer transition-all"
-                        >
-                          <Plus className="h-3.5 w-3.5" />
-                          Add Written Question
-                        </button>
-                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowExamModal(false);
+                          setActiveTab('question-papers');
+                        }}
+                        className="px-3 py-1.5 bg-white hover:bg-blue-50 text-[#0057D9] border border-blue-200 font-bold rounded-lg text-[11px] cursor-pointer transition-all"
+                      >
+                        + Design / Manage Papers
+                      </button>
                     </div>
 
-                    {(examForm.questions || []).length === 0 ? (
-                      <div className="p-3 bg-blue-50/70 border border-blue-200 rounded-xl text-[11px] text-slate-600 flex items-center justify-between gap-3">
-                        <span>No custom questions added yet. Click <strong>Add MCQ (4 Options)</strong> or <strong>Add Written Question</strong> above, or leave empty to use the 5 default aptitude questions.</span>
-                      </div>
-                    ) : (
-                      <div className="space-y-3 max-h-80 overflow-y-auto pr-1">
-                        {(examForm.questions || []).map((q, qIdx) => (
-                          <div key={q.id} className="p-3.5 bg-white border border-slate-200 rounded-xl space-y-2.5 shadow-2xs">
-                            <div className="flex items-center justify-between gap-2">
-                              <div className="flex items-center gap-2">
-                                <span className="px-2 py-0.5 bg-slate-900 text-white rounded-md font-mono font-bold text-[10px]">
-                                  Q{qIdx + 1}
-                                </span>
-                                <select
-                                  value={q.type === 'written' ? 'written' : 'mcq'}
-                                  onChange={(e) => {
-                                    const newType = e.target.value as 'mcq' | 'written';
-                                    setExamForm(prev => ({
-                                      ...prev,
-                                      questions: (prev.questions || []).map((item, idx) => {
-                                        if (idx !== qIdx) return item;
-                                        if (newType === 'written') {
-                                          return { ...item, type: 'written', options: [], correctAnswers: [], sampleAnswer: item.sampleAnswer || '' };
-                                        }
-                                        const opts = (item.options && item.options.length >= 4) ? item.options.slice(0, 4) : ['', '', '', ''];
-                                        return { ...item, type: 'mcq', options: opts, correctAnswers: item.correctAnswers?.length ? item.correctAnswers : [0] };
-                                      })
-                                    }));
-                                  }}
-                                  className="bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 text-[10px] font-bold text-slate-700 outline-none"
-                                >
-                                  <option value="mcq">MCQ (4 Options)</option>
-                                  <option value="written">Written Answer (Student Types)</option>
-                                </select>
-                              </div>
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setExamForm(prev => ({
-                                    ...prev,
-                                    questions: (prev.questions || []).filter((_, idx) => idx !== qIdx)
-                                  }));
-                                }}
-                                className="p-1 text-rose-500 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
-                                title="Remove Question"
-                              >
-                                <Trash2 className="h-3.5 w-3.5" />
-                              </button>
-                            </div>
-
-                            <textarea
-                              rows={2}
-                              placeholder={`Enter Question #${qIdx + 1} text...`}
-                              value={q.text}
-                              onChange={(e) => {
-                                const val = e.target.value;
-                                setExamForm(prev => ({
-                                  ...prev,
-                                  questions: (prev.questions || []).map((item, idx) => idx === qIdx ? { ...item, text: val } : item)
-                                }));
-                              }}
-                              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-900 outline-none focus:border-[#0057D9]"
-                            />
-
-                            {q.type === 'written' ? (
-                              <div className="space-y-1">
-                                <label className="text-[10px] font-bold text-purple-700 block">
-                                  Reference / Model Answer (Optional — visible to evaluator)
-                                </label>
-                                <textarea
-                                  rows={2}
-                                  placeholder="Optional expected points or model answer for manual grading..."
-                                  value={q.sampleAnswer || ''}
-                                  onChange={(e) => {
-                                    const val = e.target.value;
-                                    setExamForm(prev => ({
-                                      ...prev,
-                                      questions: (prev.questions || []).map((item, idx) => idx === qIdx ? { ...item, sampleAnswer: val } : item)
-                                    }));
-                                  }}
-                                  className="w-full bg-purple-50/40 border border-purple-200 rounded-xl px-3 py-1.5 text-[11px] text-slate-800 outline-none focus:border-purple-500"
-                                />
-                              </div>
-                            ) : (
-                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                {[0, 1, 2, 3].map((optIdx) => {
-                                  const isCorrect = (q.correctAnswers || []).includes(optIdx);
-                                  return (
-                                    <div key={optIdx} className={`flex items-center gap-1.5 p-1.5 rounded-xl border ${isCorrect ? 'bg-emerald-50 border-emerald-300' : 'bg-slate-50 border-slate-200'}`}>
-                                      <button
-                                        type="button"
-                                        onClick={() => {
-                                          setExamForm(prev => ({
-                                            ...prev,
-                                            questions: (prev.questions || []).map((item, idx) => idx === qIdx ? { ...item, correctAnswers: [optIdx] } : item)
-                                          }));
-                                        }}
-                                        className={`h-5 w-5 rounded-full shrink-0 flex items-center justify-center text-[10px] font-black border cursor-pointer transition-all ${
-                                          isCorrect ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-400 border-slate-300 hover:border-emerald-400'
-                                        }`}
-                                        title="Mark as Correct Answer"
-                                      >
-                                        {isCorrect ? '✓' : String.fromCharCode(65 + optIdx)}
-                                      </button>
-                                      <input
-                                        type="text"
-                                        placeholder={`Option ${String.fromCharCode(65 + optIdx)}`}
-                                        value={(q.options && q.options[optIdx]) || ''}
-                                        onChange={(e) => {
-                                          const val = e.target.value;
-                                          setExamForm(prev => ({
-                                            ...prev,
-                                            questions: (prev.questions || []).map((item, idx) => {
-                                              if (idx !== qIdx) return item;
-                                              const nextOpts = [...(item.options || ['', '', '', ''])];
-                                              while (nextOpts.length < 4) nextOpts.push('');
-                                              nextOpts[optIdx] = val;
-                                              return { ...item, options: nextOpts };
-                                            })
-                                          }));
-                                        }}
-                                        className="w-full bg-transparent text-[11px] font-medium text-slate-800 outline-none"
-                                      />
-                                    </div>
-                                  );
-                                })}
-                              </div>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    )}
+                    <select
+                      value={examForm.paperId || ''}
+                      onChange={(e) => {
+                        const pid = e.target.value;
+                        const found = questionPapers.find(p => p.id === pid);
+                        setExamForm(prev => ({
+                          ...prev,
+                          paperId: pid,
+                          questions: found ? found.questions : prev.questions,
+                          course: found?.stream ? found.stream : prev.course
+                        }));
+                      }}
+                      className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 outline-none focus:border-[#0057D9]"
+                    >
+                      <option value="">-- Select a Question Paper --</option>
+                      {questionPapers.map(paper => (
+                        <option key={paper.id} value={paper.id}>
+                          {paper.title} ({paper.stream || 'All Streams'}) — {(paper.questions || []).length} Questions
+                        </option>
+                      ))}
+                    </select>
                   </div>
 
                   <div className="flex gap-3 pt-2">
@@ -5426,223 +5678,6 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
                     </button>
                   </div>
                 </form>
-              </motion.div>
-            </div>
-          )}
-        </AnimatePresence>
-
-        {/* FULLSCREEN QUESTION BUILDER MODAL */}
-        <AnimatePresence>
-          {showExamModal && isQuestionBuilderFullscreen && (
-            <div className="fixed inset-0 z-[60] bg-slate-950/85 backdrop-blur-sm flex flex-col p-2 sm:p-4">
-              <motion.div
-                className="bg-white rounded-3xl flex flex-col w-full h-full border border-slate-200 shadow-2xl overflow-hidden"
-                initial={{ scale: 0.97, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.97, opacity: 0 }}
-              >
-                {/* Sticky Top Header */}
-                <div className="px-5 py-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3 shrink-0">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2 bg-blue-500/20 border border-blue-400/30 rounded-xl text-blue-300">
-                      <BookOpen className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-black text-base sm:text-lg leading-tight">
-                        Full Question Editor — {examForm.title || 'New Examination'}
-                      </h3>
-                      <p className="text-[11px] text-slate-300">
-                        {(examForm.questions || []).length} Question{(examForm.questions || []).length === 1 ? '' : 's'} configured • Add & edit MCQ (4 options) or Written questions
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const nextQ: Question = {
-                          id: `q-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
-                          text: '',
-                          type: 'mcq',
-                          options: ['', '', '', ''],
-                          correctAnswers: [0]
-                        };
-                        setExamForm(prev => ({ ...prev, questions: [...(prev.questions || []), nextQ] }));
-                      }}
-                      className="px-3 py-2 bg-[#0057D9] hover:bg-blue-600 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 cursor-pointer transition-all"
-                    >
-                      <Plus className="h-4 w-4" />
-                      Add MCQ (4 Options)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const nextQ: Question = {
-                          id: `q-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
-                          text: '',
-                          type: 'written',
-                          options: [],
-                          correctAnswers: [],
-                          sampleAnswer: ''
-                        };
-                        setExamForm(prev => ({ ...prev, questions: [...(prev.questions || []), nextQ] }));
-                      }}
-                      className="px-3 py-2 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 cursor-pointer transition-all"
-                    >
-                      <Plus className="h-4 w-4" />
-                      Add Written Question
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setIsQuestionBuilderFullscreen(false)}
-                      className="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold rounded-xl text-xs flex items-center gap-1.5 cursor-pointer transition-all"
-                    >
-                      <Minimize2 className="h-4 w-4" />
-                      Done & Back to Exam
-                    </button>
-                  </div>
-                </div>
-
-                {/* Fullscreen Scrollable Questions Canvas */}
-                <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-slate-50">
-                  {(examForm.questions || []).length === 0 ? (
-                    <div className="max-w-xl mx-auto my-16 p-8 bg-white rounded-3xl border border-slate-200 text-center space-y-4 shadow-sm">
-                      <BookOpen className="h-10 w-10 text-[#0057D9] mx-auto" />
-                      <h4 className="text-base font-black text-slate-900">No Custom Questions Yet</h4>
-                      <p className="text-xs text-slate-500">
-                        Click <strong>Add MCQ (4 Options)</strong> or <strong>Add Written Question</strong> in the top bar to start building your exam.
-                      </p>
-                    </div>
-                  ) : (
-                    <div className="max-w-5xl mx-auto space-y-4">
-                      {(examForm.questions || []).map((q, qIdx) => (
-                        <div key={q.id} className="p-5 bg-white border border-slate-200 rounded-2xl space-y-3 shadow-xs">
-                          <div className="flex items-center justify-between gap-2">
-                            <div className="flex items-center gap-2.5">
-                              <span className="px-2.5 py-1 bg-slate-900 text-white rounded-lg font-mono font-bold text-xs">
-                                Q{qIdx + 1}
-                              </span>
-                              <select
-                                value={q.type === 'written' ? 'written' : 'mcq'}
-                                onChange={(e) => {
-                                  const newType = e.target.value as 'mcq' | 'written';
-                                  setExamForm(prev => ({
-                                    ...prev,
-                                    questions: (prev.questions || []).map((item, idx) => {
-                                      if (idx !== qIdx) return item;
-                                      if (newType === 'written') {
-                                        return { ...item, type: 'written', options: [], correctAnswers: [], sampleAnswer: item.sampleAnswer || '' };
-                                      }
-                                      const opts = (item.options && item.options.length >= 4) ? item.options.slice(0, 4) : ['', '', '', ''];
-                                      return { ...item, type: 'mcq', options: opts, correctAnswers: item.correctAnswers?.length ? item.correctAnswers : [0] };
-                                    })
-                                  }));
-                                }}
-                                className="bg-slate-100 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-700 outline-none"
-                              >
-                                <option value="mcq">MCQ (4 Options)</option>
-                                <option value="written">Written Answer (Student Types)</option>
-                              </select>
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setExamForm(prev => ({
-                                  ...prev,
-                                  questions: (prev.questions || []).filter((_, idx) => idx !== qIdx)
-                                }));
-                              }}
-                              className="px-2.5 py-1 text-rose-600 hover:bg-rose-50 rounded-lg text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors"
-                            >
-                              <Trash2 className="h-4 w-4" />
-                              Delete
-                            </button>
-                          </div>
-
-                          <textarea
-                            rows={2}
-                            placeholder={`Enter Question #${qIdx + 1} text...`}
-                            value={q.text}
-                            onChange={(e) => {
-                              const val = e.target.value;
-                              setExamForm(prev => ({
-                                ...prev,
-                                questions: (prev.questions || []).map((item, idx) => idx === qIdx ? { ...item, text: val } : item)
-                              }));
-                            }}
-                            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-900 outline-none focus:border-[#0057D9]"
-                          />
-
-                          {q.type === 'written' ? (
-                            <div className="space-y-1">
-                              <label className="text-[11px] font-bold text-purple-700 block">
-                                Reference / Model Answer (Optional — visible to evaluator)
-                              </label>
-                              <textarea
-                                rows={2}
-                                placeholder="Optional expected points or model answer for manual grading..."
-                                value={q.sampleAnswer || ''}
-                                onChange={(e) => {
-                                  const val = e.target.value;
-                                  setExamForm(prev => ({
-                                    ...prev,
-                                    questions: (prev.questions || []).map((item, idx) => idx === qIdx ? { ...item, sampleAnswer: val } : item)
-                                  }));
-                                }}
-                                className="w-full bg-purple-50/40 border border-purple-200 rounded-xl px-4 py-2 text-xs text-slate-800 outline-none focus:border-purple-500"
-                              />
-                            </div>
-                          ) : (
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                              {[0, 1, 2, 3].map((optIdx) => {
-                                const isCorrect = (q.correctAnswers || []).includes(optIdx);
-                                return (
-                                  <div key={optIdx} className={`flex items-center gap-2 p-2.5 rounded-xl border ${isCorrect ? 'bg-emerald-50 border-emerald-400' : 'bg-slate-50 border-slate-200'}`}>
-                                    <button
-                                      type="button"
-                                      onClick={() => {
-                                        setExamForm(prev => ({
-                                          ...prev,
-                                          questions: (prev.questions || []).map((item, idx) => idx === qIdx ? { ...item, correctAnswers: [optIdx] } : item)
-                                        }));
-                                      }}
-                                      className={`h-6 w-6 rounded-full shrink-0 flex items-center justify-center text-xs font-black border cursor-pointer transition-all ${
-                                        isCorrect ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-500 border-slate-300 hover:border-emerald-400'
-                                      }`}
-                                      title="Mark as Correct Answer"
-                                    >
-                                      {isCorrect ? '✓' : String.fromCharCode(65 + optIdx)}
-                                    </button>
-                                    <input
-                                      type="text"
-                                      placeholder={`Option ${String.fromCharCode(65 + optIdx)}`}
-                                      value={(q.options && q.options[optIdx]) || ''}
-                                      onChange={(e) => {
-                                        const val = e.target.value;
-                                        setExamForm(prev => ({
-                                          ...prev,
-                                          questions: (prev.questions || []).map((item, idx) => {
-                                            if (idx !== qIdx) return item;
-                                            const nextOpts = [...(item.options || ['', '', '', ''])];
-                                            while (nextOpts.length < 4) nextOpts.push('');
-                                            nextOpts[optIdx] = val;
-                                            return { ...item, options: nextOpts };
-                                          })
-                                        }));
-                                      }}
-                                      className="w-full bg-transparent text-xs font-medium text-slate-800 outline-none"
-                                    />
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
               </motion.div>
             </div>
           )}

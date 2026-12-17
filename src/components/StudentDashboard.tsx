@@ -1293,12 +1293,19 @@ export default function StudentDashboard({ student, username, onLogout }: Studen
                   <div className="flex-1 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto bg-white">
                     {/* Header */}
                     <div className="space-y-3">
-                      <div className="flex justify-between items-center text-xs font-mono font-bold text-slate-400">
-                        <span className="text-[#0057D9] font-extrabold uppercase">
-                          Question {currentQuestionIdx + 1} of {exam.questions.length}
-                        </span>
+                      <div className="flex flex-wrap justify-between items-center gap-2 text-xs font-mono font-bold text-slate-400">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="text-[#0057D9] font-extrabold uppercase">
+                            Question {currentQuestionIdx + 1} of {exam.questions.length}
+                          </span>
+                          {exam.questions[currentQuestionIdx].subject && (
+                            <span className="px-2.5 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 font-sans font-extrabold text-[11px]">
+                              Subject: {exam.questions[currentQuestionIdx].subject}
+                            </span>
+                          )}
+                        </div>
                         <span className="capitalize text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md text-[10px] font-bold">
-                          {exam.questions[currentQuestionIdx].type.replace('-', ' ')}
+                          {exam.questions[currentQuestionIdx].type === 'written' ? 'Written Answer' : exam.questions[currentQuestionIdx].type.replace('-', ' ')}
                         </span>
                       </div>
                       

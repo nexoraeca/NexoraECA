@@ -544,8 +544,26 @@ function loadDB() {
     }
   });
 
+  if (!Array.isArray(data.questionPapers) || data.questionPapers.length === 0) {
+    data.questionPapers = [
+      {
+        id: "paper-nacat-default",
+        title: "NACAT Standard Aptitude Paper",
+        stream: "All Streams",
+        description: "Standard aptitude and career stream assessment paper.",
+        questions: (data.exams?.[0]?.questions && data.exams[0].questions.length > 0)
+          ? data.exams[0].questions
+          : INITIAL_EXAMS[0].questions,
+        createdAt: new Date().toISOString()
+      }
+    ];
+    modified = true;
+  }
+
   if (modified) {
-    fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
+    try {
+      fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
+    } catch {}
   }
 
   dbCache = data;
@@ -2401,6 +2419,14 @@ export function registerApiRoutes(app: express.Express) {
         return res.status(400).json({ error: "Examination title is required." });
       }
       const examId = "exam-" + Date.now();
+      let resolvedQuestions = Array.isArray(req.body?.questions) ? req.body.questions : [];
+      const paperId = req.body?.paperId || "";
+      if (paperId) {
+        const paper = (db.questionPapers || []).find((p: any) => p.id === paperId);
+        if (paper && Array.isArray(paper.questions) && paper.questions.length > 0) {
+          resolvedQuestions = paper.questions;
+        }
+      }
       const newExam = {
         id: examId,
         title,
@@ -2415,7 +2441,8 @@ export function registerApiRoutes(app: express.Express) {
         bookingEnd: req.body?.bookingEnd || new Date(Date.now() + 86400000 * 14).toISOString(),
         resultPublishAt: req.body?.resultPublishAt || new Date(Date.now() + 86400000 * 20).toISOString(),
         status: req.body?.status || "Draft",
-        questions: Array.isArray(req.body?.questions) ? req.body.questions : [],
+        paperId: paperId || undefined,
+        questions: resolvedQuestions,
         slots: Array.isArray(req.body?.slots) ? req.body.slots : [
           {
             id: "slot-01",
@@ -2464,13 +2491,78 @@ export function registerApiRoutes(app: express.Express) {
     const idx = (db.exams || []).findIndex((e: any) => e.id === req.params.id);
     if (idx === -1) return res.status(404).json({ error: "Exam not found" });
 
+    let nextBody = { ...req.body };
+    if (nextBody.paperId) {
+      const paper = (db.questionPapers || []).find((p: any) => p.id === nextBody.paperId);
+      if (paper && Array.isArray(paper.questions) && paper.questions.length > 0) {
+        nextBody.questions = paper.questions;
+      }
+    }
+
     db.exams[idx] = {
       ...db.exams[idx],
-      ...req.body,
+      ...nextBody,
       updatedAt: new Date().toISOString()
     };
     saveDB(db);
     res.json(db.exams[idx]);
+  });
+
+  // Question Papers Bank Endpoints
+  app.get("/api/question-papers", (_req: Request, res: Response) => {
+    const db = loadDB();
+    res.json(db.questionPapers || []);
+  });
+
+  app.post("/api/question-papers", (req: Request, res: Response) => {
+    try {
+      const db = loadDB();
+      if (!Array.isArray(db.questionPapers)) db.questionPapers = [];
+      const title = (req.body?.title || "").trim();
+      if (!title) {
+        return res.status(400).json({ error: "Question paper title is required." });
+      }
+      const newPaper = {
+        id: "paper-" + Date.now(),
+        title,
+        stream: req.body?.stream || "All Streams",
+        description: req.body?.description || "",
+        questions: Array.isArray(req.body?.questions) ? req.body.questions : [],
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+      db.questionPapers.push(newPaper);
+      saveDB(db);
+      res.status(201).json(newPaper);
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || "Failed to create question paper." });
+    }
+  });
+
+  app.put("/api/question-papers/:id", (req: Request, res: Response) => {
+    try {
+      const db = loadDB();
+      if (!Array.isArray(db.questionPapers)) db.questionPapers = [];
+      const idx = db.questionPapers.findIndex((p: any) => p.id === req.params.id);
+      if (idx === -1) return res.status(404).json({ error: "Question paper not found" });
+
+      db.questionPapers[idx] = {
+        ...db.questionPapers[idx],
+        ...req.body,
+        updatedAt: new Date().toISOString()
+      };
+      saveDB(db);
+      res.json(db.questionPapers[idx]);
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || "Failed to update question paper." });
+    }
+  });
+
+  app.delete("/api/question-papers/:id", (req: Request, res: Response) => {
+    const db = loadDB();
+    db.questionPapers = (db.questionPapers || []).filter((p: any) => p.id !== req.params.id);
+    saveDB(db);
+    res.json({ success: true });
   });
 
   // Release / Publish an Exam with Admin-Configured Date & Slots

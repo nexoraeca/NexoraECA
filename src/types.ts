@@ -135,10 +135,21 @@ export interface Student {
 export interface Question {
   id: string;
   text: string;
+  subject?: string; // Subject / Session name (e.g., Mathematics, Physics, Chemistry, Biology)
   type: 'mcq' | 'true-false' | 'single-choice' | 'multiple-choice' | 'written';
   options: string[];
   correctAnswers: number[]; // Index of correct option(s)
   sampleAnswer?: string; // Optional reference answer for written questions
+}
+
+export interface QuestionPaper {
+  id: string;
+  title: string;
+  stream?: string; // Target stream e.g. MPC, BiPC, All Streams
+  description?: string;
+  questions: Question[];
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export type ExamStatus = 
@@ -207,6 +218,7 @@ export interface Exam {
   bookingEnd?: string;
   resultPublishAt?: string;
   questions: Question[];
+  paperId?: string;
   status: ExamStatus;
   slots?: ExamSlot[];
   createdBy?: string;

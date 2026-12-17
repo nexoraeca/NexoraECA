@@ -220,7 +220,8 @@ export async function syncDatabaseToNeon(db: any) {
       'notifications',
       'collegeRecommendations',
       'messages',
-      'passwordResetLogs'
+      'passwordResetLogs',
+      'questionPapers'
     ];
 
     // 1. Sync full collections to app_state master document table
