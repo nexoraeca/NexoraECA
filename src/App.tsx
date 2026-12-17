@@ -13,6 +13,8 @@ import AdminPanel from './components/AdminPanel';
 import CounselorPanel from './components/CounselorPanel';
 import SignInPage from './components/SignInPage';
 import ForceChangePasswordView from './components/ForceChangePasswordView';
+import SEO from './components/SEO';
+import OrganizationSchema from './components/OrganizationSchema';
 import { syncFullDbWithServer, syncLocalCacheWithServer, mirrorServerDbToLocal } from './utils/persistentStorage';
 import { testFirestoreConnection, signInWithGoogle, signOutUser } from './firebase';
 import { safeLoginRequest, authenticateLocally } from './utils/authFallback';
@@ -709,8 +711,62 @@ export default function App() {
     }
   };
 
+  const currentPath = typeof window !== 'undefined' ? window.location.pathname.toLowerCase() : '/';
+  const seoConfig = (() => {
+    if (session) {
+      return {
+        title: 'Portal Dashboard',
+        description: 'Nexora Education and Career Academy student, counselor, and administration portal.',
+        path: currentPath || '/',
+        noindex: true
+      };
+    }
+    if (currentPage === 'signin') {
+      return {
+        title: 'Sign In',
+        description: 'Sign in to Nexora Education and Career Academy portal.',
+        path: '/signin',
+        noindex: true
+      };
+    }
+    switch (currentPath) {
+      case '/about':
+        return {
+          title: 'About Us',
+          description: 'Learn about Nexora Education and Career Academy, our educational mission and our student-focused admission guidance services.',
+          path: '/about'
+        };
+      case '/exams':
+        return {
+          title: 'Entrance Exams',
+          description: 'Explore entrance exam information, eligibility, preparation guidance and admission updates with Nexora.',
+          path: '/exams'
+        };
+      case '/colleges':
+        return {
+          title: 'Colleges',
+          description: 'Explore colleges, compare courses and discover college admission opportunities with Nexora Education and Career Academy.',
+          path: '/colleges'
+        };
+      case '/contact':
+        return {
+          title: 'Contact Us',
+          description: 'Contact Nexora Education and Career Academy for college admission information and educational guidance.',
+          path: '/contact'
+        };
+      default:
+        return {
+          title: 'Home',
+          description: 'Nexora Education and Career Academy helps students explore colleges, entrance exams, admission opportunities and career guidance across India.',
+          path: '/'
+        };
+    }
+  })();
+
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-slate-800 relative" id="app-container">
+      <SEO {...seoConfig} />
+      {!session && currentPage === 'portal' && seoConfig.path === '/' && <OrganizationSchema />}
 
       {/* ROUTER SWITCH WITH ROLE GUARD AND FULL-PAGE SIGN-IN (NOT POPUP WINDOW) */}
       {session ? (
