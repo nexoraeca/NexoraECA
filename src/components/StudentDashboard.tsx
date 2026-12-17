@@ -44,6 +44,7 @@ export default function StudentDashboard({ student, username, onLogout }: Studen
   const [answers, setAnswers] = useState<{ [qId: string]: number[] | string }>({});
   const [examTimer, setExamTimer] = useState<number>(7200); // Default 120 mins (2 hrs)
   const [examCompleted, setExamCompleted] = useState<boolean>(false);
+  const [lastSubmittedAttempt, setLastSubmittedAttempt] = useState<any>(null);
   const [resultsPublished, setResultsPublished] = useState<{ [examId: string]: boolean }>({});
   const [results, setResults] = useState<ExamAttempt[]>([]);
 
@@ -566,6 +567,7 @@ export default function StudentDashboard({ student, username, onLogout }: Studen
           localStorage.removeItem(`nexora_draft_answers_${student.id}_${exam.id}`);
         } catch (e) {}
         if (data.attempt) {
+          setLastSubmittedAttempt(data.attempt);
           persistExamAttempt(data.attempt);
           syncRecordToFirestore('attempts', `${data.attempt.studentId}_${data.attempt.examId}`, data.attempt);
           setResults(prev => [...prev.filter(r => r.examId !== exam.id), data.attempt]);
@@ -1257,25 +1259,47 @@ export default function StudentDashboard({ student, username, onLogout }: Studen
                             {Object.keys(answers).length} / {exam.questions.length} Answered
                           </span>
                         </div>
-                        <div className="grid grid-cols-5 gap-2 max-h-48 overflow-y-auto pr-1">
-                          {exam.questions.map((q, idx) => {
-                            const ansVal = answers[q.id];
-                            const isAnswered = typeof ansVal === 'string' ? ansVal.trim().length > 0 : (Array.isArray(ansVal) && ansVal.length > 0);
-                            const isActive = idx === currentQuestionIdx;
-                            return (
-                              <button
-                                key={q.id}
-                                onClick={() => setCurrentQuestionIdx(idx)}
-                                className={`h-9 rounded-lg text-xs font-bold transition-all border flex items-center justify-center cursor-pointer ${
-                                  isActive ? 'bg-amber-400 text-slate-950 border-amber-400 font-black shadow-md' :
-                                  isAnswered ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300 font-bold' :
-                                  'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'
-                                }`}
-                              >
-                                {idx + 1}
-                              </button>
-                            );
-                          })}
+                        <div className="space-y-3 max-h-64 overflow-y-auto pr-1">
+                          {(() => {
+                            const sections: Array<{ subject: string; items: Array<{ q: any; idx: number }> }> = [];
+                            exam.questions.forEach((q, idx) => {
+                              const subj = q.subject || 'General';
+                              let sec = sections.find(s => s.subject === subj);
+                              if (!sec) {
+                                sec = { subject: subj, items: [] };
+                                sections.push(sec);
+                              }
+                              sec.items.push({ q, idx });
+                            });
+                            return sections.map((sec, sIdx) => (
+                              <div key={sec.subject} className="space-y-1.5">
+                                <div className="flex items-center justify-between text-[10px] font-bold text-slate-300 border-b border-slate-700/80 pb-1">
+                                  <span>{sIdx + 1}. {sec.subject}</span>
+                                  <span className="text-slate-400">{sec.items.length} Qs</span>
+                                </div>
+                                <div className="grid grid-cols-5 gap-1.5">
+                                  {sec.items.map(({ q, idx }) => {
+                                    const ansVal = answers[q.id];
+                                    const isAnswered = typeof ansVal === 'string' ? ansVal.trim().length > 0 : (Array.isArray(ansVal) && ansVal.length > 0);
+                                    const isActive = idx === currentQuestionIdx;
+                                    return (
+                                      <button
+                                        key={q.id}
+                                        onClick={() => setCurrentQuestionIdx(idx)}
+                                        className={`h-8 rounded-lg text-[11px] font-bold transition-all border flex items-center justify-center cursor-pointer ${
+                                          isActive ? 'bg-amber-400 text-slate-950 border-amber-400 font-black shadow-md' :
+                                          isAnswered ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300 font-bold' :
+                                          'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'
+                                        }`}
+                                      >
+                                        {idx + 1}
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+                            ));
+                          })()}
                         </div>
                       </div>
                     </div>
@@ -1357,7 +1381,14 @@ export default function StudentDashboard({ student, username, onLogout }: Studen
                                   : 'bg-white border-slate-200 hover:bg-slate-50 text-slate-700'
                               }`}
                             >
-                              <span>{option}</span>
+                              <span className="flex items-center gap-2.5">
+                                <span className={`h-6 w-6 rounded-lg flex items-center justify-center text-[11px] font-black shrink-0 ${
+                                  isSelected ? 'bg-[#0057D9] text-white' : 'bg-slate-100 text-slate-600'
+                                }`}>
+                                  {String.fromCharCode(65 + oIdx)}
+                                </span>
+                                <span>{option}</span>
+                              </span>
                               <div className={`h-4.5 w-4.5 rounded-full border shrink-0 flex items-center justify-center ${
                                 isSelected ? 'bg-[#0057D9] border-[#0057D9]' : 'border-slate-300'
                               }`}>
@@ -1696,6 +1727,53 @@ export default function StudentDashboard({ student, username, onLogout }: Studen
                   <p className="text-[11px] text-slate-400">
                     Results will become visible on <strong>{exam?.resultPublishAt ? new Date(exam.resultPublishAt).toLocaleDateString() : '25 October 2026'}</strong>. Administrators may publish earlier.
                   </p>
+
+                  {/* Immediate Submission Summary with Subject-wise Breakdown */}
+                  {(lastSubmittedAttempt || activeAttempt)?.subjectScores && (
+                    <div className="text-left space-y-4 pt-4 border-t border-slate-200">
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+                        <div className="p-3 bg-blue-50 rounded-xl border border-blue-200">
+                          <span className="text-[10px] font-bold text-blue-700 uppercase block">Total Marks</span>
+                          <span className="text-lg font-black text-slate-900">
+                            {(lastSubmittedAttempt || activeAttempt).score} / {(lastSubmittedAttempt || activeAttempt).maxScore}
+                          </span>
+                        </div>
+                        <div className="p-3 bg-indigo-50 rounded-xl border border-indigo-200">
+                          <span className="text-[10px] font-bold text-indigo-700 uppercase block">Percentage</span>
+                          <span className="text-lg font-black text-slate-900">
+                            {(lastSubmittedAttempt || activeAttempt).percentage}%
+                          </span>
+                        </div>
+                        <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200">
+                          <span className="text-[10px] font-bold text-emerald-700 uppercase block">Correct</span>
+                          <span className="text-lg font-black text-emerald-700">
+                            {(lastSubmittedAttempt || activeAttempt).correctCount ?? (lastSubmittedAttempt || activeAttempt).score}
+                          </span>
+                        </div>
+                        <div className="p-3 bg-rose-50 rounded-xl border border-rose-200">
+                          <span className="text-[10px] font-bold text-rose-700 uppercase block">Incorrect</span>
+                          <span className="text-lg font-black text-rose-700">
+                            {(lastSubmittedAttempt || activeAttempt).incorrectCount ?? 0}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <h4 className="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Subject-wise Scores</h4>
+                        <div className="divide-y divide-slate-200 border border-slate-200 rounded-2xl overflow-hidden bg-white">
+                          {Object.entries((lastSubmittedAttempt || activeAttempt).subjectScores as Record<string, any>).map(([subj, st]) => (
+                            <div key={subj} className="px-4 py-2.5 flex items-center justify-between text-xs">
+                              <span className="font-bold text-slate-900">{subj}</span>
+                              <div className="flex items-center gap-3 font-mono">
+                                <span className="text-emerald-700 font-bold">{st.correct}/{st.total}</span>
+                                <span className="text-rose-600 text-[11px]">{st.incorrect} wrong</span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
               ) : (
                 // SPEC #11 & #12: PUBLISHED SCORECARD VIEW

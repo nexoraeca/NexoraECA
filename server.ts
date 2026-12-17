@@ -3123,19 +3123,40 @@ export function registerApiRoutes(app: express.Express) {
     }
 
     let score = 0;
+    let correctCount = 0;
+    let incorrectCount = 0;
+    let unansweredCount = 0;
     const maxScore = (exam.questions && exam.questions.length > 0) ? exam.questions.length : 10;
     const questionMarks: { [qId: string]: number } = {};
+    const subjectScores: { [subject: string]: { total: number; correct: number; incorrect: number; unanswered: number } } = {};
 
     if (exam.questions) {
       exam.questions.forEach((q: any) => {
+        const subj = q.subject || "General";
+        if (!subjectScores[subj]) {
+          subjectScores[subj] = { total: 0, correct: 0, incorrect: 0, unanswered: 0 };
+        }
+        subjectScores[subj].total += 1;
+
         if (q.type === "written") {
-          // Written answers are graded manually by evaluators
           questionMarks[q.id] = 0;
+          const rawStr = typeof answers[q.id] === "string" ? answers[q.id].trim() : "";
+          if (!rawStr) {
+            unansweredCount += 1;
+            subjectScores[subj].unanswered += 1;
+          }
           return;
         }
         const rawStudentAns = answers[q.id];
         const studentAns = Array.isArray(rawStudentAns) ? rawStudentAns : [];
         const correctAns = Array.isArray(q.correctAnswers) ? q.correctAnswers : [];
+
+        if (studentAns.length === 0) {
+          unansweredCount += 1;
+          subjectScores[subj].unanswered += 1;
+          questionMarks[q.id] = 0;
+          return;
+        }
 
         let isCorrect = false;
         if (q.type === "multiple-choice") {
@@ -3152,8 +3173,12 @@ export function registerApiRoutes(app: express.Express) {
 
         if (isCorrect) {
           score += 1;
+          correctCount += 1;
+          subjectScores[subj].correct += 1;
           questionMarks[q.id] = 1;
         } else {
+          incorrectCount += 1;
+          subjectScores[subj].incorrect += 1;
           questionMarks[q.id] = 0;
         }
       });
@@ -3178,6 +3203,10 @@ export function registerApiRoutes(app: express.Express) {
       score,
       maxScore,
       percentage,
+      correctCount,
+      incorrectCount,
+      unansweredCount,
+      subjectScores,
       passed: true, // Spec #11: Every student who attempts is marked PASS
       status: attemptStatus,
       securityViolation: !!securityViolation,

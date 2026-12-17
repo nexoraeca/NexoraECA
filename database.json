@@ -2353,5 +2353,1817 @@
       "targetEmail": "aryan@example.com",
       "userIdentifier": "EDU-2026-001"
     }
+  ],
+  "questionPapers": [
+    {
+      "id": "paper-mpc-120",
+      "title": "MPC Question Paper",
+      "stream": "MPC",
+      "description": "120-question MPC Entrance Examination Paper (Mathematics, Physics, Chemistry, English, Reasoning)",
+      "questions": [
+        {
+          "id": "mpc-q1",
+          "subject": "Mathematics",
+          "text": "What is 25 + 35?",
+          "type": "mcq",
+          "options": [
+            "50",
+            "60",
+            "65",
+            "70"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q2",
+          "subject": "Mathematics",
+          "text": "What is 12 × 8?",
+          "type": "mcq",
+          "options": [
+            "86",
+            "96",
+            "106",
+            "98"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q3",
+          "subject": "Mathematics",
+          "text": "What is the square of 9?",
+          "type": "mcq",
+          "options": [
+            "18",
+            "72",
+            "81",
+            "90"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q4",
+          "subject": "Mathematics",
+          "text": "What is the square root of 144?",
+          "type": "mcq",
+          "options": [
+            "10",
+            "11",
+            "12",
+            "14"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q5",
+          "subject": "Mathematics",
+          "text": "Solve: x + 7 = 15.",
+          "type": "mcq",
+          "options": [
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q6",
+          "subject": "Mathematics",
+          "text": "What is 20% of 200?",
+          "type": "mcq",
+          "options": [
+            "20",
+            "30",
+            "40",
+            "50"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q7",
+          "subject": "Mathematics",
+          "text": "What is ¾ in percentage?",
+          "type": "mcq",
+          "options": [
+            "25%",
+            "50%",
+            "75%",
+            "80%"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q8",
+          "subject": "Mathematics",
+          "text": "What is 15 × 6?",
+          "type": "mcq",
+          "options": [
+            "80",
+            "85",
+            "90",
+            "95"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q9",
+          "subject": "Mathematics",
+          "text": "What is the value of 100 ÷ 5?",
+          "type": "mcq",
+          "options": [
+            "10",
+            "15",
+            "20",
+            "25"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q10",
+          "subject": "Mathematics",
+          "text": "What is the perimeter of a square with side 5 cm?",
+          "type": "mcq",
+          "options": [
+            "10 cm",
+            "15 cm",
+            "20 cm",
+            "25 cm"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q11",
+          "subject": "Mathematics",
+          "text": "What is the area of a rectangle of length 6 cm and width 4 cm?",
+          "type": "mcq",
+          "options": [
+            "10 cm²",
+            "20 cm²",
+            "24 cm²",
+            "30 cm²"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q12",
+          "subject": "Mathematics",
+          "text": "What is the value of 2³?",
+          "type": "mcq",
+          "options": [
+            "4",
+            "6",
+            "8",
+            "9"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q13",
+          "subject": "Mathematics",
+          "text": "What is the value of 5² + 2?",
+          "type": "mcq",
+          "options": [
+            "25",
+            "26",
+            "27",
+            "28"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q14",
+          "subject": "Mathematics",
+          "text": "What is the sum of angles in a triangle?",
+          "type": "mcq",
+          "options": [
+            "90°",
+            "180°",
+            "270°",
+            "360°"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q15",
+          "subject": "Mathematics",
+          "text": "What is the value of π approximately?",
+          "type": "mcq",
+          "options": [
+            "2.14",
+            "3.14",
+            "4.14",
+            "5.14"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q16",
+          "subject": "Mathematics",
+          "text": "Find the average of 10, 20 and 30.",
+          "type": "mcq",
+          "options": [
+            "15",
+            "20",
+            "25",
+            "30"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q17",
+          "subject": "Mathematics",
+          "text": "What is 1/2 + 1/2?",
+          "type": "mcq",
+          "options": [
+            "1/2",
+            "1",
+            "2",
+            "0"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q18",
+          "subject": "Mathematics",
+          "text": "What is the cube of 4?",
+          "type": "mcq",
+          "options": [
+            "16",
+            "32",
+            "64",
+            "81"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q19",
+          "subject": "Mathematics",
+          "text": "If x = 5, what is 3x + 2?",
+          "type": "mcq",
+          "options": [
+            "12",
+            "15",
+            "17",
+            "20"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q20",
+          "subject": "Mathematics",
+          "text": "What is 45% of 100?",
+          "type": "mcq",
+          "options": [
+            "35",
+            "40",
+            "45",
+            "50"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q21",
+          "subject": "Mathematics",
+          "text": "What is the next number: 5, 10, 15, 20, __?",
+          "type": "mcq",
+          "options": [
+            "22",
+            "25",
+            "30",
+            "35"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q22",
+          "subject": "Mathematics",
+          "text": "How many sides does a hexagon have?",
+          "type": "mcq",
+          "options": [
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q23",
+          "subject": "Mathematics",
+          "text": "What is 144 ÷ 12?",
+          "type": "mcq",
+          "options": [
+            "10",
+            "11",
+            "12",
+            "13"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q24",
+          "subject": "Mathematics",
+          "text": "What is the value of 7 × 7 - 9?",
+          "type": "mcq",
+          "options": [
+            "40",
+            "42",
+            "44",
+            "46"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "mpc-q25",
+          "subject": "Physics",
+          "text": "What is the SI unit of force?",
+          "type": "mcq",
+          "options": [
+            "Joule",
+            "Newton",
+            "Watt",
+            "Pascal"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q26",
+          "subject": "Physics",
+          "text": "What is the SI unit of energy?",
+          "type": "mcq",
+          "options": [
+            "Newton",
+            "Joule",
+            "Ampere",
+            "Volt"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q27",
+          "subject": "Physics",
+          "text": "What is the approximate speed of light in vacuum?",
+          "type": "mcq",
+          "options": [
+            "3 × 10⁸ m/s",
+            "300 m/s",
+            "1500 m/s",
+            "3 × 10⁴ m/s"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "mpc-q28",
+          "subject": "Physics",
+          "text": "Which instrument measures temperature?",
+          "type": "mcq",
+          "options": [
+            "Barometer",
+            "Thermometer",
+            "Ammeter",
+            "Voltmeter"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q29",
+          "subject": "Physics",
+          "text": "What is the SI unit of electric current?",
+          "type": "mcq",
+          "options": [
+            "Volt",
+            "Ohm",
+            "Ampere",
+            "Watt"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q30",
+          "subject": "Physics",
+          "text": "Which force pulls objects towards Earth?",
+          "type": "mcq",
+          "options": [
+            "Friction",
+            "Gravity",
+            "Magnetism",
+            "Tension"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q31",
+          "subject": "Physics",
+          "text": "Which energy does a moving object possess?",
+          "type": "mcq",
+          "options": [
+            "Potential",
+            "Kinetic",
+            "Chemical",
+            "Nuclear"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q32",
+          "subject": "Physics",
+          "text": "What is the SI unit of power?",
+          "type": "mcq",
+          "options": [
+            "Joule",
+            "Watt",
+            "Newton",
+            "Metre"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q33",
+          "subject": "Physics",
+          "text": "Which mirror is used as a rear-view mirror in vehicles?",
+          "type": "mcq",
+          "options": [
+            "Plane",
+            "Concave",
+            "Convex",
+            "None"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q34",
+          "subject": "Physics",
+          "text": "Sound cannot travel through which medium?",
+          "type": "mcq",
+          "options": [
+            "Air",
+            "Water",
+            "Steel",
+            "Vacuum"
+          ],
+          "correctAnswers": [
+            3
+          ]
+        },
+        {
+          "id": "mpc-q35",
+          "subject": "Physics",
+          "text": "What is the approximate acceleration due to gravity on Earth?",
+          "type": "mcq",
+          "options": [
+            "9.8 m/s²",
+            "5 m/s²",
+            "15 m/s²",
+            "20 m/s²"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "mpc-q36",
+          "subject": "Physics",
+          "text": "Which instrument measures electric current?",
+          "type": "mcq",
+          "options": [
+            "Voltmeter",
+            "Ammeter",
+            "Thermometer",
+            "Barometer"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q37",
+          "subject": "Physics",
+          "text": "What is the SI unit of distance?",
+          "type": "mcq",
+          "options": [
+            "Kilogram",
+            "Second",
+            "Metre",
+            "Newton"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q38",
+          "subject": "Physics",
+          "text": "Which of these is a good conductor of electricity?",
+          "type": "mcq",
+          "options": [
+            "Rubber",
+            "Plastic",
+            "Copper",
+            "Wood"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q39",
+          "subject": "Physics",
+          "text": "What is the unit of frequency?",
+          "type": "mcq",
+          "options": [
+            "Hertz",
+            "Joule",
+            "Watt",
+            "Newton"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "mpc-q40",
+          "subject": "Physics",
+          "text": "Which type of lens is thicker in the middle?",
+          "type": "mcq",
+          "options": [
+            "Concave",
+            "Convex",
+            "Plane",
+            "None"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q41",
+          "subject": "Physics",
+          "text": "What is the formula for speed?",
+          "type": "mcq",
+          "options": [
+            "Distance × Time",
+            "Distance ÷ Time",
+            "Time ÷ Distance",
+            "Mass × Acceleration"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q42",
+          "subject": "Physics",
+          "text": "Which law states that every action has an equal and opposite reaction?",
+          "type": "mcq",
+          "options": [
+            "First law",
+            "Second law",
+            "Third law",
+            "Law of gravitation"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q43",
+          "subject": "Physics",
+          "text": "What is the SI unit of mass?",
+          "type": "mcq",
+          "options": [
+            "Gram",
+            "Kilogram",
+            "Metre",
+            "Second"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q44",
+          "subject": "Physics",
+          "text": "Which energy is stored in a stretched spring?",
+          "type": "mcq",
+          "options": [
+            "Kinetic",
+            "Potential",
+            "Sound",
+            "Light"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q45",
+          "subject": "Physics",
+          "text": "Which colour has the longest wavelength in visible light?",
+          "type": "mcq",
+          "options": [
+            "Violet",
+            "Blue",
+            "Green",
+            "Red"
+          ],
+          "correctAnswers": [
+            3
+          ]
+        },
+        {
+          "id": "mpc-q46",
+          "subject": "Physics",
+          "text": "Which device converts electrical energy into mechanical energy?",
+          "type": "mcq",
+          "options": [
+            "Generator",
+            "Electric motor",
+            "Battery",
+            "Transformer"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q47",
+          "subject": "Physics",
+          "text": "What is the SI unit of resistance?",
+          "type": "mcq",
+          "options": [
+            "Volt",
+            "Ampere",
+            "Ohm",
+            "Watt"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q48",
+          "subject": "Physics",
+          "text": "Which phenomenon causes a straw to look bent in water?",
+          "type": "mcq",
+          "options": [
+            "Reflection",
+            "Refraction",
+            "Diffraction",
+            "Dispersion"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q49",
+          "subject": "Chemistry",
+          "text": "What is the chemical formula of water?",
+          "type": "mcq",
+          "options": [
+            "CO₂",
+            "H₂O",
+            "O₂",
+            "NaCl"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q50",
+          "subject": "Chemistry",
+          "text": "What is the atomic number of Hydrogen?",
+          "type": "mcq",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "mpc-q51",
+          "subject": "Chemistry",
+          "text": "Which gas do plants absorb during photosynthesis?",
+          "type": "mcq",
+          "options": [
+            "Oxygen",
+            "Nitrogen",
+            "Carbon dioxide",
+            "Hydrogen"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q52",
+          "subject": "Chemistry",
+          "text": "What is the pH value of pure water at 25°C?",
+          "type": "mcq",
+          "options": [
+            "5",
+            "7",
+            "9",
+            "14"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q53",
+          "subject": "Chemistry",
+          "text": "Which element has the symbol O?",
+          "type": "mcq",
+          "options": [
+            "Gold",
+            "Oxygen",
+            "Silver",
+            "Iron"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q54",
+          "subject": "Chemistry",
+          "text": "Common salt is chemically known as?",
+          "type": "mcq",
+          "options": [
+            "NaCl",
+            "HCl",
+            "KOH",
+            "CaCO₃"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "mpc-q55",
+          "subject": "Chemistry",
+          "text": "Which gas supports combustion?",
+          "type": "mcq",
+          "options": [
+            "Nitrogen",
+            "Carbon dioxide",
+            "Oxygen",
+            "Helium"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q56",
+          "subject": "Chemistry",
+          "text": "What is the chemical symbol for Gold?",
+          "type": "mcq",
+          "options": [
+            "Ag",
+            "Au",
+            "Gd",
+            "Go"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q57",
+          "subject": "Chemistry",
+          "text": "Which of these is a noble gas?",
+          "type": "mcq",
+          "options": [
+            "Oxygen",
+            "Helium",
+            "Hydrogen",
+            "Chlorine"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q58",
+          "subject": "Chemistry",
+          "text": "What is the smallest unit of an element?",
+          "type": "mcq",
+          "options": [
+            "Cell",
+            "Atom",
+            "Tissue",
+            "Organ"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q59",
+          "subject": "Chemistry",
+          "text": "What is the chemical formula of carbon dioxide?",
+          "type": "mcq",
+          "options": [
+            "CO",
+            "CO₂",
+            "C₂O",
+            "O₂"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q60",
+          "subject": "Chemistry",
+          "text": "Which acid is present in lemon?",
+          "type": "mcq",
+          "options": [
+            "Acetic acid",
+            "Citric acid",
+            "Sulphuric acid",
+            "Hydrochloric acid"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q61",
+          "subject": "Chemistry",
+          "text": "What is the chemical symbol of Iron?",
+          "type": "mcq",
+          "options": [
+            "Ir",
+            "I",
+            "Fe",
+            "In"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q62",
+          "subject": "Chemistry",
+          "text": "Which substance is used in pencils?",
+          "type": "mcq",
+          "options": [
+            "Diamond",
+            "Graphite",
+            "Iron",
+            "Copper"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q63",
+          "subject": "Chemistry",
+          "text": "What is the chemical formula of oxygen gas?",
+          "type": "mcq",
+          "options": [
+            "O",
+            "O₂",
+            "O₃",
+            "CO₂"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q64",
+          "subject": "Chemistry",
+          "text": "Which of these is a liquid metal at room temperature?",
+          "type": "mcq",
+          "options": [
+            "Iron",
+            "Mercury",
+            "Gold",
+            "Silver"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q65",
+          "subject": "Chemistry",
+          "text": "What is the charge of an electron?",
+          "type": "mcq",
+          "options": [
+            "Positive",
+            "Negative",
+            "Neutral",
+            "No charge"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q66",
+          "subject": "Chemistry",
+          "text": "Which particle is found in the nucleus of an atom?",
+          "type": "mcq",
+          "options": [
+            "Electron",
+            "Proton",
+            "Only electrons",
+            "Photon"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q67",
+          "subject": "Chemistry",
+          "text": "What is the chemical formula of ammonia?",
+          "type": "mcq",
+          "options": [
+            "NH₃",
+            "NO₂",
+            "H₂O",
+            "CH₄"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "mpc-q68",
+          "subject": "Chemistry",
+          "text": "Which gas is commonly used in balloons to make them float?",
+          "type": "mcq",
+          "options": [
+            "Oxygen",
+            "Helium",
+            "Carbon dioxide",
+            "Nitrogen"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q69",
+          "subject": "Chemistry",
+          "text": "What is the pH of an acidic solution generally?",
+          "type": "mcq",
+          "options": [
+            "Less than 7",
+            "Equal to 7",
+            "Greater than 7",
+            "Always 14"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "mpc-q70",
+          "subject": "Chemistry",
+          "text": "Which metal is commonly used for electrical wiring?",
+          "type": "mcq",
+          "options": [
+            "Copper",
+            "Sulphur",
+            "Carbon",
+            "Phosphorus"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "mpc-q71",
+          "subject": "Chemistry",
+          "text": "What is the chemical formula of methane?",
+          "type": "mcq",
+          "options": [
+            "CH₄",
+            "CO₂",
+            "C₂H₆",
+            "NH₃"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "mpc-q72",
+          "subject": "Chemistry",
+          "text": "Which process converts a liquid into a gas?",
+          "type": "mcq",
+          "options": [
+            "Freezing",
+            "Condensation",
+            "Evaporation",
+            "Melting"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q73",
+          "subject": "English",
+          "text": "Choose the correct plural of 'Child'.",
+          "type": "mcq",
+          "options": [
+            "Childs",
+            "Children",
+            "Childes",
+            "Childrens"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q74",
+          "subject": "English",
+          "text": "What is the opposite of 'Brave'?",
+          "type": "mcq",
+          "options": [
+            "Strong",
+            "Cowardly",
+            "Bold",
+            "Fearless"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q75",
+          "subject": "English",
+          "text": "Choose the correct spelling.",
+          "type": "mcq",
+          "options": [
+            "Beautifull",
+            "Beutiful",
+            "Beautiful",
+            "Beautifal"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q76",
+          "subject": "English",
+          "text": "What is the past tense of 'Go'?",
+          "type": "mcq",
+          "options": [
+            "Goed",
+            "Gone",
+            "Went",
+            "Going"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q77",
+          "subject": "English",
+          "text": "Choose the correct article: ___ apple.",
+          "type": "mcq",
+          "options": [
+            "A",
+            "An",
+            "The",
+            "No article"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q78",
+          "subject": "English",
+          "text": "What is a synonym of 'Happy'?",
+          "type": "mcq",
+          "options": [
+            "Sad",
+            "Angry",
+            "Joyful",
+            "Tired"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q79",
+          "subject": "English",
+          "text": "Identify the verb: She sings a song.",
+          "type": "mcq",
+          "options": [
+            "She",
+            "Sings",
+            "A",
+            "Song"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q80",
+          "subject": "English",
+          "text": "Choose the correct sentence.",
+          "type": "mcq",
+          "options": [
+            "He go to school.",
+            "He going school.",
+            "He goes to school.",
+            "He gone school."
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q81",
+          "subject": "English",
+          "text": "What is the opposite of 'Ancient'?",
+          "type": "mcq",
+          "options": [
+            "Old",
+            "Modern",
+            "Historic",
+            "Past"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q82",
+          "subject": "English",
+          "text": "Which is a pronoun?",
+          "type": "mcq",
+          "options": [
+            "Book",
+            "Quickly",
+            "They",
+            "Beautiful"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q83",
+          "subject": "English",
+          "text": "What is the plural of 'Mouse'?",
+          "type": "mcq",
+          "options": [
+            "Mouses",
+            "Mice",
+            "Mousees",
+            "Mices"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q84",
+          "subject": "English",
+          "text": "Choose the correct past tense: I ___ cricket yesterday.",
+          "type": "mcq",
+          "options": [
+            "Play",
+            "Plays",
+            "Played",
+            "Playing"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q85",
+          "subject": "English",
+          "text": "What is the opposite of 'Expand'?",
+          "type": "mcq",
+          "options": [
+            "Increase",
+            "Contract",
+            "Grow",
+            "Extend"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q86",
+          "subject": "English",
+          "text": "Identify the adjective: She has a beautiful dress.",
+          "type": "mcq",
+          "options": [
+            "She",
+            "Has",
+            "Beautiful",
+            "Dress"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q87",
+          "subject": "English",
+          "text": "What is the synonym of 'Begin'?",
+          "type": "mcq",
+          "options": [
+            "End",
+            "Start",
+            "Stop",
+            "Close"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q88",
+          "subject": "English",
+          "text": "Fill in the blank: They ___ playing football.",
+          "type": "mcq",
+          "options": [
+            "Is",
+            "Am",
+            "Are",
+            "Was"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q89",
+          "subject": "English",
+          "text": "Which word is correctly spelled?",
+          "type": "mcq",
+          "options": [
+            "Recieve",
+            "Receive",
+            "Receeve",
+            "Receve"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q90",
+          "subject": "English",
+          "text": "What is the comparative form of 'Tall'?",
+          "type": "mcq",
+          "options": [
+            "Tallest",
+            "More tall",
+            "Taller",
+            "Talling"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q91",
+          "subject": "English",
+          "text": "Choose the correct preposition: The book is ___ the table.",
+          "type": "mcq",
+          "options": [
+            "In",
+            "On",
+            "At",
+            "By"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q92",
+          "subject": "English",
+          "text": "What is the opposite of 'Victory'?",
+          "type": "mcq",
+          "options": [
+            "Success",
+            "Win",
+            "Defeat",
+            "Achievement"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q93",
+          "subject": "English",
+          "text": "Identify the noun: Rahul reads a book.",
+          "type": "mcq",
+          "options": [
+            "Reads",
+            "Rahul",
+            "A",
+            "Quickly"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q94",
+          "subject": "English",
+          "text": "What is the past tense of 'Eat'?",
+          "type": "mcq",
+          "options": [
+            "Eated",
+            "Ate",
+            "Eating",
+            "Eaten"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q95",
+          "subject": "English",
+          "text": "Choose the correct spelling.",
+          "type": "mcq",
+          "options": [
+            "Environment",
+            "Enviroment",
+            "Environmant",
+            "Envirenment"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "mpc-q96",
+          "subject": "English",
+          "text": "What is the synonym of 'Quick'?",
+          "type": "mcq",
+          "options": [
+            "Slow",
+            "Fast",
+            "Weak",
+            "Late"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q97",
+          "subject": "Reasoning",
+          "text": "Find the next number: 2, 4, 6, 8, __.",
+          "type": "mcq",
+          "options": [
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q98",
+          "subject": "Reasoning",
+          "text": "Find the odd one out.",
+          "type": "mcq",
+          "options": [
+            "Apple",
+            "Mango",
+            "Carrot",
+            "Banana"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q99",
+          "subject": "Reasoning",
+          "text": "If today is Monday, what day will it be after 3 days?",
+          "type": "mcq",
+          "options": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q100",
+          "subject": "Reasoning",
+          "text": "Find the next number: 5, 10, 15, 20, __.",
+          "type": "mcq",
+          "options": [
+            "22",
+            "25",
+            "30",
+            "35"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q101",
+          "subject": "Reasoning",
+          "text": "Complete the series: A, B, C, D, __.",
+          "type": "mcq",
+          "options": [
+            "E",
+            "F",
+            "G",
+            "H"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "mpc-q102",
+          "subject": "Reasoning",
+          "text": "Which is the odd one out?",
+          "type": "mcq",
+          "options": [
+            "Dog",
+            "Cat",
+            "Cow",
+            "Rose"
+          ],
+          "correctAnswers": [
+            3
+          ]
+        },
+        {
+          "id": "mpc-q103",
+          "subject": "Reasoning",
+          "text": "If 1 = A, 2 = B, 3 = C, what is 4?",
+          "type": "mcq",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "correctAnswers": [
+            3
+          ]
+        },
+        {
+          "id": "mpc-q104",
+          "subject": "Reasoning",
+          "text": "Find the next number: 1, 2, 4, 8, __.",
+          "type": "mcq",
+          "options": [
+            "10",
+            "12",
+            "14",
+            "16"
+          ],
+          "correctAnswers": [
+            3
+          ]
+        },
+        {
+          "id": "mpc-q105",
+          "subject": "Reasoning",
+          "text": "A is taller than B. B is taller than C. Who is the shortest?",
+          "type": "mcq",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "Cannot say"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q106",
+          "subject": "Reasoning",
+          "text": "Which one does not belong?",
+          "type": "mcq",
+          "options": [
+            "Circle",
+            "Square",
+            "Triangle",
+            "Table"
+          ],
+          "correctAnswers": [
+            3
+          ]
+        },
+        {
+          "id": "mpc-q107",
+          "subject": "Reasoning",
+          "text": "Find the next letter: A, C, E, G, __.",
+          "type": "mcq",
+          "options": [
+            "H",
+            "I",
+            "J",
+            "K"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q108",
+          "subject": "Reasoning",
+          "text": "If today is Friday, what day will it be tomorrow?",
+          "type": "mcq",
+          "options": [
+            "Thursday",
+            "Saturday",
+            "Sunday",
+            "Monday"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q109",
+          "subject": "Reasoning",
+          "text": "How many months have 28 days?",
+          "type": "mcq",
+          "options": [
+            "1",
+            "2",
+            "6",
+            "12"
+          ],
+          "correctAnswers": [
+            3
+          ]
+        },
+        {
+          "id": "mpc-q110",
+          "subject": "Reasoning",
+          "text": "Which number is different?",
+          "type": "mcq",
+          "options": [
+            "2",
+            "4",
+            "6",
+            "9"
+          ],
+          "correctAnswers": [
+            3
+          ]
+        },
+        {
+          "id": "mpc-q111",
+          "subject": "Reasoning",
+          "text": "Find the next number: 10, 20, 30, 40, __.",
+          "type": "mcq",
+          "options": [
+            "45",
+            "50",
+            "55",
+            "60"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q112",
+          "subject": "Reasoning",
+          "text": "A clock shows 3:00. What is the angle between its hands?",
+          "type": "mcq",
+          "options": [
+            "45°",
+            "60°",
+            "90°",
+            "180°"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q113",
+          "subject": "Reasoning",
+          "text": "If CAT is coded as DBU by moving each letter one step forward, how is DOG coded?",
+          "type": "mcq",
+          "options": [
+            "EPH",
+            "EOG",
+            "DPH",
+            "FPI"
+          ],
+          "correctAnswers": [
+            0
+          ]
+        },
+        {
+          "id": "mpc-q114",
+          "subject": "Reasoning",
+          "text": "Which word comes first in alphabetical order?",
+          "type": "mcq",
+          "options": [
+            "Banana",
+            "Apple",
+            "Mango",
+            "Orange"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q115",
+          "subject": "Reasoning",
+          "text": "A week has how many days?",
+          "type": "mcq",
+          "options": [
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q116",
+          "subject": "Reasoning",
+          "text": "Your mother's brother is your?",
+          "type": "mcq",
+          "options": [
+            "Father",
+            "Uncle",
+            "Cousin",
+            "Grandfather"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        },
+        {
+          "id": "mpc-q117",
+          "subject": "Reasoning",
+          "text": "Find the missing number: 3, 6, 9, 12, __.",
+          "type": "mcq",
+          "options": [
+            "13",
+            "14",
+            "15",
+            "16"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q118",
+          "subject": "Reasoning",
+          "text": "If 5 people each have 2 hands, how many hands are there?",
+          "type": "mcq",
+          "options": [
+            "5",
+            "7",
+            "10",
+            "12"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q119",
+          "subject": "Reasoning",
+          "text": "Which direction is opposite to North?",
+          "type": "mcq",
+          "options": [
+            "East",
+            "West",
+            "South",
+            "North-East"
+          ],
+          "correctAnswers": [
+            2
+          ]
+        },
+        {
+          "id": "mpc-q120",
+          "subject": "Reasoning",
+          "text": "Find the next number: 100, 90, 80, 70, __.",
+          "type": "mcq",
+          "options": [
+            "65",
+            "60",
+            "55",
+            "50"
+          ],
+          "correctAnswers": [
+            1
+          ]
+        }
+      ],
+      "createdAt": "2026-12-17T07:25:50.681Z",
+      "updatedAt": "2026-12-17T07:25:50.682Z"
+    }
   ]
 }
