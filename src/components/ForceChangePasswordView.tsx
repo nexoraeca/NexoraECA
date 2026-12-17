@@ -14,6 +14,7 @@ interface ForceChangePasswordViewProps {
     role: string;
     student?: any;
     mustChangePassword?: boolean;
+    temporaryPassword?: string;
   };
   onPasswordChanged: (newPassword: string) => void;
   onLogout: () => void;
@@ -24,7 +25,7 @@ export default function ForceChangePasswordView({
   onPasswordChanged,
   onLogout
 }: ForceChangePasswordViewProps) {
-  const [oldPassword, setOldPassword] = useState<string>('');
+  const [oldPassword, setOldPassword] = useState<string>(session.temporaryPassword || '');
   const [newPassword, setNewPassword] = useState<string>('');
   const [confirmPassword, setConfirmPassword] = useState<string>('');
 

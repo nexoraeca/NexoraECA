@@ -15,6 +15,8 @@ export interface AuthUserResponse {
   email?: string;
   student?: any;
   counsellor?: any;
+  mustChangePassword?: boolean;
+  temporaryPassword?: string;
 }
 
 // Master Known Credentials
@@ -124,6 +126,8 @@ export function authenticateLocally(rawInput: string, rawPassword: string): Auth
           username: matchedUser.username || matchedUser.email || input,
           fullName: matchedUser.fullName || studentObj?.fullName || 'User',
           email: matchedUser.email || studentObj?.email,
+          mustChangePassword: Boolean(matchedUser.mustChangePassword),
+          temporaryPassword: matchedUser.mustChangePassword ? pass : undefined,
           student: matchedUser.role === 'student' ? (studentObj || {
             id: matchedUser.id,
             fullName: matchedUser.fullName,
@@ -213,6 +217,9 @@ export async function safeLoginRequest(username: string, password: string): Prom
   }
 
   if (apiSuccess && apiData) {
+    if (apiData.mustChangePassword && !apiData.temporaryPassword) {
+      apiData.temporaryPassword = password.trim();
+    }
     return { success: true, data: apiData, source: 'api' };
   }
 

@@ -27,6 +27,7 @@ interface UserSession {
   student?: any;
   counsellor?: any;
   mustChangePassword?: boolean;
+  temporaryPassword?: string;
 }
 
 export default function App() {
@@ -645,7 +646,7 @@ export default function App() {
         <ForceChangePasswordView 
           session={session}
           onPasswordChanged={() => {
-            const updated = { ...session, mustChangePassword: false };
+            const updated = { ...session, mustChangePassword: false, temporaryPassword: undefined };
             setSession(updated);
             localStorage.setItem('educonnect_session', JSON.stringify(updated));
           }}

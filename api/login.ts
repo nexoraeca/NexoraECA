@@ -74,13 +74,37 @@ export default async function handler(req: VercelReq, res: VercelRes) {
 
       if (isPassMatch) {
         const userData = u.data || {};
+        let studentObj = userData.student;
+        if (u.role === 'student' && !studentObj) {
+          try {
+            const sRows = await sql.query(
+              `SELECT * FROM students WHERE id = $1 OR lower(email) = lower($2) LIMIT 1;`,
+              [userData.studentId || u.id, u.email || '']
+            );
+            if (sRows && sRows.length > 0) {
+              const sRow: any = sRows[0];
+              studentObj = sRow.data || {
+                id: sRow.id,
+                fullName: sRow.full_name || u.full_name || 'Student',
+                email: sRow.email || u.email,
+                mobile: sRow.mobile || '',
+                marks12th: sRow.marks_12th || 85,
+                interestedCourse: sRow.interested_course || 'All Streams',
+                preferredState: sRow.preferred_state || 'Telangana',
+                admissionStatus: 'Counseling'
+              };
+            }
+          } catch {}
+        }
         res.status(200).json({
           role: u.role,
           fullName: u.full_name || userData.fullName || 'User',
           username: u.username,
           email: u.email,
-          student: u.role === 'student' ? (userData.student || {
-            id: u.id,
+          mustChangePassword: Boolean(userData.mustChangePassword),
+          temporaryPassword: userData.mustChangePassword ? rawPassword : undefined,
+          student: u.role === 'student' ? (studentObj || {
+            id: userData.studentId || u.id,
             fullName: u.full_name || 'Student',
             email: u.email,
             marks12th: 88,
