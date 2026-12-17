@@ -24,6 +24,23 @@ interface AdminPanelProps {
   onLogout: () => void;
 }
 
+async function parseApiResponse(res: Response): Promise<any> {
+  const text = await res.text();
+  let data: any = null;
+  try {
+    data = text ? JSON.parse(text) : {};
+  } catch {
+    data = null;
+  }
+  if (!res.ok) {
+    throw new Error(data?.error || data?.message || `Server error (${res.status})`);
+  }
+  if (data === null) {
+    throw new Error('Server returned an unexpected non-JSON response.');
+  }
+  return data;
+}
+
 export default function AdminPanel({ userRole = 'super_admin', userName = 'Super Administrator', onLogout }: AdminPanelProps) {
   const [activeTab, setActiveTab] = useState<string>(() => {
     try {
@@ -519,7 +536,7 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
         createdBy: userName
       })
     })
-      .then(res => res.json())
+      .then(parseApiResponse)
       .then(data => {
         if (data.error) {
           alert(data.error);
@@ -534,10 +551,14 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
             mobile: '',
             specialization: 'Admissions & Engineering Counseling'
           });
+          alert('User account created successfully!');
           loadData();
         }
       })
-      .catch(err => console.error("Error creating user account:", err));
+      .catch(err => {
+        console.error("Error creating user account:", err);
+        alert(err.message || "Failed to create user account.");
+      });
   };
 
   // User Management Controls (Suspend, Reactivate, Delete)
@@ -640,15 +661,19 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
         counsellorNotes: assignNotes
       })
     })
-      .then(res => res.json())
-      .then(data => {
+      .then(parseApiResponse)
+      .then(() => {
         setShowAssignModal(false);
         setSelectedStudentForAssign(null);
         setAssignCounsellorName('');
         setAssignNotes('');
+        alert("Counselor assigned successfully!");
         loadData();
       })
-      .catch(err => console.error("Error assigning counselor:", err));
+      .catch(err => {
+        console.error("Error assigning counselor:", err);
+        alert(err.message || "Failed to assign counselor.");
+      });
   };
 
   useEffect(() => {
@@ -806,15 +831,15 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(gradingForm)
     })
-      .then(res => res.json())
-      .then(data => {
+      .then(parseApiResponse)
+      .then(() => {
         setShowReviewModal(false);
         alert(`Test Evaluation Saved! Assigned Score: ${gradingForm.score}/${gradingForm.maxScore} (${gradingForm.percentage}%). Scorecard updated.`);
         loadData();
       })
       .catch(err => {
         console.error("Error saving grading:", err);
-        alert("Failed to save marks review.");
+        alert(err.message || "Failed to save marks review.");
       });
   };
 
@@ -825,23 +850,37 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ isPublished: !currentPublished, sendNotification: !currentPublished })
     })
-      .then(() => loadData());
+      .then(parseApiResponse)
+      .then(() => loadData())
+      .catch(err => {
+        console.error("Error toggling scorecard publish:", err);
+        alert(err.message || "Failed to update scorecard publish status.");
+      });
   };
 
   // Approve registration
   const handleApprove = (id: string) => {
     fetch(`/api/registrations/${id}/approve`, { method: 'POST' })
-      .then(res => res.json())
+      .then(parseApiResponse)
       .then(data => {
         setCredsData(data.credentials);
         setShowCredsModal(true);
         loadData();
+      })
+      .catch(err => {
+        console.error("Error approving registration:", err);
+        alert(err.message || "Failed to approve registration.");
       });
   };
 
   const handleReject = (id: string) => {
     fetch(`/api/registrations/${id}/reject`, { method: 'POST' })
-      .then(() => loadData());
+      .then(parseApiResponse)
+      .then(() => loadData())
+      .catch(err => {
+        console.error("Error rejecting registration:", err);
+        alert(err.message || "Failed to reject registration.");
+      });
   };
 
   const handlePublishResults = (examId: string, publish: boolean) => {
@@ -850,7 +889,12 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ examId, publish })
     })
-      .then(() => loadData());
+      .then(parseApiResponse)
+      .then(() => loadData())
+      .catch(err => {
+        console.error("Error publishing results:", err);
+        alert(err.message || "Failed to publish results.");
+      });
   };
 
   // Offered Programs Management for College CRUD
@@ -907,17 +951,28 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     })
+      .then(parseApiResponse)
       .then(() => {
         setShowCollegeModal(false);
         setEditingCollege(null);
+        alert(editingCollege ? "College updated successfully!" : "Partner college added successfully!");
         loadData();
+      })
+      .catch(err => {
+        console.error("Error saving college:", err);
+        alert(err.message || "Failed to save partner college.");
       });
   };
 
   const handleCollegeDelete = (id: string) => {
     if (confirm("Are you sure you want to remove this partner college?")) {
       fetch(`/api/colleges/${id}`, { method: 'DELETE' })
-        .then(() => loadData());
+        .then(parseApiResponse)
+        .then(() => loadData())
+        .catch(err => {
+          console.error("Error deleting college:", err);
+          alert(err.message || "Failed to delete partner college.");
+        });
     }
   };
 
@@ -974,13 +1029,23 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(finalForm)
     })
-      .then(res => res.json())
-      .then(() => {
+      .then(parseApiResponse)
+      .then((savedExam) => {
         setShowExamModal(false);
         setEditingExamId(null);
+        if (savedExam && savedExam.id) {
+          setExams(prev => {
+            const exists = prev.some(ex => ex.id === savedExam.id);
+            return exists ? prev.map(ex => ex.id === savedExam.id ? savedExam : ex) : [...prev, savedExam];
+          });
+        }
+        alert(editingExamId ? "Examination updated successfully!" : "Examination saved & released successfully!");
         loadData();
       })
-      .catch(err => console.error("Error saving exam:", err));
+      .catch(err => {
+        console.error("Error saving exam:", err);
+        alert(err.message || "Failed to save examination. Please try again.");
+      });
   };
 
   const handleOpenCreateExam = () => {
@@ -1120,7 +1185,7 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
           status: 'Registration Open'
         })
       });
-      const data = await res.json();
+      const data = await parseApiResponse(res);
       if (data.success) {
         setShowPublishModal(false);
         setPublishingExam(null);
@@ -1129,9 +1194,9 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
       } else {
         alert(data.error || "Failed to publish examination schedule.");
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error("Error publishing exam:", err);
-      alert("Server communication error while publishing exam.");
+      alert(err?.message || "Server communication error while publishing exam.");
     } finally {
       setIsSubmittingPublish(false);
     }
@@ -1145,14 +1210,17 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
       fetch(`/api/exams/${examId}/release`, {
         method: 'POST'
       })
-        .then(res => res.json())
+        .then(parseApiResponse)
         .then(data => {
           if (data.success) {
             alert("Examination has been officially released! Registration is now OPEN for all eligible students.");
             loadData();
           }
         })
-        .catch(err => console.error("Error releasing exam:", err));
+        .catch(err => {
+          console.error("Error releasing exam:", err);
+          alert(err.message || "Failed to release examination.");
+        });
     }
   };
 
@@ -1162,11 +1230,14 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ examId, publish: !currentPublished })
     })
-      .then(res => res.json())
+      .then(parseApiResponse)
       .then(() => {
         loadData();
       })
-      .catch(err => console.error("Error toggling results publish:", err));
+      .catch(err => {
+        console.error("Error toggling results publish:", err);
+        alert(err.message || "Failed to toggle results publication.");
+      });
   };
 
   // Slot Management Handlers (Spec #4)
@@ -1194,10 +1265,14 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ slots: updatedSlots })
     })
-      .then(res => res.json())
+      .then(parseApiResponse)
       .then(updated => {
         setSelectedExamForSlots(updated);
         loadData();
+      })
+      .catch(err => {
+        console.error("Error adding slot:", err);
+        alert(err.message || "Failed to add exam slot.");
       });
   };
 
@@ -1209,10 +1284,14 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ slots: updatedSlots })
     })
-      .then(res => res.json())
+      .then(parseApiResponse)
       .then(updated => {
         setSelectedExamForSlots(updated);
         loadData();
+      })
+      .catch(err => {
+        console.error("Error deleting slot:", err);
+        alert(err.message || "Failed to delete exam slot.");
       });
   };
 
@@ -1282,11 +1361,16 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(notifForm)
     })
+      .then(parseApiResponse)
       .then(() => {
         setShowNotifModal(false);
         setNotifForm({ title: '', message: '', type: 'info', targetStudentId: '' });
         alert("Notification dispatched successfully!");
         loadData();
+      })
+      .catch(err => {
+        console.error("Error sending notification:", err);
+        alert(err.message || "Failed to dispatch notification.");
       });
   };
 
@@ -1296,14 +1380,23 @@ export default function AdminPanel({ userRole = 'super_admin', userName = 'Super
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ admissionStatus: status })
     })
-      .then(() => loadData());
+      .then(parseApiResponse)
+      .then(() => loadData())
+      .catch(err => {
+        console.error("Error updating student status:", err);
+        alert(err.message || "Failed to update student status.");
+      });
   };
 
   const handleResetPassword = (id: string) => {
     fetch(`/api/students/${id}/reset-password`, { method: 'POST' })
-      .then(res => res.json())
+      .then(parseApiResponse)
       .then(data => {
         alert(`Credentials Reset! New Password is: ${data.newPassword}`);
+      })
+      .catch(err => {
+        console.error("Error resetting password:", err);
+        alert(err.message || "Failed to reset student password.");
       });
   };
 

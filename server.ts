@@ -2,7 +2,6 @@ import "dotenv/config";
 import express, { Request, Response } from "express";
 import path from "path";
 import fs from "fs";
-import { createServer as createViteServer } from "vite";
 import { GoogleGenAI } from "@google/genai";
 import sgMail from "@sendgrid/mail";
 import { DEFAULT_COLLEGES } from "./src/data/colleges";
@@ -606,17 +605,55 @@ function saveDB(data: any) {
     dbCache = data;
 
     const jsonStr = JSON.stringify(data, null, 2);
-    fs.writeFileSync(DB_FILE, jsonStr);
-    fs.writeFileSync(DB_BACKUP_1, jsonStr);
-    fs.writeFileSync(DB_BACKUP_2, jsonStr);
+    try {
+      fs.writeFileSync(DB_FILE, jsonStr);
+      fs.writeFileSync(DB_BACKUP_1, jsonStr);
+      fs.writeFileSync(DB_BACKUP_2, jsonStr);
+    } catch (fsErr) {
+      // Read-only filesystem in serverless environments (e.g. Vercel); Neon Postgres is the persistent store.
+    }
 
-    // Persist synchronously/asynchronously to Neon Postgres Cloud
-    syncDatabaseToNeon(data).catch((neonErr) => {
+    // Persist to Neon Postgres Cloud and track the promise so serverless handlers can await it
+    lastNeonSyncPromise = syncDatabaseToNeon(data).catch((neonErr) => {
       console.warn("[Neon] Background sync error:", neonErr?.message || neonErr);
     });
   } catch (err) {
     console.error("[Database] Error saving DB:", err);
   }
+}
+
+let lastNeonSyncPromise: Promise<void> | null = null;
+export async function flushNeonSync() {
+  if (lastNeonSyncPromise) {
+    await lastNeonSyncPromise;
+    lastNeonSyncPromise = null;
+  }
+}
+
+let dbInitPromise: Promise<void> | null = null;
+export async function ensureDbInitialized() {
+  if (dbCache) return;
+  if (!dbInitPromise) {
+    dbInitPromise = (async () => {
+      try {
+        await initNeonDatabase();
+        const neonData = await fetchDatabaseFromNeon();
+        if (neonData && Object.keys(neonData).length > 0) {
+          dbCache = neonData;
+          try {
+            fs.writeFileSync(DB_FILE, JSON.stringify(dbCache, null, 2));
+          } catch {}
+        } else {
+          dbCache = loadDB();
+          await syncDatabaseToNeon(dbCache);
+        }
+      } catch (neonInitErr: any) {
+        console.warn("[Server] Neon Postgres initial sync error (using local mirror fallback):", neonInitErr?.message || neonInitErr);
+        dbCache = loadDB();
+      }
+    })();
+  }
+  await dbInitPromise;
 }
 
 // Lazy Gemini API Client instantiation to prevent startup crash if missing key
@@ -640,12 +677,17 @@ function getGeminiClient(): GoogleGenAI | null {
   return aiClient;
 }
 
-async function startServer() {
-  const app = express();
-  const PORT = 3000;
+let cachedApiApp: express.Express | null = null;
 
+export function registerApiRoutes(app: express.Express) {
   app.use(express.json({ limit: "15mb" }));
   app.use(express.urlencoded({ extended: true, limit: "15mb" }));
+
+  // Ensure Neon DB is loaded on serverless cold starts
+  app.use(async (_req, _res, next) => {
+    await ensureDbInitialized();
+    next();
+  });
 
   // Database endpoints
   app.get("/api/colleges", (req: Request, res: Response) => {
@@ -3287,11 +3329,32 @@ async function startServer() {
 
   // Serve public and images folders statically so all campus images resolve cleanly
   app.use("/images", express.static(path.join(process.cwd(), "public", "images")));
+  return app;
+}
+
+export async function getApiApp(): Promise<express.Express> {
+  await ensureDbInitialized();
+  if (!cachedApiApp) {
+    const app = express();
+    registerApiRoutes(app);
+    cachedApiApp = app;
+  }
+  return cachedApiApp;
+}
+
+async function startServer() {
+  const app = express();
+  const PORT = 3000;
+
+  registerApiRoutes(app);
+
+  // Serve uploaded and public static assets explicitly
   app.use(express.static(path.join(process.cwd(), "public")));
   app.use("/src/assets", express.static(path.join(process.cwd(), "src/assets")));
 
   // Vite middleware setup
-  if (process.env.NODE_ENV !== "production") {
+  if (process.env.NODE_ENV !== "production" && !process.env.VERCEL) {
+    const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: "spa",
@@ -3322,30 +3385,15 @@ async function startServer() {
 
   // Pre-load database on boot and connect to Neon Postgres Cloud Database
   console.log("[Server] Connecting to Neon Postgres Cloud Database...");
-  try {
-    await initNeonDatabase();
-    const neonData = await fetchDatabaseFromNeon();
-    if (neonData && Object.keys(neonData).length > 0) {
-      dbCache = neonData;
-      console.log(`[Server] Master database state loaded from Neon Postgres (${Object.keys(neonData).length} collections).`);
-      try {
-        fs.writeFileSync(DB_FILE, JSON.stringify(dbCache, null, 2));
-      } catch {}
-    } else {
-      console.log("[Server] Neon Postgres initial sync from local replica...");
-      dbCache = loadDB();
-      await syncDatabaseToNeon(dbCache);
-    }
-  } catch (neonInitErr: any) {
-    console.warn("[Server] Neon Postgres initial sync error (using local mirror fallback):", neonInitErr?.message || neonInitErr);
-    dbCache = loadDB();
-  }
+  await ensureDbInitialized();
 
   app.listen(PORT, "0.0.0.0", () => {
     console.log(`EduConnect India server running on http://0.0.0.0:${PORT}`);
   });
 }
 
-startServer().catch((err) => {
-  console.error("Failed to start full-stack server:", err);
-});
+if (!process.env.VERCEL && !process.env.VERCEL_ENV) {
+  startServer().catch((err) => {
+    console.error("Failed to start full-stack server:", err);
+  });
+}
